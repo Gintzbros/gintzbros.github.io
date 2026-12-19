@@ -17,7 +17,7 @@ html,body{height:100%;background:#141210;color:#f3e7c9;font-family:-apple-system
 button{font:inherit;color:inherit;cursor:pointer}
 .hero{position:fixed;inset:0;background:#141210 center 30%/cover no-repeat;opacity:0;transition:opacity 2s ease-in-out}
 .hero.show{opacity:1}
-#h1{background-image:url(hero.jpg)}
+#h1{background-image:url(hero.jpg);background-position:72% 30%}
 .shade{position:fixed;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 55%,rgba(0,0,0,.85) 100%)}
 h1{position:fixed;top:calc(env(safe-area-inset-top) + 18px);width:100%;text-align:center;
  font:800 32px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:4px;color:#f3e7c9;-webkit-text-stroke:1px #b8862b;paint-order:stroke fill;
@@ -189,6 +189,7 @@ function press(el, go){
     if (next === idx) return;
     idx = next;
     back.style.backgroundImage = `url("${pics[idx]}")`;
+    back.style.backgroundPosition = pics[idx] === 'hero.jpg' ? '72% 30%' : 'center 30%';
     back.classList.add('show'); front.classList.remove('show');
     [front, back] = [back, front];
   }, 7000);
