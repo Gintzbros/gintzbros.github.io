@@ -31,7 +31,7 @@ nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px
 .btn:active{transform:translateY(4px);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 0 #0a0a0a,0 3px 6px rgba(0,0,0,.5)}
 nav{gap:14px !important}
-.boardbtn{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:14px;width:50px;height:50px;padding:0;font-size:22px;letter-spacing:0;z-index:2}
+.boardbtn{position:fixed;top:calc(env(safe-area-inset-top) + 64px);right:14px;width:46px;height:46px;padding:0;font-size:22px;letter-spacing:0;z-index:2}
 .btn.lit{border-color:#ffe2a8;color:#ffe2a8;transform:translateY(4px);
  box-shadow:inset 0 0 0 2px #ffd27a,inset 0 0 12px rgba(255,200,110,.7),0 1px 0 #5a2f10,0 0 0 2px #ffcf6e,0 0 16px 5px rgba(255,190,90,.9),0 0 36px 12px rgba(255,150,40,.5)}
 .wide{grid-column:1/3}
@@ -54,7 +54,7 @@ nav{gap:14px !important}
 .card{background:#221d18;border:1px solid #6b5e4e;border-radius:14px;padding:22px;max-width:360px;line-height:1.5}
 .card h3{font:800 22px Impact,sans-serif;letter-spacing:2px;margin-bottom:10px}
 .card p{margin-bottom:10px;opacity:.9}
-.card .small{margin-top:6px;width:100%;padding:13px}
+.card .small{margin-top:8px;width:100%;padding:13px;display:block}
 .viewer{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:8}
 .viewer.on{display:flex}
 .viewer img,.viewer video{flex:1;width:100%;min-height:0;object-fit:contain}
@@ -85,7 +85,7 @@ nav{gap:14px !important}
   <div class="bar">
     <button class="small" onclick="closeSection()">‹ Back</button>
     <h2 id="title"></h2>
-    <button class="small go" onclick="pickFile()">+ Add</button>
+    <button class="small go" onclick="$('addmenu').classList.add('on')">+ Add</button>
   </div>
   <div class="list" id="list"></div>
 </div>
@@ -101,6 +101,27 @@ nav{gap:14px !important}
   </div>
 </div>
 <input type="file" id="file" multiple hidden onchange="askName(this.files)">
+
+<div class="modal" id="addmenu" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="card" style="width:100%">
+    <h3>ADD</h3>
+    <button class="small go" onclick="$('addmenu').classList.remove('on');pickFile()">📷  Photo, video or file</button>
+    <button class="small go" onclick="$('addmenu').classList.remove('on');openWriter()">✍️  Write something</button>
+    <button class="small" onclick="$('addmenu').classList.remove('on')">Cancel</button>
+  </div>
+</div>
+
+<div class="modal" id="writer">
+  <div class="card" style="width:100%">
+    <h3>WRITE</h3>
+    <input id="wtitle" type="text" maxlength="120" placeholder="Title"
+      style="width:100%;padding:12px;margin-bottom:8px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font-size:16px">
+    <textarea id="wbody" placeholder="Write your story, note or memory…"
+      style="width:100%;height:38vh;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;resize:none"></textarea>
+    <button class="small go" onclick="saveWriting()">Save</button>
+    <button class="small" onclick="$('writer').classList.remove('on')">Cancel</button>
+  </div>
+</div>
 
 <div class="modal" id="namer">
   <div class="card" style="width:100%">
@@ -394,6 +415,25 @@ async function sendMsg(){
     await loadBoard(true);
   } catch(e){ alert('Could not send: ' + e.message); }
   $('msg').disabled = false;
+}
+
+function openWriter(){
+  $('wtitle').value = ''; $('wbody').value = '';
+  $('writer').classList.add('on'); setTimeout(() => $('wtitle').focus(), 50);
+}
+async function saveWriting(){
+  const title = $('wtitle').value.trim().replace(/[\/\\]/g, '-') || 'Note ' + new Date().toLocaleDateString();
+  const body = $('wbody').value;
+  if (!body.trim()) { alert('Write something first.'); return; }
+  $('writer').classList.remove('on');
+  setMsg('Saving…');
+  try {
+    const id = await sectionId(current);
+    const meta = new Blob([JSON.stringify({ name: title, parents: [id], mimeType: 'application/vnd.google-apps.document' })], { type: 'application/json' });
+    const form = new FormData(); form.append('metadata', meta); form.append('file', new Blob([body], { type: 'text/plain' }));
+    await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
+    await loadList();
+  } catch(e){ setMsg('Could not save: ' + e.message); }
 }
 
 function pickFile(){ $('file').value = ''; $('file').click(); }
