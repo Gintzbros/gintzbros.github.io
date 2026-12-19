@@ -41,7 +41,7 @@ nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px
 nav{gap:14px !important}
 .boardbtn{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:16px;width:34px;height:34px;padding:0;border-radius:50% !important;z-index:2;
  background:transparent !important;border:4px solid #f0b429 !important;
- animation:orbpulse 2s ease-in-out infinite}
+ animation:orbpulse 4s ease-in-out infinite}
 @keyframes orbpulse{
  0%,100%{border-color:#b8862b;box-shadow:0 0 3px 1px rgba(255,190,60,.3),inset 0 0 3px rgba(255,190,60,.3)}
  50%{border-color:#ffd65c;box-shadow:0 0 12px 4px rgba(255,200,70,.85),0 0 24px 8px rgba(255,170,40,.3),inset 0 0 8px 2px rgba(255,200,70,.6)}
@@ -395,7 +395,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19z';
+const APP_VERSION = '2026-12-19za';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
