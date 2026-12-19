@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gintz Bros">
+<meta name="theme-color" content="#141210">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Gintz Bros</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#141210;color:#f3e7c9;font-family:-apple-system,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.hero{position:fixed;inset:0;background:url(hero.jpg) center 30%/cover no-repeat}
+.shade{position:fixed;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 55%,rgba(0,0,0,.85) 100%)}
+h1{position:fixed;top:calc(env(safe-area-inset-top) + 18px);width:100%;text-align:center;
+ font:800 30px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:4px;text-shadow:0 2px 8px #000}
+nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.btn{padding:16px 0;border-radius:12px;border:1.5px solid rgba(243,231,201,.7);background:rgba(25,22,18,.72);
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-weight:700;font-size:15px;letter-spacing:2px;text-transform:uppercase}
+.btn:active{background:rgba(200,120,40,.85)}
+.wide{grid-column:1/3}
+.page{position:fixed;inset:0;background:#1a1714;display:none;flex-direction:column}
+.page.on{display:flex}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 14px 12px;border-bottom:1px solid #3a332b}
+.bar h2{flex:1;font:800 24px Impact,sans-serif;letter-spacing:3px}
+.small{padding:9px 14px;border-radius:10px;border:1px solid #6b5e4e;background:#2a241e;font-size:14px}
+.small.go{background:#c8782a;border-color:#c8782a;color:#1a1714;font-weight:700}
+.list{flex:1;overflow:auto;padding:12px 14px calc(env(safe-area-inset-bottom) + 20px);display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.item{background:#2a241e;border-radius:12px;overflow:hidden;border:1px solid #3a332b;text-align:left}
+.item img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#221d18}
+.item .ph{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:34px;background:#221d18}
+.item .nm{padding:8px 10px;font-size:13px;line-height:1.3;word-break:break-word}
+.msg{grid-column:1/3;opacity:.75;line-height:1.5;padding:20px 4px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
+.modal.on{display:flex}
+.card{background:#221d18;border:1px solid #6b5e4e;border-radius:14px;padding:22px;max-width:360px;line-height:1.5}
+.card h3{font:800 22px Impact,sans-serif;letter-spacing:2px;margin-bottom:10px}
+.card p{margin-bottom:10px;opacity:.9}
+.card .small{margin-top:6px;width:100%;padding:13px}
+.viewer{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:8}
+.viewer.on{display:flex}
+.viewer img,.viewer video{flex:1;width:100%;min-height:0;object-fit:contain}
+#signin{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);padding:0 14px;display:none}
+#signin .btn{width:100%}
+</style>
+</head>
+<body>
+<div class="hero"></div><div class="shade"></div>
+<h1>GINTZ BROS</h1>
+
+<div id="signin"><button class="btn" onclick="signIn()">Sign in with Google</button></div>
+<nav id="menu" style="display:none">
+  <button class="btn" onclick="openSection('Garage')">Garage</button>
+  <button class="btn" onclick="openSection('Adventure')">Adventure</button>
+  <button class="btn" onclick="openSection('Tales')">Tales</button>
+  <button class="btn" onclick="openSection('Girl Stuff')">Girl Stuff</button>
+</nav>
+
+<div class="page" id="page">
+  <div class="bar">
+    <button class="small" onclick="closeSection()">‹ Back</button>
+    <h2 id="title"></h2>
+    <button class="small go" onclick="pickFile()">+ Add</button>
+  </div>
+  <div class="list" id="list"></div>
+</div>
+<input type="file" id="file" multiple hidden onchange="upload(this.files)">
+
+<div class="viewer" id="viewer">
+  <div class="bar"><button class="small" onclick="closeViewer()">‹ Back</button><h2 id="vtitle" style="font-size:16px;letter-spacing:1px"></h2></div>
+  <div id="vbody" style="flex:1;display:flex;min-height:0"></div>
+</div>
+
+<div class="modal" id="notice">
+  <div class="card">
+    <h3>WELCOME</h3>
+    <p>This is the family's private space. Only people on the family list can get in.</p>
+    <p>Stories, photos, trip videos and projects are all great here.</p>
+    <p>Please don't post IDs, bank info, passwords or medical stuff.</p>
+    <button class="small go" onclick="closeNotice()">Got it</button>
+  </div>
+</div>
+
+<script src="https://accounts.google.com/gsi/client" async defer onload="gsiReady()"></script>
+<script>
+const CLIENT_ID = '311263822764-1sc3hutfppmfkl8m0andl7jgvcqionnr.apps.googleusercontent.com';
+const SCOPE = 'https://www.googleapis.com/auth/drive';
+const TOP = 'Gintz Bros';
+const API = 'https://www.googleapis.com/drive/v3';
+const FOLDER = 'application/vnd.google-apps.folder';
+
+let tokenClient, token = null, tokenExp = 0, pending = null;
+let folderIds = {}, current = null, blobUrls = [];
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+
+function gsiReady(){
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID, scope: SCOPE,
+    callback: r => {
+      if (r.error) { pending && pending.reject(r); pending = null; showSignIn(); return; }
+      token = r.access_token; tokenExp = Date.now() + (r.expires_in - 60) * 1000;
+      store.set('signedIn', '1');
+      showMenu();
+      pending && pending.resolve(token); pending = null;
+    }
+  });
+  if (store.get('signedIn')) showMenu(); else showSignIn();
+}
+function showSignIn(){ $('signin').style.display='block'; $('menu').style.display='none'; }
+function showMenu(){
+  $('signin').style.display='none'; $('menu').style.display='grid';
+  if (!store.get('noticeSeen')) $('notice').classList.add('on');
+}
+function closeNotice(){ $('notice').classList.remove('on'); store.set('noticeSeen','1'); }
+function signIn(){ getToken(true).catch(()=>{}); }
+
+function getToken(force){
+  if (token && Date.now() < tokenExp) return Promise.resolve(token);
+  return new Promise((resolve, reject) => {
+    pending = { resolve, reject };
+    tokenClient.requestAccessToken({ prompt: force ? 'consent' : '' });
+  });
+}
+
+async function api(path, opts = {}){
+  const t = await getToken();
+  const r = await fetch(path.startsWith('http') ? path : API + path, {
+    ...opts, headers: { ...(opts.headers||{}), Authorization: 'Bearer ' + t }
+  });
+  if (r.status === 401) { token = null; return api(path, opts); }
+  if (!r.ok) throw new Error(r.status + ' ' + await r.text());
+  return r;
+}
+const q = s => encodeURIComponent(s);
+const esc = s => s.replace(/'/g, "\\'");
+
+async function findFolder(name, parent){
+  let query = `name='${esc(name)}' and mimeType='${FOLDER}' and trashed=false`;
+  if (parent) query += ` and '${parent}' in parents`;
+  const r = await (await api(`/files?q=${q(query)}&fields=files(id,name)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+  return r.files[0] && r.files[0].id;
+}
+async function sectionId(name){
+  if (folderIds[name]) return folderIds[name];
+  if (!folderIds._top) folderIds._top = await findFolder(TOP);
+  if (!folderIds._top) throw new Error('Could not find the Gintz Bros folder. Ask Lee to share it with you.');
+  const id = await findFolder(name, folderIds._top);
+  if (!id) throw new Error(`Could not find the ${name} folder.`);
+  return folderIds[name] = id;
+}
+
+function setMsg(t){ $('list').innerHTML = `<div class="msg">${t}</div>`; }
+function clearBlobs(){ blobUrls.forEach(u => URL.revokeObjectURL(u)); blobUrls = []; }
+
+async function openSection(name){
+  current = name; $('title').textContent = name.toUpperCase();
+  $('page').classList.add('on'); setMsg('Loading…');
+  try { await loadList(); } catch(e){ setMsg(e.message); }
+}
+function closeSection(){ $('page').classList.remove('on'); current = null; clearBlobs(); }
+
+async function loadList(){
+  clearBlobs();
+  const id = await sectionId(current);
+  const r = await (await api(`/files?q=${q(`'${id}' in parents and trashed=false`)}&orderBy=modifiedTime desc&pageSize=200&fields=files(id,name,mimeType,webViewLink,hasThumbnail)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+  if (!r.files.length) { setMsg('Nothing here yet.<br>Tap <b>+ Add</b> to put something in.'); return; }
+  $('list').innerHTML = '';
+  for (const f of r.files) $('list').appendChild(tile(f));
+}
+
+function icon(m){
+  if (m === FOLDER) return '📁';
+  if (m.startsWith('video/')) return '🎬';
+  if (m.startsWith('audio/')) return '🎵';
+  if (m.includes('pdf')) return '📄';
+  if (m.includes('document') || m.startsWith('text/')) return '📖';
+  if (m.includes('spreadsheet')) return '📊';
+  return '📎';
+}
+function tile(f){
+  const b = document.createElement('button'); b.className = 'item';
+  const isImg = f.mimeType.startsWith('image/');
+  b.innerHTML = `<div class="ph">${isImg ? '🖼️' : icon(f.mimeType)}</div><div class="nm"></div>`;
+  b.querySelector('.nm').textContent = f.name.replace(/\.[^.]+$/, '');
+  if (isImg) loadThumb(f, b);
+  b.onclick = () => openFile(f);
+  return b;
+}
+async function loadThumb(f, b){
+  try {
+    const blob = await (await api(`/files/${f.id}?alt=media`)).blob();
+    const u = URL.createObjectURL(blob); blobUrls.push(u);
+    const img = new Image(); img.src = u; img.alt = '';
+    b.querySelector('.ph').replaceWith(img);
+  } catch(e){}
+}
+async function openFile(f){
+  if (f.mimeType === FOLDER || !(f.mimeType.startsWith('image/') || f.mimeType.startsWith('video/'))) {
+    window.open(f.webViewLink, '_blank'); return;
+  }
+  $('vtitle').textContent = f.name; $('vbody').innerHTML = '<div class="msg" style="margin:auto">Loading…</div>';
+  $('viewer').classList.add('on');
+  try {
+    const blob = await (await api(`/files/${f.id}?alt=media`)).blob();
+    const u = URL.createObjectURL(blob); blobUrls.push(u);
+    $('vbody').innerHTML = f.mimeType.startsWith('image/')
+      ? `<img src="${u}" alt="">` : `<video src="${u}" controls playsinline></video>`;
+  } catch(e){ $('vbody').innerHTML = `<div class="msg" style="margin:auto">${e.message}</div>`; }
+}
+function closeViewer(){ $('viewer').classList.remove('on'); $('vbody').innerHTML = ''; }
+
+function pickFile(){ $('file').value = ''; $('file').click(); }
+async function upload(files){
+  if (!files.length) return;
+  try {
+    const id = await sectionId(current);
+    let n = 0;
+    for (const file of files) {
+      setMsg(`Uploading ${++n} of ${files.length}…`);
+      const meta = new Blob([JSON.stringify({ name: file.name, parents: [id] })], { type: 'application/json' });
+      const form = new FormData(); form.append('metadata', meta); form.append('file', file);
+      await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
+    }
+    await loadList();
+  } catch(e){ setMsg('Upload failed: ' + e.message); }
+}
+</script>
+</body>
+</html>
