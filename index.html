@@ -61,6 +61,10 @@ nav{gap:14px !important}
 .btn.girls.lit{animation:none;border-color:#e6c2ff;color:#f2d9ff;
  box-shadow:inset 0 0 0 2px #c77dff,inset 0 0 12px rgba(190,110,255,.7),0 1px 0 #2a0f3d,0 0 0 2px #b44cff,0 0 16px 5px rgba(180,76,255,.9),0 0 36px 12px rgba(157,0,255,.5)}
 .wide{grid-column:1/3}
+/* Red number bubble for new chat messages, like text messages */
+.badge{position:absolute;top:-8px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff3b30;color:#fff;
+ font:700 13px/22px -apple-system,Arial,sans-serif;letter-spacing:0;text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.6),0 0 0 2px #1a1918;display:none;animation:none}
+.badge.on{display:block}
 .page{position:fixed;inset:0;background:#1a1714;display:none;flex-direction:column;z-index:5}
 .page.on{display:flex}
 .bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 14px 12px;border-bottom:1px solid #3a332b}
@@ -175,10 +179,10 @@ nav{gap:14px !important}
 <div id="signin"><button class="btn" onclick="signIn()">Sign in with Google</button></div>
 <button class="btn boardbtn" id="boardbtn" style="display:none" title="Suggestions for the app" aria-label="Suggestions for the app" onclick="press(this,()=>openBoard())"></button>
 <nav id="menu" style="display:none">
-  <button class="btn" onclick="press(this,()=>openSection('Garage'))">Garage</button>
-  <button class="btn" onclick="press(this,()=>openSection('Adventure'))">Adventure</button>
-  <button class="btn" onclick="press(this,()=>openSection('Tales'))">Tales</button>
-  <button class="btn girls" onclick="press(this,()=>openSection('Gintz Girls'))">Gintz Girls</button>
+  <button class="btn" onclick="press(this,()=>openSection('Garage'))">Garage<span class="badge" data-sec="Garage"></span></button>
+  <button class="btn" onclick="press(this,()=>openSection('Adventure'))">Adventure<span class="badge" data-sec="Adventure"></span></button>
+  <button class="btn" onclick="press(this,()=>openSection('Tales'))">Tales<span class="badge" data-sec="Tales"></span></button>
+  <button class="btn girls" onclick="press(this,()=>openSection('Gintz Girls'))">Gintz Girls<span class="badge" data-sec="Gintz Girls"></span></button>
 </nav>
 
 <div class="page" id="page"><canvas id="zap"></canvas>
@@ -435,7 +439,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zs';
+const APP_VERSION = '2026-12-19zt';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
@@ -502,7 +506,7 @@ function gsiReady(){
       store.set('tok', JSON.stringify({ token, tokenExp }));
       shareToken();
       store.set('signedIn', '1');
-      showMenu();
+      showMenu(); setTimeout(checkUnread, 500);
       pending && pending.resolve(token); pending = null;
     }
   });
@@ -599,6 +603,7 @@ async function openSection(name){
   const tales = name === 'Tales';
   $('gwrap').style.display = tales ? 'none' : 'flex'; $('twrap').style.display = tales ? 'flex' : 'none';
   $('page').classList.toggle('purple', name === 'Gintz Girls');
+  markSeen(name);
   $('page').classList.add('on'); $('pager').scrollLeft = 0; $('tpager').scrollLeft = 0;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === t.parentNode.firstElementChild));
   setMsg('Loading…');
@@ -609,7 +614,7 @@ async function openSection(name){
   clearInterval(sectionTimer);
   sectionTimer = setInterval(() => { if (current) loadSectionChat(false).catch(() => {}); }, 20000);
 }
-function closeSection(){ $('page').classList.remove('on'); current = null; clearBlobs(); clearInterval(sectionTimer); }
+function closeSection(){ if (current) markSeen(current); $('page').classList.remove('on'); current = null; setTimeout(checkUnread, 300); clearBlobs(); clearInterval(sectionTimer); }
 
 const LIST_FIELDS = 'files(id,name,mimeType,webViewLink,hasThumbnail,thumbnailLink,ownedByMe,size,capabilities(canRename))';
 async function filesIn(folderId){
@@ -951,6 +956,47 @@ async function getBoard(){
   if (!folderIds._top) throw new Error('Could not find the Gintz Bros folder.');
   return getChatDoc(folderIds._top, BOARD);
 }
+// ---- Red number bubbles: new chat messages in each section since you last opened it ----
+const SECTIONS = ['Garage', 'Adventure', 'Tales', 'Gintz Girls'];
+function seenTime(name){
+  let t = store.get('seen:' + name);
+  if (!t) { t = new Date().toISOString(); store.set('seen:' + name, t); } // first time: start counting from now
+  return t;
+}
+function markSeen(name){
+  store.set('seen:' + name, new Date().toISOString());
+  const b = document.querySelector(`.badge[data-sec="${name}"]`); if (b) b.classList.remove('on');
+  showIconBadge();
+}
+function showIconBadge(){
+  let total = 0; document.querySelectorAll('.badge.on').forEach(b => total += +b.textContent || 0);
+  try { if (navigator.setAppBadge) total ? navigator.setAppBadge(total) : navigator.clearAppBadge(); } catch(e){}
+}
+let checking = false;
+async function checkUnread(){
+  // only when signed in with a good sign-in, so it never pops up a Google window by itself
+  if (checking || !token || Date.now() > tokenExp || document.hidden) return;
+  checking = true;
+  try {
+    for (const name of SECTIONS) {
+      if (name === current) continue;
+      const since = seenTime(name);
+      const doc = await getChatDoc(await sectionId(name), name === 'Tales' ? '_Ideas' : '_Chat');
+      const r = await (await api(`/files/${doc}/comments?pageSize=100&includeDeleted=false&startModifiedTime=${q(since)}&fields=comments(createdTime,author(me),replies(createdTime,author(me)))`)).json();
+      let n = 0;
+      (r.comments || []).forEach(c => {
+        if (c.createdTime > since && !c.author?.me) n++;
+        (c.replies || []).forEach(x => { if (x.createdTime > since && !x.author?.me) n++; });
+      });
+      const b = document.querySelector(`.badge[data-sec="${name}"]`);
+      if (b) { b.textContent = n > 99 ? '99+' : n; b.classList.toggle('on', n > 0); }
+    }
+    showIconBadge();
+  } catch(e){} finally { checking = false; }
+}
+setTimeout(checkUnread, 1500);
+setInterval(() => { if (!current) checkUnread(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !current) setTimeout(checkUnread, 800); });
 async function getSectionChat(){ return getChatDoc(await sectionId(current), current === 'Tales' ? '_Ideas' : '_Chat'); }
 function when(t){
   const d = new Date(t), now = new Date();
