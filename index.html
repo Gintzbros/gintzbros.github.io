@@ -41,14 +41,14 @@ nav{gap:14px !important}
 .bar h2{flex:1;font:800 24px Impact,sans-serif;letter-spacing:3px}
 .small{padding:9px 14px;border-radius:10px;border:1px solid #6b5e4e;background:#2a241e;font-size:14px}
 .small.go{background:#c8782a;border-color:#c8782a;color:#1a1714;font-weight:700}
-.list{flex:1;overflow:auto;padding:12px 14px calc(env(safe-area-inset-bottom) + 20px);display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
-.item{position:relative;cursor:pointer;background:#2a241e;border-radius:12px;overflow:hidden;border:1px solid #3a332b;text-align:left}
-.item img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#221d18}
-.item .ph{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:34px;background:#221d18}
-.item .nm{padding:8px 10px;font-size:13px;line-height:1.3;word-break:break-word}
-.ren{position:absolute;top:6px;left:6px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(0,0,0,.65);font-size:16px}
-.del{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(0,0,0,.65);font-size:16px}
-.msg{grid-column:1/3;opacity:.75;line-height:1.5;padding:20px 4px;text-align:center}
+.list{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 14px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;gap:10px}
+.item{display:flex;align-items:center;gap:12px;cursor:pointer;background:#2a241e;border-radius:14px;border:1px solid #3a332b;padding:8px 10px 8px 8px;min-height:76px}
+.item:active{background:#3a3128}
+.item img,.item .ph{width:60px;height:60px;flex:none;border-radius:10px;object-fit:cover;background:#221d18}
+.item .ph{display:flex;align-items:center;justify-content:center;font-size:28px}
+.item .nm{flex:1;font-size:17px;font-weight:600;line-height:1.3;word-break:break-word}
+.ren,.del{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #4a4038;background:#1a1714;font-size:16px}
+.msg{width:100%;opacity:.75;line-height:1.5;padding:20px 4px;text-align:center}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
 .modal.on{display:flex}
 .card{background:#221d18;border:1px solid #6b5e4e;border-radius:14px;padding:22px;max-width:360px;line-height:1.5}
@@ -161,6 +161,21 @@ let tokenClient, token = null, tokenExp = 0, pending = null;
 let folderIds = {}, current = null, blobUrls = [];
 
 const $ = id => document.getElementById(id);
+if ('serviceWorker' in navigator) {
+  try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch(e){}
+}
+// Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
+// version and reload into it, so nobody has to delete and re-add the app after an update.
+const APP_VERSION = '2026-12-19a';
+async function checkForUpdate(){
+  try {
+    const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
+    const m = (await r.text()).match(/APP_VERSION = '([^']+)'/);
+    if (m && m[1] !== APP_VERSION) location.replace(location.pathname + '?v=' + m[1]);
+  } catch(e){}
+}
+checkForUpdate();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkForUpdate(); });
 function press(el, go){
   el.classList.add('lit');
   setTimeout(() => { go(); setTimeout(() => el.classList.remove('lit'), 300); }, 220);
@@ -270,7 +285,7 @@ function closeSection(){ $('page').classList.remove('on'); current = null; clear
 async function loadList(){
   clearBlobs();
   const id = await sectionId(current);
-  const r = await (await api(`/files?q=${q(`'${id}' in parents and trashed=false`)}&orderBy=modifiedTime desc&pageSize=200&fields=files(id,name,mimeType,webViewLink,hasThumbnail,ownedByMe,capabilities(canRename))&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+  const r = await (await api(`/files?q=${q(`'${id}' in parents and trashed=false`)}&orderBy=modifiedTime desc&pageSize=200&fields=files(id,name,mimeType,webViewLink,hasThumbnail,thumbnailLink,ownedByMe,capabilities(canRename))&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
   if (!r.files.length) { setMsg('Nothing here yet.<br>Tap <b>+ Add</b> to put something in.'); return; }
   $('list').innerHTML = '';
   for (const f of r.files) $('list').appendChild(tile(f));
@@ -290,7 +305,12 @@ function tile(f){
   const isImg = f.mimeType.startsWith('image/');
   b.innerHTML = `<div class="ph">${isImg ? '🖼️' : icon(f.mimeType)}</div><div class="nm"></div>`;
   b.querySelector('.nm').textContent = f.name.replace(/\.[^.]+$/, '');
-  if (isImg) loadThumb(f, b);
+  if (f.thumbnailLink) {
+    const img = new Image(); img.alt = ''; img.referrerPolicy = 'no-referrer';
+    img.onload = () => b.querySelector('.ph') && b.querySelector('.ph').replaceWith(img);
+    img.onerror = () => { if (isImg) loadThumb(f, b); };
+    img.src = f.thumbnailLink;
+  } else if (isImg) loadThumb(f, b);
   b.onclick = () => openFile(f);
   if (f.capabilities && f.capabilities.canRename) {
     const r = document.createElement('button'); r.className = 'ren'; r.textContent = '✏️'; r.title = 'Rename';
@@ -320,9 +340,25 @@ async function openFile(f){
   $('vlink').href = f.webViewLink;
   $('viewer').classList.add('on');
   if (media) {
-    // Drive's own player streams it, so it starts playing right away instead of downloading first
-    $('vbody').innerHTML = `<iframe src="https://drive.google.com/file/d/${f.id}/preview" allow="autoplay; fullscreen" allowfullscreen
-      style="flex:1;width:100%;border:0;background:#000"></iframe>`;
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      // Streams straight from Drive (via sw.js), so it starts playing within a second or two
+      const t = await getToken();
+      const src = `drive-media/${f.id}?t=${encodeURIComponent(t)}`;
+      const isVid = m.startsWith('video/');
+      $('vbody').innerHTML = isVid
+        ? `<video src="${src}" controls autoplay playsinline preload="auto" style="flex:1;width:100%;min-height:0;background:#000"></video>`
+        : `<div style="margin:auto;width:100%;padding:24px;text-align:center">
+             <div style="font-size:64px;margin-bottom:14px">🎧</div>
+             <div style="font-size:20px;font-weight:700;margin-bottom:22px" id="atitle"></div>
+             <audio src="${src}" controls autoplay preload="auto" style="width:100%"></audio>
+           </div>`;
+      if (!isVid) $('atitle').textContent = f.name.replace(/\.[^.]+$/, '');
+      const el = $('vbody').querySelector('audio,video');
+      el.play().catch(() => {});
+    } else {
+      $('vbody').innerHTML = `<iframe src="https://drive.google.com/file/d/${f.id}/preview" allow="autoplay; fullscreen" allowfullscreen
+        style="flex:1;width:100%;border:0;background:#000"></iframe>`;
+    }
     return;
   }
   $('vbody').innerHTML = '<div class="msg" style="margin:auto">Loading…</div>';
