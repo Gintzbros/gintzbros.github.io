@@ -434,7 +434,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zp';
+const APP_VERSION = '2026-12-19zr';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
@@ -754,12 +754,16 @@ async function removeFile(f){
     await loadList();
   } catch(e){ alert('Could not delete: ' + e.message); }
 }
-// Gintz Girls: every now and then a thin hot pink lightning bolt cracks across the background
+// Gintz Girls: every now and then a thin hot pink lightning bolt cracks all the way across the screen.
+// Hold a finger on the page and lightning arcs edge to edge through it, following it as it moves.
 (function lightning(){
   const cv = $('zap'), cx = cv.getContext('2d');
+  let W = 0, H = 0, finger = null, fadeT = null;
+  const dpr = () => devicePixelRatio || 1;
+  function size(){ W = cv.width = innerWidth * dpr(); H = cv.height = innerHeight * dpr(); }
   function path(x1, y1, x2, y2, rough){
     let pts = [[x1, y1], [x2, y2]];
-    for (let pass = 0; pass < 6; pass++, rough /= 2) {
+    for (let pass = 0; pass < 7; pass++, rough /= 2) {
       const next = [pts[0]];
       for (let i = 1; i < pts.length; i++) {
         const [ax, ay] = pts[i - 1], [bx, by] = pts[i];
@@ -771,36 +775,77 @@ async function removeFile(f){
   }
   function stroke(pts, w){
     cx.beginPath(); pts.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y));
-    cx.lineJoin = 'round';
+    cx.lineJoin = 'round'; cx.lineCap = 'round';
     cx.shadowColor = '#ff2bd6'; cx.shadowBlur = 22; cx.strokeStyle = 'rgba(255,60,210,.9)'; cx.lineWidth = w + 2; cx.stroke();
     cx.shadowBlur = 8; cx.strokeStyle = '#ffe3f8'; cx.lineWidth = w; cx.stroke();
   }
+  function branch(main){
+    const k = main[Math.floor(main.length * (.2 + Math.random() * .6))];
+    stroke(path(k[0], k[1], k[0] + (Math.random() - .5) * W * .5, k[1] + (Math.random() - .3) * H * .3, W * .1), 1 * dpr());
+  }
+  const live = () => { const p = $('page'); return p.classList.contains('on') && p.classList.contains('purple') && !document.hidden && !$('viewer').classList.contains('on'); };
+
+  // A random bolt from one edge of the screen all the way to the opposite edge
   function bolt(){
-    const W = cv.width = innerWidth * devicePixelRatio, H = cv.height = innerHeight * devicePixelRatio;
-    cx.clearRect(0, 0, W, H);
-    // start somewhere along the top or a side, end across the screen
-    const fromSide = Math.random() < .5;
-    const x1 = fromSide ? (Math.random() < .5 ? 0 : W) : W * (.15 + Math.random() * .7), y1 = fromSide ? H * Math.random() * .4 : 0;
-    const x2 = fromSide ? W - x1 * .9 + (Math.random() - .5) * W * .2 : W * Math.random(), y2 = H * (.45 + Math.random() * .5);
-    const main = path(x1, y1, x2, y2, W * .22);
-    stroke(main, 1.6 * devicePixelRatio);
-    // a small side branch now and then
-    if (Math.random() < .6) { const k = main[Math.floor(main.length * (.3 + Math.random() * .4))];
-      stroke(path(k[0], k[1], k[0] + (Math.random() - .5) * W * .5, k[1] + H * (.1 + Math.random() * .2), W * .1), 1 * devicePixelRatio); }
-    // quick double flicker, then fade
+    if (finger) return;
+    size(); cx.clearRect(0, 0, W, H);
+    const r = Math.random;
+    const [x1, y1, x2, y2] = r() < .55
+      ? [W * (.1 + r() * .8), 0, W * (.1 + r() * .8), H]                              // top to bottom
+      : (r() < .5 ? [0, H * r(), W, H * r()] : [W, H * r(), 0, H * r()]);              // side to side
+    const main = path(x1, y1, x2, y2, Math.hypot(x2 - x1, y2 - y1) * .16);
+    stroke(main, 1.6 * dpr());
+    if (r() < .7) branch(main);
+    if (r() < .3) branch(main);
     cv.classList.add('on');
     setTimeout(() => cv.style.visibility = 'hidden', 70);
     setTimeout(() => cv.style.visibility = '', 130);
-    setTimeout(() => cv.classList.remove('on'), 260);
+    setTimeout(() => { if (!finger) cv.classList.remove('on'); }, 260);
   }
-  function next(){
-    setTimeout(() => {
-      const page = $('page');
-      if (page.classList.contains('on') && page.classList.contains('purple') && !document.hidden && !$('viewer').classList.contains('on')) bolt();
-      next();
-    }, 3500 + Math.random() * 9000); // somewhere between 3½ and 12½ seconds apart
+  (function next(){ setTimeout(() => { if (live()) bolt(); next(); }, 3500 + Math.random() * 9000); })();
+
+  // Arcs that chase a finger held on the page
+  function arcs(){
+    if (!finger) return;
+    cx.clearRect(0, 0, W, H);
+    const fx = finger.x * dpr(), fy = finger.y * dpr();
+    // a full-length arc from one edge of the screen, through the finger, to the opposite edge
+    const wob = (v, span) => v + (Math.random() - .5) * span;
+    const n = Math.random() < .5 ? 1 : 2;
+    for (let i = 0; i < n; i++) {
+      const vertical = Math.random() < .6;
+      const [sx, sy, ex, ey] = vertical
+        ? [wob(fx, W * .5), 0, wob(fx, W * .5), H]
+        : [0, wob(fy, H * .3), W, wob(fy, H * .3)];
+      const w = (i ? 1 : 1.5) * dpr();
+      stroke(path(sx, sy, fx, fy, Math.hypot(fx - sx, fy - sy) * .2), w);
+      stroke(path(fx, fy, ex, ey, Math.hypot(ex - fx, ey - fy) * .2), w);
+    }
+    // a little glow where it touches the finger
+    cx.shadowBlur = 24; cx.shadowColor = '#ff2bd6'; cx.fillStyle = 'rgba(255,200,245,.9)';
+    cx.beginPath(); cx.arc(fx, fy, 3 * dpr(), 0, 7); cx.fill();
+    cv.style.visibility = Math.random() < .15 ? 'hidden' : '';   // crackle
+    setTimeout(() => requestAnimationFrame(arcs), 55);
   }
-  next();
+  const pt = e => { const t = e.touches ? e.touches[0] : e; return t && { x: t.clientX, y: t.clientY }; };
+  function down(e){
+    if (!live() || e.target.closest('textarea, input, .modal')) return;
+    const p = pt(e); if (!p) return;
+    clearTimeout(fadeT); const was = finger; finger = p;
+    if (!was) { size(); cv.classList.add('on'); arcs(); }
+  }
+  function move(e){ if (finger) { const p = pt(e); if (p) finger = p; } }
+  function up(){
+    if (!finger) return;
+    finger = null; cv.style.visibility = '';
+    fadeT = setTimeout(() => cv.classList.remove('on'), 60);
+  }
+  const page = $('page');
+  page.addEventListener('touchstart', down, { passive: true });
+  page.addEventListener('touchmove', move, { passive: true });
+  page.addEventListener('touchend', e => { if (!e.touches.length) up(); }, { passive: true });
+  page.addEventListener('touchcancel', up, { passive: true });
+  page.addEventListener('mousedown', down); addEventListener('mousemove', move); addEventListener('mouseup', up);
 })();
 // While a story plays, the home page cover pictures slowly fade one into the next behind it
 let slideTimer = null;
