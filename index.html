@@ -13,7 +13,8 @@
 <title>Gintz Bros</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#141210;color:#f3e7c9;font-family:-apple-system,Arial,sans-serif}
+html,body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;height:100%;background:#141210;color:#f3e7c9;font-family:-apple-system,Arial,sans-serif}
+input,textarea,.bub,.msg{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 button{font:inherit;color:inherit;cursor:pointer}
 .hero{position:fixed;inset:0;background:#141210 center 30%/cover no-repeat;opacity:0;transition:opacity 2s ease-in-out}
 .hero.show{opacity:1}
@@ -22,6 +23,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1{position:fixed;top:calc(env(safe-area-inset-top) + 18px);width:100%;text-align:center;
  font:800 32px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:4px;color:#f3e7c9;-webkit-text-stroke:1px #b8862b;paint-order:stroke fill;
  text-shadow:0 2px 6px rgba(0,0,0,.85)}
+h1{animation:titleflash 1.8s ease-out .2s both}
+@keyframes titleflash{
+ 0%{color:#f3e7c9;text-shadow:0 2px 6px rgba(0,0,0,.85);filter:brightness(1)}
+ 18%{color:#ffc12e;-webkit-text-stroke-color:#ffdf80;text-shadow:0 0 8px #ffc94a,0 0 22px #f5a300,0 0 44px #e08a00,0 0 80px rgba(224,138,0,.8);filter:brightness(1.05)}
+ 40%{color:#ffcf5c;text-shadow:0 0 6px #ffc94a,0 0 18px #f5a300,0 0 34px rgba(224,138,0,.55);filter:brightness(1.02)}
+ 100%{color:#f3e7c9;text-shadow:0 2px 6px rgba(0,0,0,.85);filter:brightness(1)}
+}
 nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
 .btn{position:relative;padding:15px 0 17px;border-radius:14px;border:1px solid #000;
  background:linear-gradient(to bottom,#4a4744 0%,#2b2927 45%,#1a1918 100%);
@@ -31,7 +39,14 @@ nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px
 .btn:active{transform:translateY(4px);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 0 #0a0a0a,0 3px 6px rgba(0,0,0,.5)}
 nav{gap:14px !important}
-.boardbtn{position:fixed;top:calc(env(safe-area-inset-top) + 64px);left:14px;width:46px;height:46px;padding:0;font-size:22px;letter-spacing:0;z-index:2}
+.boardbtn{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:16px;width:34px;height:34px;padding:0;border-radius:50% !important;z-index:2;
+ background:transparent !important;border:4px solid #f0b429 !important;
+ animation:orbpulse 2s ease-in-out infinite}
+@keyframes orbpulse{
+ 0%,100%{border-color:#b8862b;box-shadow:0 0 3px 1px rgba(255,190,60,.3),inset 0 0 3px rgba(255,190,60,.3)}
+ 50%{border-color:#ffd65c;box-shadow:0 0 12px 4px rgba(255,200,70,.85),0 0 24px 8px rgba(255,170,40,.3),inset 0 0 8px 2px rgba(255,200,70,.6)}
+}
+.boardbtn.lit{animation:none;border-color:#fff0b0 !important;box-shadow:0 0 18px 7px rgba(255,210,90,.95),inset 0 0 10px 3px rgba(255,210,90,.8) !important}
 .btn.lit{border-color:#ffe2a8;color:#ffe2a8;transform:translateY(4px);
  box-shadow:inset 0 0 0 2px #ffd27a,inset 0 0 12px rgba(255,200,110,.7),0 1px 0 #5a2f10,0 0 0 2px #ffcf6e,0 0 16px 5px rgba(255,190,90,.9),0 0 36px 12px rgba(255,150,40,.5)}
 .wide{grid-column:1/3}
@@ -48,12 +63,22 @@ nav{gap:14px !important}
 .item .ph{display:flex;align-items:center;justify-content:center;font-size:28px}
 .item .nm{flex:1;font-size:17px;font-weight:600;line-height:1.3;word-break:break-word}
 .ren,.del{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #4a4038;background:#1a1714;font-size:16px}
+.wrap{flex:1;min-height:0;display:flex;flex-direction:column}
+.tabs{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid #3a332b}
+.tab{flex:1;min-width:0;white-space:nowrap;padding:10px 4px;border-radius:10px;border:1px solid #3a332b;background:#221d18;font-size:13px;font-weight:600;color:#cbbfa4}
+.tab.on{background:#3a2c1e;border-color:#c8782a;color:#ffd27a}
+.pager{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pager::-webkit-scrollbar{display:none}
+.pane{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;min-height:0}
+.paneadd{display:flex;gap:8px;padding:12px 14px 2px}
+.paneadd .small{flex:1;padding:12px 6px}
 .msg{width:100%;opacity:.75;line-height:1.5;padding:20px 4px;text-align:center}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
 .modal.on{display:flex}
 .card{background:#221d18;border:1px solid #6b5e4e;border-radius:14px;padding:22px;max-width:360px;line-height:1.5}
 .card h3{font:800 22px Impact,sans-serif;letter-spacing:2px;margin-bottom:10px}
 .card p{margin-bottom:10px;opacity:.9}
+.card .lbl{margin:14px 0 6px;font-weight:700;color:#ffd27a;opacity:1}
 .card .small{margin-top:8px;width:100%;padding:13px;display:block}
 .viewer{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:8}
 .viewer.on{display:flex}
@@ -66,6 +91,28 @@ nav{gap:14px !important}
 .compose textarea{flex:1;resize:none;height:44px;padding:11px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif}
 #signin{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);padding:0 14px;display:none}
 #signin .btn{width:100%}
+
+/* ---- Inner pages themed like the home screen ---- */
+.page{background:linear-gradient(to bottom,rgba(12,10,8,.45),rgba(12,10,8,.65)),url(bg-page.jpg) center/cover no-repeat #141210}
+.bar{background:rgba(14,12,10,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(232,178,58,.25)}
+.bar h2{color:#f3e7c9;-webkit-text-stroke:1px #b8862b;paint-order:stroke fill;text-shadow:0 2px 6px rgba(0,0,0,.85)}
+.small,.tab{border:1px solid #000;color:#f3e7c9;
+ background:linear-gradient(to bottom,#4a4744 0%,#2b2927 45%,#1a1918 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.4),0 3px 0 #0a0a0a,0 5px 10px rgba(0,0,0,.5);
+ transition:transform .06s,box-shadow .06s}
+.small.lit{color:#ffd27a;box-shadow:inset 0 0 0 2px #ffd27a,0 0 14px 3px rgba(255,190,90,.7)}
+.small:active,.tab:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #ffd27a,0 1px 0 #0a0a0a,0 0 14px 3px rgba(255,190,90,.7)}
+.small.go{color:#ffd27a;border-color:#000;background:linear-gradient(to bottom,#4a4744 0%,#2b2927 45%,#1a1918 100%)}
+.tabs{border-bottom:1px solid rgba(232,178,58,.2);padding:10px}
+.tab{font-weight:700;letter-spacing:.3px}
+.tab.on{color:#ffd27a;box-shadow:inset 0 0 0 2px #e8b23a,0 3px 0 #0a0a0a,0 0 12px 2px rgba(232,178,58,.45)}
+.item{background:rgba(30,27,24,.78);border:1px solid rgba(232,178,58,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.item:active{background:rgba(58,49,40,.85)}
+.bub{background:rgba(30,27,24,.82);border-color:rgba(232,178,58,.18)}
+.bub.me{background:rgba(74,52,32,.88);border-color:rgba(232,178,58,.4)}
+.compose{background:rgba(14,12,10,.6);border-top:1px solid rgba(232,178,58,.2)}
+.compose textarea{background:rgba(10,9,8,.8)}
+.msg{color:#e8dcc0}
 </style>
 </head>
 <body>
@@ -73,41 +120,99 @@ nav{gap:14px !important}
 <h1>GINTZ BROS</h1>
 
 <div id="signin"><button class="btn" onclick="signIn()">Sign in with Google</button></div>
-<button class="btn boardbtn" id="boardbtn" style="display:none" title="Family Board" onclick="press(this,()=>openBoard())">💬</button>
+<button class="btn boardbtn" id="boardbtn" style="display:none" title="Suggestions for the app" aria-label="Suggestions for the app" onclick="press(this,()=>openBoard())"></button>
 <nav id="menu" style="display:none">
   <button class="btn" onclick="press(this,()=>openSection('Garage'))">Garage</button>
   <button class="btn" onclick="press(this,()=>openSection('Adventure'))">Adventure</button>
   <button class="btn" onclick="press(this,()=>openSection('Tales'))">Tales</button>
-  <button class="btn" onclick="press(this,()=>openSection('Girl Stuff'))">Girl Stuff</button>
+  <button class="btn" onclick="press(this,()=>openSection('Gintz Girls'))">Gintz Girls</button>
 </nav>
 
 <div class="page" id="page">
   <div class="bar">
     <button class="small" onclick="closeSection()">‹ Back</button>
     <h2 id="title"></h2>
-    <button class="small go" onclick="$('addmenu').classList.add('on')">+ Add</button>
   </div>
-  <div class="list" id="list"></div>
+  <div id="gwrap" class="wrap">
+  <div class="tabs">
+    <button class="tab on" onclick="goPane(0,'pager')">💬 Chat</button>
+    <button class="tab" onclick="goPane(1,'pager')">📷 Photos &amp; Videos</button>
+    <button class="tab" onclick="goPane(2,'pager')">📄 Files</button>
+  </div>
+  <div class="pager" id="pager">
+    <div class="pane">
+      <div class="chat" id="schat"></div>
+      <div class="compose">
+        <textarea id="smsg" placeholder="Say something…"></textarea>
+        <button class="small go" onclick="sendSectionMsg()">Send</button>
+      </div>
+    </div>
+    <div class="pane">
+      <div class="paneadd"><button class="small go" onclick="pickMedia()">+ Add photos or videos</button></div>
+      <div class="list" id="lmedia"></div>
+    </div>
+    <div class="pane">
+      <div class="paneadd">
+        <button class="small go" onclick="pickFile()">+ Upload a file</button>
+        <button class="small go" onclick="openWriter()">✍️ Write</button>
+      </div>
+      <div class="list" id="lfiles"></div>
+    </div>
+  </div>
+  </div>
+  <div id="twrap" class="wrap" style="display:none">
+  <div class="tabs">
+    <button class="tab on" onclick="goPane(0,'tpager')">💡 Ideas</button>
+    <button class="tab" onclick="goPane(1,'tpager')">🤠 T Dub</button>
+    <button class="tab" onclick="goPane(2,'tpager')">📜 True</button>
+    <button class="tab" onclick="goPane(3,'tpager')">📚 Other</button>
+  </div>
+  <div class="pager" id="tpager">
+    <div class="pane">
+      <div class="paneadd"><button class="small go" onclick="openIdea()">💡 New Tale Idea</button></div>
+      <div class="chat" id="tchat"></div>
+      <div class="compose">
+        <textarea id="tmsg" placeholder="Reply or comment…"></textarea>
+        <button class="small go" onclick="sendIdea()">Post</button>
+      </div>
+    </div>
+    <div class="pane"><div class="paneadd"><button class="small go" onclick="pickFile()">+ Add a story</button><button class="small go" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt0"></div></div>
+    <div class="pane"><div class="paneadd"><button class="small go" onclick="pickFile()">+ Add a story</button><button class="small go" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt1"></div></div>
+    <div class="pane"><div class="paneadd"><button class="small go" onclick="pickFile()">+ Add a story</button><button class="small go" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt2"></div></div>
+  </div>
+  </div>
 </div>
 <div class="page" id="board">
   <div class="bar">
     <button class="small" onclick="closeBoard()">‹ Back</button>
-    <h2>FAMILY BOARD</h2>
+    <h2>SUGGESTIONS</h2>
   </div>
   <div class="chat" id="chat"></div>
   <div class="compose">
-    <textarea id="msg" placeholder="Say something to the family…"></textarea>
+    <textarea id="msg" placeholder="How could we make the app better?"></textarea>
     <button class="small go" onclick="sendMsg()">Send</button>
   </div>
 </div>
-<input type="file" id="file" multiple hidden onchange="askName(this.files)">
+<input type="file" id="file" multiple hidden onchange="askName(this.files,2)">
+<input type="file" id="fmedia" accept="image/*,video/*" multiple hidden onchange="askName(this.files,1)">
 
-<div class="modal" id="addmenu" onclick="if(event.target===this)this.classList.remove('on')">
-  <div class="card" style="width:100%">
-    <h3>ADD</h3>
-    <button class="small go" onclick="$('addmenu').classList.remove('on');pickFile()">📷  Photo, video or file</button>
-    <button class="small go" onclick="$('addmenu').classList.remove('on');openWriter()">✍️  Write something</button>
-    <button class="small" onclick="$('addmenu').classList.remove('on')">Cancel</button>
+<div class="modal" id="ideabox">
+  <div class="card" style="width:100%;max-height:92vh;overflow:auto">
+    <h3>💡 NEW TALE IDEA</h3>
+    <p class="lbl">Name of the tale</p>
+    <input id="ititle" type="text" maxlength="100" placeholder="e.g. Old T Dub and the Runaway Mule" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif">
+    <p class="lbl">Explain your story</p>
+    <textarea id="istory" placeholder="What happens? Tell it however you like." style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:22vh;resize:none"></textarea>
+    <button class="small" id="mic-istory" onclick="toggleMic('istory')">🎤 Talk instead of typing</button>
+    <p class="lbl">Explain your characters</p>
+    <textarea id="ichars" placeholder="Who's in it? What are they like?" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:16vh;resize:none"></textarea>
+    <button class="small" id="mic-ichars" onclick="toggleMic('ichars')">🎤 Talk instead of typing</button>
+    <p class="lbl">New characters? Add their pictures (optional)</p>
+    <button class="small" onclick="$('ipics').click()">📷 Add pictures</button>
+    <p id="ipicsn" style="opacity:.75;margin:6px 0 0"></p>
+    <input type="file" id="ipics" accept="image/*" multiple hidden onchange="$('ipicsn').textContent = this.files.length ? this.files.length + ' picture(s) added' : ''">
+    <button class="small go" style="margin-top:16px" onclick="postIdea()">Post idea</button>
+    <button class="small" onclick="stopMic();$('ideabox').classList.remove('on')">Cancel</button>
   </div>
 </div>
 
@@ -166,7 +271,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19a';
+const APP_VERSION = '2026-12-19p';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
@@ -181,6 +286,13 @@ function press(el, go){
   setTimeout(() => { go(); setTimeout(() => el.classList.remove('lit'), 300); }, 220);
 }
 
+// Hold a finger on the picture to keep it there; let go and the slideshow carries on
+let coverPaused = false, coverHeldAt = 0;
+const onCover = e => !e.target.closest('button, nav, header, .page, .modal, .viewer, #signin, a, input, textarea');
+document.addEventListener('pointerdown', e => { if (onCover(e)) coverPaused = true; });
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => {
+  if (coverPaused) { coverPaused = false; coverHeldAt = Date.now(); }
+}));
 // Cover slideshow: hero.jpg plus any pictures in the repo's "covers" folder
 (async function covers(){
   let pics = ['hero.jpg'];
@@ -196,6 +308,7 @@ function press(el, go){
   pics.forEach(p => { const i = new Image(); i.onload = () => ready.add(p); i.src = p; });
   let idx = 0, front = $('h1'), back = $('h2');
   setInterval(() => {
+    if (coverPaused || Date.now() - coverHeldAt < 3000) return;
     let next = idx;
     for (let k = 1; k <= pics.length; k++) {
       const j = (idx + k) % pics.length;
@@ -267,28 +380,89 @@ async function sectionId(name){
   if (folderIds[name]) return folderIds[name];
   if (!folderIds._top) folderIds._top = await findFolder(TOP);
   if (!folderIds._top) throw new Error('Could not find the Gintz Bros folder. Ask Lee to share it with you.');
-  const id = await findFolder(name, folderIds._top);
+  let id = await findFolder(name, folderIds._top);
+  if (!id && name === 'Gintz Girls') id = await findFolder('Girl Stuff', folderIds._top); // old folder name
   if (!id) throw new Error(`Could not find the ${name} folder.`);
   return folderIds[name] = id;
 }
 
-function setMsg(t){ $('list').innerHTML = `<div class="msg">${t}</div>`; }
+function setMsg(t, which){
+  (which ? [which] : current === 'Tales' ? ['lt0', 'lt1', 'lt2'] : ['lmedia', 'lfiles']).forEach(id => $(id).innerHTML = `<div class="msg">${t}</div>`);
+}
+let sectionTimer = null;
+function paneIndex(id){ const p = $(id); return Math.round(p.scrollLeft / (p.clientWidth || 1)); }
+function goPane(i, id){ const p = $(id); p.scrollTo({ left: i * p.clientWidth, behavior: 'smooth' }); }
+function markTabs(id){
+  const i = paneIndex(id);
+  $(id).parentNode.querySelectorAll('.tab').forEach((t, k) => t.classList.toggle('on', k === i));
+}
+document.addEventListener('DOMContentLoaded', () => {
+  ['pager', 'tpager'].forEach(id => $(id).addEventListener('scroll', () => markTabs(id), { passive: true }));
+});
+// Tales: three story pages, each backed by a subfolder of Tales (made automatically when first used).
+// Older stories sitting loose in Tales go to Old T Dub if "T Dub" is in the name, otherwise Other Tales.
+const TALE_FOLDERS = ['Old T Dub', 'True Event Tales', 'Other Tales'];
+async function taleFolder(i, create){
+  const key = 'tale' + i;
+  if (folderIds[key]) return folderIds[key];
+  const tales = await sectionId('Tales');
+  let id = await findFolder(TALE_FOLDERS[i], tales);
+  if (!id && create) {
+    const c = await (await api('/files?supportsAllDrives=true&fields=id', { method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: TALE_FOLDERS[i], mimeType: FOLDER, parents: [tales] }) })).json();
+    id = c.id;
+  }
+  return id ? (folderIds[key] = id) : null;
+}
+// Where an upload or a written story goes, and which list shows its progress
+async function target(kind){
+  if (current === 'Tales') { const i = Math.max(0, paneIndex('tpager') - 1); return { folder: await taleFolder(i, true), pane: 'lt' + i }; }
+  return { folder: await sectionId(current), pane: kind === 1 ? 'lmedia' : 'lfiles' };
+}
 function clearBlobs(){ blobUrls.forEach(u => URL.revokeObjectURL(u)); blobUrls = []; }
 
 async function openSection(name){
   current = name; $('title').textContent = name.toUpperCase();
-  $('page').classList.add('on'); setMsg('Loading…');
-  try { await loadList(); } catch(e){ setMsg(e.message); }
+  const tales = name === 'Tales';
+  $('gwrap').style.display = tales ? 'none' : 'flex'; $('twrap').style.display = tales ? 'flex' : 'none';
+  $('page').classList.add('on'); $('pager').scrollLeft = 0; $('tpager').scrollLeft = 0;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === t.parentNode.firstElementChild));
+  setMsg('Loading…');
+  loadList().catch(e => setMsg(e.message));
+  const box = tales ? 'tchat' : 'schat';
+  $(box).innerHTML = '<div class="msg">Loading…</div>';
+  loadSectionChat(true).catch(e => { $(box).innerHTML = `<div class="msg">${e.message}</div>`; });
+  clearInterval(sectionTimer);
+  sectionTimer = setInterval(() => { if (current) loadSectionChat(false).catch(() => {}); }, 20000);
 }
-function closeSection(){ $('page').classList.remove('on'); current = null; clearBlobs(); }
+function closeSection(){ $('page').classList.remove('on'); current = null; clearBlobs(); clearInterval(sectionTimer); }
 
+const LIST_FIELDS = 'files(id,name,mimeType,webViewLink,hasThumbnail,thumbnailLink,ownedByMe,capabilities(canRename))';
+async function filesIn(folderId){
+  if (!folderId) return [];
+  const r = await (await api(`/files?q=${q(`'${folderId}' in parents and trashed=false`)}&orderBy=modifiedTime desc&pageSize=200&fields=${LIST_FIELDS}&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+  return r.files.filter(f => !f.name.startsWith('_'));
+}
+function fill(listId, files, emptyText){
+  if (!files.length) { setMsg(emptyText, listId); return; }
+  $(listId).innerHTML = ''; files.forEach(f => $(listId).appendChild(tile(f)));
+}
 async function loadList(){
   clearBlobs();
-  const id = await sectionId(current);
-  const r = await (await api(`/files?q=${q(`'${id}' in parents and trashed=false`)}&orderBy=modifiedTime desc&pageSize=200&fields=files(id,name,mimeType,webViewLink,hasThumbnail,thumbnailLink,ownedByMe,capabilities(canRename))&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
-  if (!r.files.length) { setMsg('Nothing here yet.<br>Tap <b>+ Add</b> to put something in.'); return; }
-  $('list').innerHTML = '';
-  for (const f of r.files) $('list').appendChild(tile(f));
+  if (current === 'Tales') {
+    const loose = (await filesIn(await sectionId('Tales'))).filter(f => f.mimeType !== FOLDER);
+    const tdub = f => /t[\s-]*dub/i.test(f.name);
+    const [a, b, c] = await Promise.all([0, 1, 2].map(async i => filesIn(await taleFolder(i, false))));
+    fill('lt0', a.concat(loose.filter(tdub)), 'No Old T Dub tales yet.<br>Tap <b>+ Add a story</b> or <b>Write</b>.');
+    fill('lt1', b, 'No true-event tales yet.<br>Tap <b>+ Add a story</b> or <b>Write</b>.');
+    fill('lt2', c.concat(loose.filter(f => !tdub(f))), 'No other tales yet.<br>Tap <b>+ Add a story</b> or <b>Write</b>.');
+    return;
+  }
+  const files = await filesIn(await sectionId(current));
+  const media = files.filter(f => f.mimeType.startsWith('image/') || f.mimeType.startsWith('video/'));
+  fill('lmedia', media, 'No photos or videos yet.<br>Tap <b>+ Add photos or videos</b> above.');
+  fill('lfiles', files.filter(f => !media.includes(f)), 'No files yet.<br>Upload a PDF, story or document, or tap <b>Write</b>.');
 }
 
 function icon(m){
@@ -392,37 +566,43 @@ async function removeFile(f){
 }
 function closeViewer(){ $('viewer').classList.remove('on'); $('vbody').innerHTML = ''; }
 
-// ---- Family Board: messages are stored as comments on a "Family Board" doc in the Gintz Bros folder
-const BOARD = 'Family Board';
-let boardId = null, boardTimer = null;
-async function getBoard(){
-  if (boardId) return boardId;
-  if (!folderIds._top) folderIds._top = await findFolder(TOP);
-  if (!folderIds._top) throw new Error('Could not find the Gintz Bros folder.');
-  const query = `name='${BOARD}' and '${folderIds._top}' in parents and trashed=false`;
+// ---- Chats: messages are stored as comments on a Google Doc.
+// Family Board = "Family Board" doc in the Gintz Bros folder; each section = "_Chat" doc in its folder.
+const BOARD = 'App Suggestions';
+const chatDocs = {};
+let boardTimer = null;
+async function getChatDoc(parentId, name){
+  const key = parentId + '/' + name;
+  if (chatDocs[key]) return chatDocs[key];
+  const query = `name='${name}' and '${parentId}' in parents and trashed=false`;
   const r = await (await api(`/files?q=${q(query)}&fields=files(id)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
-  if (r.files[0]) return boardId = r.files[0].id;
+  if (r.files[0]) return chatDocs[key] = r.files[0].id;
   const c = await (await api('/files?supportsAllDrives=true&fields=id', { method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name: BOARD, mimeType: 'application/vnd.google-apps.document', parents: [folderIds._top] }) })).json();
-  return boardId = c.id;
+    body: JSON.stringify({ name, mimeType: 'application/vnd.google-apps.document', parents: [parentId] }) })).json();
+  return chatDocs[key] = c.id;
 }
+async function getBoard(){
+  if (!folderIds._top) folderIds._top = await findFolder(TOP);
+  if (!folderIds._top) throw new Error('Could not find the Gintz Bros folder.');
+  return getChatDoc(folderIds._top, BOARD);
+}
+async function getSectionChat(){ return getChatDoc(await sectionId(current), current === 'Tales' ? '_Ideas' : '_Chat'); }
 function when(t){
   const d = new Date(t), now = new Date();
   const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   return d.toDateString() === now.toDateString() ? time : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + time;
 }
-async function loadBoard(scroll){
-  const id = await getBoard();
+async function showComments(docId, boxId, scroll, emptyText){
   let all = [], page = '';
   do {
-    const r = await (await api(`/files/${id}/comments?pageSize=100&includeDeleted=false&fields=nextPageToken,comments(id,content,createdTime,author(displayName,me))${page ? '&pageToken=' + page : ''}`)).json();
+    const r = await (await api(`/files/${docId}/comments?pageSize=100&includeDeleted=false&fields=nextPageToken,comments(id,content,createdTime,author(displayName,me))${page ? '&pageToken=' + page : ''}`)).json();
     all = all.concat(r.comments || []); page = r.nextPageToken;
   } while (page);
   all.sort((a, b) => a.createdTime < b.createdTime ? -1 : 1);
-  const box = $('chat');
+  const box = $(boxId);
   const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
-  if (!all.length) { box.innerHTML = '<div class="msg">No messages yet. Say hi to the family!</div>'; return; }
+  if (!all.length) { box.innerHTML = `<div class="msg">${emptyText}</div>`; return; }
   box.innerHTML = '';
   for (const c of all) {
     const d = document.createElement('div'); d.className = 'bub' + (c.author && c.author.me ? ' me' : '');
@@ -433,6 +613,26 @@ async function loadBoard(scroll){
   }
   if (scroll || atBottom) box.scrollTop = box.scrollHeight;
 }
+async function postComment(docId, inputId){
+  const text = $(inputId).value.trim();
+  if (!text) return false;
+  $(inputId).disabled = true;
+  try {
+    await api(`/files/${docId}/comments?fields=id`, { method: 'POST',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: text }) });
+    $(inputId).value = '';
+    return true;
+  } catch(e){ alert('Could not send: ' + e.message); return false; }
+  finally { $(inputId).disabled = false; }
+}
+async function loadBoard(scroll){ return showComments(await getBoard(), 'chat', scroll, 'No suggestions yet. Got an idea to make the app better? Post it here and Lee will see it.'); }
+async function loadSectionChat(scroll){
+  const name = current;
+  const id = await getSectionChat();
+  if (name !== current) return;
+  if (name === 'Tales') return showComments(id, 'tchat', scroll, 'No ideas yet. Post an idea for a new tale!');
+  return showComments(id, 'schat', scroll, `No messages in ${name} yet. Start the conversation!`);
+}
 async function openBoard(){
   $('board').classList.add('on'); $('chat').innerHTML = '<div class="msg">Loading…</div>';
   try { await loadBoard(true); } catch(e){ $('chat').innerHTML = `<div class="msg">${e.message}</div>`; }
@@ -440,19 +640,72 @@ async function openBoard(){
   boardTimer = setInterval(() => loadBoard(false).catch(() => {}), 20000);
 }
 function closeBoard(){ $('board').classList.remove('on'); clearInterval(boardTimer); }
-async function sendMsg(){
-  const text = $('msg').value.trim();
-  if (!text) return;
-  $('msg').disabled = true;
-  try {
-    const id = await getBoard();
-    await api(`/files/${id}/comments?fields=id`, { method: 'POST',
-      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: text }) });
-    $('msg').value = '';
-    await loadBoard(true);
-  } catch(e){ alert('Could not send: ' + e.message); }
-  $('msg').disabled = false;
+async function sendMsg(){ if (await postComment(await getBoard(), 'msg')) await loadBoard(true); }
+async function sendSectionMsg(){ if (await postComment(await getSectionChat(), 'smsg')) await loadSectionChat(true); }
+// Talk instead of type: speech is turned into text in the box
+let rec = null, recField = null;
+function stopMic(){ if (rec) rec.stop(); }
+function toggleMic(field){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Talking isn\'t available here. Tap the box, then tap the 🎤 on your keyboard to talk instead.'); return; }
+  if (rec) { const same = recField === field; rec.stop(); if (same) return; }
+  const btn = $('mic-' + field);
+  rec = new SR(); recField = field; rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = true;
+  const start = $(field).value ? $(field).value.trim() + ' ' : '';
+  rec.onresult = e => {
+    let text = '';
+    for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript;
+    $(field).value = start + text;
+  };
+  rec.onend = () => { rec = null; recField = null; btn.textContent = '🎤 Talk instead of typing'; btn.classList.remove('lit'); };
+  rec.onerror = ev => { if (ev.error === 'not-allowed') alert('Allow the microphone for this app to talk your idea.'); };
+  rec.start();
+  btn.textContent = '⏹ Listening… tap to stop'; btn.classList.add('lit');
 }
+function openIdea(){
+  ['ititle', 'istory', 'ichars'].forEach(id => $(id).value = '');
+  $('ipics').value = ''; $('ipicsn').textContent = '';
+  $('ideabox').classList.add('on'); setTimeout(() => $('ititle').focus(), 50);
+}
+async function makeFolder(name, parent){
+  const c = await (await api('/files?supportsAllDrives=true&fields=id', { method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, mimeType: FOLDER, parents: [parent] }) })).json();
+  return c.id;
+}
+// Each idea is saved as its own folder in Tales > Tale Ideas (the write-up + character pictures),
+// and announced on the Ideas page so everyone sees it.
+async function postIdea(){
+  stopMic();
+  const title = $('ititle').value.trim().replace(/[\/\\]/g, '-') || 'Untitled tale';
+  const story = $('istory').value.trim(), chars = $('ichars').value.trim();
+  const pics = Array.from($('ipics').files);
+  if (!story) { alert('Tell us your story first.'); return; }
+  $('ideabox').classList.remove('on');
+  $('tchat').insertAdjacentHTML('beforeend', '<div class="msg" id="ideasaving">Saving your idea…</div>');
+  try {
+    const tales = await sectionId('Tales');
+    if (!folderIds.ideas) folderIds.ideas = (await findFolder('Tale Ideas', tales)) || (await makeFolder('Tale Ideas', tales));
+    let who = '';
+    try { who = (await (await api('/about?fields=user(displayName)')).json()).user.displayName; } catch(e){}
+    const date = new Date().toLocaleDateString();
+    const folder = await makeFolder(`${title} (${date})`, folderIds.ideas);
+    const text = `NEW TALE IDEA: ${title}\nFrom: ${who || 'someone in the family'}\nDate: ${date}\n\nTHE STORY\n${story}\n\nTHE CHARACTERS\n${chars || '(not described)'}\n\nCharacter pictures: ${pics.length}\n`;
+    const meta = new Blob([JSON.stringify({ name: `Idea - ${title}`, parents: [folder], mimeType: 'application/vnd.google-apps.document' })], { type: 'application/json' });
+    const form = new FormData(); form.append('metadata', meta); form.append('file', new Blob([text], { type: 'text/plain' }));
+    await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
+    for (const p of pics) {
+      const m = new Blob([JSON.stringify({ name: p.name, parents: [folder] })], { type: 'application/json' });
+      const f = new FormData(); f.append('metadata', m); f.append('file', p);
+      await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: f });
+    }
+    const short = story.length > 280 ? story.slice(0, 280) + '…' : story;
+    $('tmsg').value = `💡 New tale idea: ${title}\n\n${short}` + (pics.length ? `\n\n📷 ${pics.length} character picture(s)` : '');
+    await sendIdea();
+  } catch(e){ alert('Could not save the idea: ' + e.message); }
+  const s = $('ideasaving'); if (s) s.remove();
+}
+async function sendIdea(){ if (await postComment(await getSectionChat(), 'tmsg')) await loadSectionChat(true); }
 
 function openWriter(){
   $('wtitle').value = ''; $('wbody').value = '';
@@ -463,20 +716,22 @@ async function saveWriting(){
   const body = $('wbody').value;
   if (!body.trim()) { alert('Write something first.'); return; }
   $('writer').classList.remove('on');
-  setMsg('Saving…');
+  let pane = 'lfiles';
   try {
-    const id = await sectionId(current);
+    const t = await target(2); const id = t.folder; pane = t.pane;
+    setMsg('Saving…', pane);
     const meta = new Blob([JSON.stringify({ name: title, parents: [id], mimeType: 'application/vnd.google-apps.document' })], { type: 'application/json' });
     const form = new FormData(); form.append('metadata', meta); form.append('file', new Blob([body], { type: 'text/plain' }));
     await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
     await loadList();
-  } catch(e){ setMsg('Could not save: ' + e.message); }
+  } catch(e){ setMsg('Could not save: ' + e.message, pane); }
 }
 
 function pickFile(){ $('file').value = ''; $('file').click(); }
-let chosen = [];
-function askName(files){
-  chosen = Array.from(files);
+function pickMedia(){ $('fmedia').value = ''; $('fmedia').click(); }
+let chosen = [], chosenKind = 2;
+function askName(files, kind){
+  chosen = Array.from(files); chosenKind = kind;
   if (!chosen.length) return;
   $('nameinput').value = '';
   $('namehint').textContent = chosen.length > 1
@@ -489,26 +744,27 @@ function cancelName(){ $('namer').classList.remove('on'); chosen = []; }
 function confirmName(){
   const title = $('nameinput').value.trim().replace(/[\/\\]/g, '-');
   $('namer').classList.remove('on');
-  upload(chosen, title); chosen = [];
+  upload(chosen, title, chosenKind); chosen = [];
 }
 function fileName(file, title, i, total){
   if (!title) return file.name;
   const m = file.name.match(/\.[^.]+$/);
   return title + (total > 1 ? ` ${i}` : '') + (m ? m[0] : '');
 }
-async function upload(files, title){
+async function upload(files, title, kind){
   if (!files.length) return;
+  let pane = kind === 1 ? 'lmedia' : 'lfiles';
   try {
-    const id = await sectionId(current);
+    const t = await target(kind); const id = t.folder; pane = t.pane;
     let n = 0;
     for (const file of files) {
-      setMsg(`Uploading ${++n} of ${files.length}…`);
+      setMsg(`Uploading ${++n} of ${files.length}…`, pane);
       const meta = new Blob([JSON.stringify({ name: fileName(file, title, n, files.length), parents: [id] })], { type: 'application/json' });
       const form = new FormData(); form.append('metadata', meta); form.append('file', file);
       await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
     }
     await loadList();
-  } catch(e){ setMsg('Upload failed: ' + e.message); }
+  } catch(e){ setMsg('Upload failed: ' + e.message, pane); }
 }
 </script>
 </body>
