@@ -22,9 +22,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1{position:fixed;top:calc(env(safe-area-inset-top) + 18px);width:100%;text-align:center;
  font:800 30px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:4px;text-shadow:0 2px 8px #000}
 nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
-.btn{padding:16px 0;border-radius:12px;border:1.5px solid rgba(243,231,201,.7);background:rgba(25,22,18,.72);
- backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-weight:700;font-size:15px;letter-spacing:2px;text-transform:uppercase}
-.btn:active{background:rgba(200,120,40,.85)}
+.btn{position:relative;padding:15px 0 17px;border-radius:14px;border:1px solid #2a1a0c;
+ background:linear-gradient(to bottom,#d98a3a 0%,#b8692a 45%,#9a5420 100%);
+ color:#fff6e6;font-weight:800;font-size:15px;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.6);
+ box-shadow:inset 0 1px 0 rgba(255,235,200,.55),inset 0 -2px 0 rgba(0,0,0,.25),0 5px 0 #5a2f10,0 8px 14px rgba(0,0,0,.55);
+ transition:transform .06s,box-shadow .06s}
+.btn:active{transform:translateY(4px);
+ box-shadow:inset 0 1px 0 rgba(255,235,200,.4),inset 0 -1px 0 rgba(0,0,0,.25),0 1px 0 #5a2f10,0 3px 6px rgba(0,0,0,.5)}
+nav{gap:14px !important}
+.btn.lit{border-color:#ffe2a8;transform:translateY(4px);
+ box-shadow:inset 0 0 0 2px #ffd27a,inset 0 0 12px rgba(255,200,110,.7),0 1px 0 #5a2f10,0 0 0 2px #ffcf6e,0 0 16px 5px rgba(255,190,90,.9),0 0 36px 12px rgba(255,150,40,.5)}
 .wide{grid-column:1/3}
 .page{position:fixed;inset:0;background:#1a1714;display:none;flex-direction:column}
 .page.on{display:flex}
@@ -49,6 +56,12 @@ nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px
 .viewer{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:8}
 .viewer.on{display:flex}
 .viewer img,.viewer video{flex:1;width:100%;min-height:0;object-fit:contain}
+.chat{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.bub{background:#2a241e;border:1px solid #3a332b;border-radius:12px;padding:10px 12px;max-width:88%;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.bub.me{align-self:flex-end;background:#4a3420;border-color:#6b4a2a}
+.bub .who{font-size:12px;opacity:.65;margin-bottom:3px}
+.compose{display:flex;gap:8px;padding:10px 14px calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid #3a332b}
+.compose textarea{flex:1;resize:none;height:44px;padding:11px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif}
 #signin{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);padding:0 14px;display:none}
 #signin .btn{width:100%}
 </style>
@@ -59,10 +72,11 @@ nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px
 
 <div id="signin"><button class="btn" onclick="signIn()">Sign in with Google</button></div>
 <nav id="menu" style="display:none">
-  <button class="btn" onclick="openSection('Garage')">Garage</button>
-  <button class="btn" onclick="openSection('Adventure')">Adventure</button>
-  <button class="btn" onclick="openSection('Tales')">Tales</button>
-  <button class="btn" onclick="openSection('Girl Stuff')">Girl Stuff</button>
+  <button class="btn" onclick="press(this,()=>openSection('Garage'))">Garage</button>
+  <button class="btn" onclick="press(this,()=>openSection('Adventure'))">Adventure</button>
+  <button class="btn" onclick="press(this,()=>openSection('Tales'))">Tales</button>
+  <button class="btn" onclick="press(this,()=>openSection('Girl Stuff'))">Girl Stuff</button>
+  <button class="btn wide" onclick="press(this,()=>openBoard())">💬 Family Board</button>
 </nav>
 
 <div class="page" id="page">
@@ -72,6 +86,17 @@ nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px
     <button class="small go" onclick="pickFile()">+ Add</button>
   </div>
   <div class="list" id="list"></div>
+</div>
+<div class="page" id="board">
+  <div class="bar">
+    <button class="small" onclick="closeBoard()">‹ Back</button>
+    <h2>FAMILY BOARD</h2>
+  </div>
+  <div class="chat" id="chat"></div>
+  <div class="compose">
+    <textarea id="msg" placeholder="Say something to the family…"></textarea>
+    <button class="small go" onclick="sendMsg()">Send</button>
+  </div>
 </div>
 <input type="file" id="file" multiple hidden onchange="askName(this.files)">
 
@@ -87,7 +112,7 @@ nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px
 </div>
 
 <div class="viewer" id="viewer">
-  <div class="bar"><button class="small" onclick="closeViewer()">‹ Back</button><h2 id="vtitle" style="font-size:16px;letter-spacing:1px"></h2></div>
+  <div class="bar"><button class="small" onclick="closeViewer()">‹ Back</button><h2 id="vtitle" style="font-size:16px;letter-spacing:1px"></h2><a class="small" id="vlink" target="_blank" style="text-decoration:none">Open in Drive</a></div>
   <div id="vbody" style="flex:1;display:flex;min-height:0"></div>
 </div>
 
@@ -113,6 +138,10 @@ let tokenClient, token = null, tokenExp = 0, pending = null;
 let folderIds = {}, current = null, blobUrls = [];
 
 const $ = id => document.getElementById(id);
+function press(el, go){
+  el.classList.add('lit');
+  setTimeout(() => { go(); setTimeout(() => el.classList.remove('lit'), 300); }, 220);
+}
 
 // Cover slideshow: hero.jpg plus any pictures in the repo's "covers" folder
 (async function covers(){
@@ -124,10 +153,18 @@ const $ = id => document.getElementById(id);
       .forEach(f => pics.push('covers/' + encodeURIComponent(f.name)));
   } catch(e){}
   if (pics.length < 2) return;
-  for (const p of pics) { const i = new Image(); i.src = p; }
+  // Only fade to a picture once it has fully loaded, so there's never a dark gap
+  const ready = new Set(['hero.jpg']);
+  pics.forEach(p => { const i = new Image(); i.onload = () => ready.add(p); i.src = p; });
   let idx = 0, front = $('h1'), back = $('h2');
   setInterval(() => {
-    idx = (idx + 1) % pics.length;
+    let next = idx;
+    for (let k = 1; k <= pics.length; k++) {
+      const j = (idx + k) % pics.length;
+      if (ready.has(pics[j])) { next = j; break; }
+    }
+    if (next === idx) return;
+    idx = next;
     back.style.backgroundImage = `url("${pics[idx]}")`;
     back.classList.add('show'); front.classList.remove('show');
     [front, back] = [back, front];
@@ -252,16 +289,23 @@ async function loadThumb(f, b){
   } catch(e){}
 }
 async function openFile(f){
-  if (f.mimeType === FOLDER || !(f.mimeType.startsWith('image/') || f.mimeType.startsWith('video/'))) {
-    window.open(f.webViewLink, '_blank'); return;
-  }
-  $('vtitle').textContent = f.name; $('vbody').innerHTML = '<div class="msg" style="margin:auto">Loading…</div>';
+  const m = f.mimeType;
+  const media = m.startsWith('video/') || m.startsWith('audio/');
+  if (m === FOLDER || !(m.startsWith('image/') || media)) { window.open(f.webViewLink, '_blank'); return; }
+  $('vtitle').textContent = f.name.replace(/\.[^.]+$/, '');
+  $('vlink').href = f.webViewLink;
   $('viewer').classList.add('on');
+  if (media) {
+    // Drive's own player streams it, so it starts playing right away instead of downloading first
+    $('vbody').innerHTML = `<iframe src="https://drive.google.com/file/d/${f.id}/preview" allow="autoplay; fullscreen" allowfullscreen
+      style="flex:1;width:100%;border:0;background:#000"></iframe>`;
+    return;
+  }
+  $('vbody').innerHTML = '<div class="msg" style="margin:auto">Loading…</div>';
   try {
     const blob = await (await api(`/files/${f.id}?alt=media`)).blob();
     const u = URL.createObjectURL(blob); blobUrls.push(u);
-    $('vbody').innerHTML = f.mimeType.startsWith('image/')
-      ? `<img src="${u}" alt="">` : `<video src="${u}" controls playsinline></video>`;
+    $('vbody').innerHTML = `<img src="${u}" alt="">`;
   } catch(e){ $('vbody').innerHTML = `<div class="msg" style="margin:auto">${e.message}</div>`; }
 }
 async function renameFile(f){
@@ -287,6 +331,68 @@ async function removeFile(f){
   } catch(e){ alert('Could not delete: ' + e.message); }
 }
 function closeViewer(){ $('viewer').classList.remove('on'); $('vbody').innerHTML = ''; }
+
+// ---- Family Board: messages are stored as comments on a "Family Board" doc in the Gintz Bros folder
+const BOARD = 'Family Board';
+let boardId = null, boardTimer = null;
+async function getBoard(){
+  if (boardId) return boardId;
+  if (!folderIds._top) folderIds._top = await findFolder(TOP);
+  if (!folderIds._top) throw new Error('Could not find the Gintz Bros folder.');
+  const query = `name='${BOARD}' and '${folderIds._top}' in parents and trashed=false`;
+  const r = await (await api(`/files?q=${q(query)}&fields=files(id)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+  if (r.files[0]) return boardId = r.files[0].id;
+  const c = await (await api('/files?supportsAllDrives=true&fields=id', { method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: BOARD, mimeType: 'application/vnd.google-apps.document', parents: [folderIds._top] }) })).json();
+  return boardId = c.id;
+}
+function when(t){
+  const d = new Date(t), now = new Date();
+  const time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  return d.toDateString() === now.toDateString() ? time : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + time;
+}
+async function loadBoard(scroll){
+  const id = await getBoard();
+  let all = [], page = '';
+  do {
+    const r = await (await api(`/files/${id}/comments?pageSize=100&includeDeleted=false&fields=nextPageToken,comments(id,content,createdTime,author(displayName,me))${page ? '&pageToken=' + page : ''}`)).json();
+    all = all.concat(r.comments || []); page = r.nextPageToken;
+  } while (page);
+  all.sort((a, b) => a.createdTime < b.createdTime ? -1 : 1);
+  const box = $('chat');
+  const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+  if (!all.length) { box.innerHTML = '<div class="msg">No messages yet. Say hi to the family!</div>'; return; }
+  box.innerHTML = '';
+  for (const c of all) {
+    const d = document.createElement('div'); d.className = 'bub' + (c.author && c.author.me ? ' me' : '');
+    const w = document.createElement('div'); w.className = 'who';
+    w.textContent = `${(c.author && c.author.displayName) || 'Someone'} · ${when(c.createdTime)}`;
+    const t = document.createElement('div'); t.textContent = c.content;
+    d.append(w, t); box.appendChild(d);
+  }
+  if (scroll || atBottom) box.scrollTop = box.scrollHeight;
+}
+async function openBoard(){
+  $('board').classList.add('on'); $('chat').innerHTML = '<div class="msg">Loading…</div>';
+  try { await loadBoard(true); } catch(e){ $('chat').innerHTML = `<div class="msg">${e.message}</div>`; }
+  clearInterval(boardTimer);
+  boardTimer = setInterval(() => loadBoard(false).catch(() => {}), 20000);
+}
+function closeBoard(){ $('board').classList.remove('on'); clearInterval(boardTimer); }
+async function sendMsg(){
+  const text = $('msg').value.trim();
+  if (!text) return;
+  $('msg').disabled = true;
+  try {
+    const id = await getBoard();
+    await api(`/files/${id}/comments?fields=id`, { method: 'POST',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: text }) });
+    $('msg').value = '';
+    await loadBoard(true);
+  } catch(e){ alert('Could not send: ' + e.message); }
+  $('msg').disabled = false;
+}
 
 function pickFile(){ $('file').value = ''; $('file').click(); }
 let chosen = [];
