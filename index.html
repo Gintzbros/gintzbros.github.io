@@ -96,6 +96,19 @@ nav{gap:14px !important}
 .viewer{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:8}
 .viewer.on{display:flex}
 .viewer img,.viewer video{flex:1;width:100%;min-height:0;object-fit:contain}
+/* Story player: themed background, or the story's own cover picture */
+.aplayer{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:#000 url(bg-page.jpg) center/cover no-repeat}
+.aplayer{align-items:flex-end}
+.aplayer .as{position:absolute;inset:0;background:center 30%/cover no-repeat;opacity:0;transition:opacity 1.6s ease}
+.aplayer .as.show{opacity:1}
+.aplayer::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 35%,rgba(0,0,0,.8))}
+.aplayer .ain{position:relative;z-index:1;width:100%;padding:24px 24px calc(env(safe-area-inset-bottom) + 28px);text-align:center}
+.aplayer .acover:empty{display:none}
+.aplayer .acover{width:min(48vw,200px);aspect-ratio:3/4;margin:0 auto 18px;border-radius:14px;border:2px solid #b8862b;
+  box-shadow:0 10px 40px rgba(0,0,0,.7),0 0 24px rgba(255,193,46,.25);display:flex;align-items:center;justify-content:center;
+  font-size:72px;background:rgba(20,18,16,.6) center/cover no-repeat;transition:background-image .5s}
+.aplayer .atitle{font-size:20px;font-weight:700;margin-bottom:22px;color:#f3e7c9;text-shadow:0 2px 8px #000}
 .chat{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .bub{background:#2a241e;border:1px solid #3a332b;border-radius:12px;padding:10px 12px;max-width:88%;line-height:1.4;white-space:pre-wrap;word-break:break-word}
 .bub.me{align-self:flex-end;background:#4a3420;border-color:#6b4a2a}
@@ -300,7 +313,7 @@ nav{gap:14px !important}
       <ol class="howto">
         <li>Paste your story into ElevenLabs (or any voice app) and pick a voice.</li>
         <li>Download the MP3 to your phone.</li>
-        <li>In Tales, go to your story's page and tap <b>+ Add a story</b>.</li>
+        <li>In Tales, go to your story's page and tap <b>+ Add a story</b>. Give it the same name as your story, so the app knows who's in it.</li>
       </ol>
       <button class="small" onclick="askHelp('the VOICE (please record it for me)', wTitle)">🙋 Ask the family to do the voice for me</button>
       <button class="small go" style="margin-top:16px" onclick="closeWizard()">🎉 All done</button>
@@ -395,7 +408,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zd';
+const APP_VERSION = '2026-12-19zi';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
@@ -418,8 +431,9 @@ document.addEventListener('pointerdown', e => { if (onCover(e)) coverPaused = tr
   if (coverPaused) { coverPaused = false; coverHeldAt = Date.now(); }
 }));
 // Cover slideshow: hero.jpg plus any pictures in the repo's "covers" folder
+let coverPics = ['hero.jpg'], coverReady = new Set(['hero.jpg']);
 (async function covers(){
-  let pics = ['hero.jpg'];
+  let pics = coverPics;
   try {
     const r = await fetch('https://api.github.com/repos/Gintzbros/gintzbros.github.io/contents/covers');
     if (r.ok) (await r.json())
@@ -428,7 +442,7 @@ document.addEventListener('pointerdown', e => { if (onCover(e)) coverPaused = tr
   } catch(e){}
   if (pics.length < 2) return;
   // Only fade to a picture once it has fully loaded, so there's never a dark gap
-  const ready = new Set(['hero.jpg']);
+  const ready = coverReady;
   pics.forEach(p => { const i = new Image(); i.onload = () => ready.add(p); i.src = p; });
   let idx = 0, front = $('h1'), back = $('h2');
   setInterval(() => {
@@ -655,12 +669,13 @@ async function openFile(f){
       const isVid = m.startsWith('video/');
       $('vbody').innerHTML = isVid
         ? `<video src="${src}" controls autoplay playsinline preload="auto" style="flex:1;width:100%;min-height:0;background:#000"></video>`
-        : `<div style="margin:auto;width:100%;padding:24px;text-align:center">
-             <div style="font-size:64px;margin-bottom:14px">🎧</div>
-             <div style="font-size:20px;font-weight:700;margin-bottom:22px" id="atitle"></div>
-             <audio src="${src}" controls autoplay preload="auto" style="width:100%"></audio>
-           </div>`;
-      if (!isVid) $('atitle').textContent = f.name.replace(/\.[^.]+$/, '');
+        : `<div class="aplayer"><div class="as show" id="as1"></div><div class="as" id="as2"></div>
+             <div class="ain">
+               <div class="acover" id="acover"></div>
+               <div class="atitle" id="atitle"></div>
+               <audio src="${src}" controls autoplay preload="auto" style="width:100%"></audio>
+             </div></div>`;
+      if (!isVid) { $('atitle').textContent = f.name.replace(/\.[^.]+$/, ''); playerSlides(f); storyCover(f).catch(() => {}); }
       const el = $('vbody').querySelector('audio,video');
       // If it can't play this way, switch to Google Drive's own player instead of showing an error
       el.addEventListener('error', () => drivePreview(f.id), { once: true });
@@ -701,7 +716,87 @@ async function removeFile(f){
     await loadList();
   } catch(e){ alert('Could not delete: ' + e.message); }
 }
-function closeViewer(){ $('viewer').classList.remove('on'); $('vbody').innerHTML = ''; }
+// While a story plays, the home page cover pictures slowly fade one into the next behind it
+let slideTimer = null;
+// Who or what is in each cover picture. New pictures can just have the names in the file name,
+// like "tdub-nomad-campfire.jpg", and they'll be picked up automatically.
+const COVER_TAGS = {
+  'hero.jpg': 'tdub', 'beach-tw200.jpg': 'tdub tw200', 'belair-wagon.jpg': 'tdub nomad belair',
+  'bigfoot-rescue.jpg': 'tdub nomad bigfoot', 'boars-nest.jpg': 'boarsnest', 'desert-rain.jpg': 'tdub nomad',
+  'desert-ufo.jpg': 'tdub nomad ufo', 'sand-worms.jpg': 'tdub nomad sandworms', 'spirit-of-76.jpg': 'tdub nomad',
+  'yellow-baja-bug.jpg': 'bajabug'
+};
+const squash = t => decodeURIComponent(t).toLowerCase().replace(/[^a-z0-9]/g, '');
+const picTags = p => { const f = decodeURIComponent(p.split('/').pop()); return squash(f.replace(/\.[^.]+$/, '')) + ' ' + (COVER_TAGS[f] || ''); };
+// Picks the pictures that match the story: a T Dub story gets T Dub pictures, a Baja Bug story the Baja Bug, and so on
+function storyPics(f){
+  const all = coverPics.filter(p => coverReady.has(p));
+  const story = squash(f.name);
+  const words = new Set(Object.values(COVER_TAGS).join(' ').split(' '));
+  all.forEach(p => squash(decodeURIComponent(p.split('/').pop()).replace(/\.[^.]+$/, '')).match(/tdub|nomad|bajabug|bigfoot|ufo|boarsnest/g)?.forEach(w => words.add(w)));
+  const wanted = [...words].filter(w => w.length > 2 && story.includes(w));
+  const hits = all.filter(p => wanted.some(w => picTags(p).includes(w)));
+  return hits.length ? hits : all;
+}
+let slidePics = [];
+function playerSlides(f){
+  clearInterval(slideTimer);
+  const pics = slidePics = storyPics(f);
+  castPics(f).catch(() => {});
+  let idx = Math.floor(Math.random() * pics.length), front = $('as1'), back = $('as2');
+  const pos = p => p === 'hero.jpg' ? '72% 30%' : 'center 30%';
+  front.style.backgroundImage = `url("${pics[idx]}")`; front.style.backgroundPosition = pos(pics[idx]);
+  slideTimer = setInterval(() => {
+    if (!$('viewer').classList.contains('on') || !front.isConnected) { clearInterval(slideTimer); return; }
+    const pics = slidePics;
+    if (pics.length < 2) return;
+    idx = (idx + 1) % pics.length;
+    back.style.backgroundImage = `url("${pics[idx]}")`; back.style.backgroundPosition = pos(pics[idx]);
+    back.classList.add('show'); front.classList.remove('show');
+    [front, back] = [back, front];
+  }, 7000);
+}
+// Works out who's in a story: the characters picked when the tale was made (saved on the story's
+// doc as "CAST: ..."), plus any cast member whose name is in the story's name. Then the background
+// shows only their cover pictures and their own pictures from the Cast page.
+async function castPics(f){
+  if (!castList.length) await loadCast();
+  const base = f.name.replace(/\.[^.]+$/, '').trim();
+  const short = base.replace(/\s*[-–]?\s*part\s*\w+$/i, '').trim();
+  const names = new Set();
+  for (const n of new Set([base, short])) {
+    const r = await (await api(`/files?q=${q(`name contains '${esc(n)}' and mimeType='application/vnd.google-apps.document' and trashed=false`)}&fields=files(name,description)&pageSize=10&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+    (r.files || []).forEach(d => { const m = /CAST:\s*(.+)/.exec(d.description || ''); if (m) m[1].split(',').map(x => x.trim()).filter(Boolean).forEach(x => names.add(x)); });
+  }
+  const story = squash(base);
+  castList.forEach(c => { const k = squash(c.cname).replace(/^old/, ''); if (k.length > 2 && story.includes(k)) names.add(c.cname); });
+  if (!names.size) return;
+  const keys = [...names].map(squash);
+  const fromCovers = coverPics.filter(p => coverReady.has(p) && picTags(p).split(/\s+/).some(t => t.length > 2 && keys.some(k => k.includes(t))));
+  const own = [];
+  for (const c of castList.filter(c => names.has(c.cname) && /^image\//.test(c.mimeType || ''))) {
+    try { const u = URL.createObjectURL(await (await api(`/files/${c.id}?alt=media`)).blob()); blobUrls.push(u); own.push(u); } catch(e){}
+  }
+  const pics = [...fromCovers, ...own];
+  if (pics.length && $('viewer').classList.contains('on')) slidePics = pics;
+}
+// Finds a picture with the same name as the story (e.g. "Old T Dub E5.jpg" for "Old T Dub E5 Part B.mp3")
+// and shows it as the cover, with a blurred copy filling the background
+async function storyCover(f){
+  const base = f.name.replace(/\.[^.]+$/, '').trim();
+  const names = [base, base.replace(/\s*[-–]?\s*part\s*\w+$/i, '').trim()].filter((v, i, a) => v && a.indexOf(v) === i);
+  for (const n of names) {
+    const r = await (await api(`/files?q=${q(`name contains '${esc(n)}' and mimeType contains 'image/' and trashed=false`)}&fields=files(id,name)&pageSize=10&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+    const hit = (r.files || []).find(x => x.name.replace(/\.[^.]+$/, '').trim().toLowerCase() === n.toLowerCase());
+    if (!hit) continue;
+    const u = URL.createObjectURL(await (await api(`/files/${hit.id}?alt=media`)).blob()); blobUrls.push(u);
+    const cv = $('acover');
+    if (!cv) return;
+    cv.textContent = ' '; cv.style.backgroundImage = `url(${u})`;
+    return;
+  }
+}
+function closeViewer(){ clearInterval(slideTimer); $('viewer').classList.remove('on'); $('vbody').innerHTML = ''; }
 
 // ---- Chats: messages are stored as comments on a Google Doc.
 // Family Board = "Family Board" doc in the Gintz Bros folder; each section = "_Chat" doc in its folder.
@@ -935,7 +1030,7 @@ async function saveFinished(){
   if (!body) { alert('Paste your finished story first.'); return; }
   try {
     const folder = await taleFolder(wPage, true);
-    const meta = new Blob([JSON.stringify({ name: wTitle, parents: [folder], mimeType: 'application/vnd.google-apps.document' })], { type: 'application/json' });
+    const meta = new Blob([JSON.stringify({ name: wTitle, parents: [folder], mimeType: 'application/vnd.google-apps.document', description: 'CAST: ' + lastCast.join(', ') })], { type: 'application/json' });
     const form = new FormData(); form.append('metadata', meta); form.append('file', new Blob([body], { type: 'text/plain' }));
     await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
     wstep(4);
@@ -982,7 +1077,7 @@ async function postIdea(){
     lastCast = cast.map(c => c.cname);
     const castText = picked.size ? castList.filter(c => picked.has(c.id)).map(c => `- ${c.cname}: ${c.description || '(no description)'}`).join('\n') : '(none picked)';
     const text = `NEW TALE IDEA: ${title}\nFrom: ${who || 'someone in the family'}\nDate: ${date}\n\nTHE STORY\n${story}\n\nCOVER SCENE\n${$('imoment').value.trim() || '(not given)'}\n\nCHARACTERS FROM THE CAST\n${castText}\n\nNEW CHARACTERS\n${chars || '(not described)'}\n\nNew character pictures: ${pics.length}\n\nCOVER PICTURE PROMPT (paste into an AI picture app, attach the character pictures)\n${lastCover}\n`;
-    const meta = new Blob([JSON.stringify({ name: `Idea - ${title}`, parents: [folder], mimeType: 'application/vnd.google-apps.document' })], { type: 'application/json' });
+    const meta = new Blob([JSON.stringify({ name: `Idea - ${title}`, parents: [folder], mimeType: 'application/vnd.google-apps.document', description: 'CAST: ' + cast.map(c => c.cname).join(', ') })], { type: 'application/json' });
     const form = new FormData(); form.append('metadata', meta); form.append('file', new Blob([text], { type: 'text/plain' }));
     await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
     for (const p of pics) {
