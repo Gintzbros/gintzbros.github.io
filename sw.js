@@ -1,11 +1,40 @@
 // Gintz Bros service worker.
 // 1) Always loads the newest version of the app, so updates show up without reinstalling.
-// 2) Streams Drive audio/video with the user's sign-in, so stories start playing right away.
+// 2) Streams Drive audio/video in small pieces, so stories start playing right away (iPhone too).
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+
 // The app sends its newest sign-in here, so long stories keep playing after the old one runs out
 let latestToken = null;
 self.addEventListener('message', e => { if (e.data && e.data.tok) latestToken = e.data.tok; });
+
+const CHUNK = 1024 * 1024; // 1 MB pieces: about a minute of story each
+
+async function mediaPiece(id, url, request){
+  const token = latestToken || url.searchParams.get('t');
+  const size = +url.searchParams.get('s');
+  const type = url.searchParams.get('m') || 'audio/mpeg';
+  const src = `https://www.googleapis.com/drive/v3/files/${id}?alt=media&supportsAllDrives=true`;
+  const auth = { Authorization: 'Bearer ' + token };
+  if (!size) return fetch(src, { headers: auth }); // size unknown: plain download
+
+  // Work out which piece the player wants. Drive hides its own "Content-Range" answer from
+  // web pages, and iPhones won't play without it, so we build the answer ourselves.
+  const m = /bytes=(\d+)-(\d*)/.exec(request.headers.get('Range') || '');
+  const start = m ? +m[1] : 0;
+  if (start >= size) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  const end = Math.min(m && m[2] ? +m[2] : start + CHUNK - 1, start + CHUNK - 1, size - 1);
+  const r = await fetch(src, { headers: { ...auth, Range: `bytes=${start}-${end}` } });
+  if (!r.ok) return r;
+  const body = await r.arrayBuffer();
+  return new Response(body, { status: 206, headers: {
+    'Content-Type': type,
+    'Content-Length': String(body.byteLength),
+    'Content-Range': `bytes ${start}-${start + body.byteLength - 1}/${size}`,
+    'Accept-Ranges': 'bytes'
+  }});
+}
+
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.mode === 'navigate' && url.origin === self.location.origin) {
@@ -14,8 +43,5 @@ self.addEventListener('fetch', e => {
   }
   const m = url.pathname.match(/\/drive-media\/([A-Za-z0-9_-]+)$/);
   if (!m) return; // everything else goes to the network as normal
-  const headers = { Authorization: 'Bearer ' + (latestToken || url.searchParams.get('t')) };
-  const range = e.request.headers.get('Range');
-  if (range) headers.Range = range;
-  e.respondWith(fetch(`https://www.googleapis.com/drive/v3/files/${m[1]}?alt=media&supportsAllDrives=true`, { headers }));
+  e.respondWith(mediaPiece(m[1], url, e.request));
 });

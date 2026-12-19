@@ -395,7 +395,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zc';
+const APP_VERSION = '2026-12-19zd';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
@@ -569,7 +569,7 @@ async function openSection(name){
 }
 function closeSection(){ $('page').classList.remove('on'); current = null; clearBlobs(); clearInterval(sectionTimer); }
 
-const LIST_FIELDS = 'files(id,name,mimeType,webViewLink,hasThumbnail,thumbnailLink,ownedByMe,capabilities(canRename))';
+const LIST_FIELDS = 'files(id,name,mimeType,webViewLink,hasThumbnail,thumbnailLink,ownedByMe,size,capabilities(canRename))';
 async function filesIn(folderId){
   if (!folderId) return [];
   const r = await (await api(`/files?q=${q(`'${folderId}' in parents and trashed=false`)}&orderBy=modifiedTime desc&pageSize=200&fields=${LIST_FIELDS}&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
@@ -651,7 +651,7 @@ async function openFile(f){
     if (navigator.serviceWorker && navigator.serviceWorker.controller && token && tokenExp - Date.now() > 10 * 60 * 1000) {
       const t = token;
       shareToken();
-      const src = `drive-media/${f.id}?t=${encodeURIComponent(t)}`;
+      const src = `drive-media/${f.id}?t=${encodeURIComponent(t)}&s=${f.size || ''}&m=${encodeURIComponent(m)}`;
       const isVid = m.startsWith('video/');
       $('vbody').innerHTML = isVid
         ? `<video src="${src}" controls autoplay playsinline preload="auto" style="flex:1;width:100%;min-height:0;background:#000"></video>`
