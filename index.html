@@ -37,6 +37,7 @@ nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px
 .item img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#221d18}
 .item .ph{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:34px;background:#221d18}
 .item .nm{padding:8px 10px;font-size:13px;line-height:1.3;word-break:break-word}
+.ren{position:absolute;top:6px;left:6px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(0,0,0,.65);font-size:16px}
 .del{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(0,0,0,.65);font-size:16px}
 .msg{grid-column:1/3;opacity:.75;line-height:1.5;padding:20px 4px;text-align:center}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:24px;z-index:9}
@@ -208,7 +209,7 @@ function closeSection(){ $('page').classList.remove('on'); current = null; clear
 async function loadList(){
   clearBlobs();
   const id = await sectionId(current);
-  const r = await (await api(`/files?q=${q(`'${id}' in parents and trashed=false`)}&orderBy=modifiedTime desc&pageSize=200&fields=files(id,name,mimeType,webViewLink,hasThumbnail,ownedByMe)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+  const r = await (await api(`/files?q=${q(`'${id}' in parents and trashed=false`)}&orderBy=modifiedTime desc&pageSize=200&fields=files(id,name,mimeType,webViewLink,hasThumbnail,ownedByMe,capabilities(canRename))&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
   if (!r.files.length) { setMsg('Nothing here yet.<br>Tap <b>+ Add</b> to put something in.'); return; }
   $('list').innerHTML = '';
   for (const f of r.files) $('list').appendChild(tile(f));
@@ -230,6 +231,11 @@ function tile(f){
   b.querySelector('.nm').textContent = f.name.replace(/\.[^.]+$/, '');
   if (isImg) loadThumb(f, b);
   b.onclick = () => openFile(f);
+  if (f.capabilities && f.capabilities.canRename) {
+    const r = document.createElement('button'); r.className = 'ren'; r.textContent = '✏️'; r.title = 'Rename';
+    r.onclick = e => { e.stopPropagation(); renameFile(f); };
+    b.appendChild(r);
+  }
   if (f.ownedByMe) {
     const d = document.createElement('button'); d.className = 'del'; d.textContent = '🗑'; d.title = 'Delete';
     d.onclick = e => { e.stopPropagation(); removeFile(f); };
@@ -257,6 +263,20 @@ async function openFile(f){
     $('vbody').innerHTML = f.mimeType.startsWith('image/')
       ? `<img src="${u}" alt="">` : `<video src="${u}" controls playsinline></video>`;
   } catch(e){ $('vbody').innerHTML = `<div class="msg" style="margin:auto">${e.message}</div>`; }
+}
+async function renameFile(f){
+  const m = f.name.match(/\.[^.]+$/);
+  const ext = (m && f.mimeType.indexOf('google-apps') < 0) ? m[0] : '';
+  const base = ext ? f.name.slice(0, -ext.length) : f.name;
+  const name = prompt('New name:', base);
+  if (name === null) return;
+  const clean = name.trim().replace(/[\/\\]/g, '-');
+  if (!clean || clean === base) return;
+  try {
+    await api(`/files/${f.id}?supportsAllDrives=true`, { method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: clean + ext }) });
+    await loadList();
+  } catch(e){ alert('Could not rename: ' + e.message); }
 }
 async function removeFile(f){
   if (!confirm(`Delete "${f.name}"? It goes to the Drive trash for 30 days.`)) return;
