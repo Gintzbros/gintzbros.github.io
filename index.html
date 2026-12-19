@@ -408,7 +408,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zi';
+const APP_VERSION = '2026-12-19zj';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
@@ -660,9 +660,17 @@ async function openFile(f){
   $('vlink').href = f.webViewLink;
   $('viewer').classList.add('on');
   if (media) {
-    // Streams straight from Drive (via sw.js) only if the sign-in is still good for a while.
-    // Otherwise it uses Google Drive's own player right away, so nobody waits on a sign-in pop-up.
-    if (navigator.serviceWorker && navigator.serviceWorker.controller && token && tokenExp - Date.now() > 10 * 60 * 1000) {
+    const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+    // Google sign-ins only last an hour. If this one is almost used up, renew it right now, while the
+    // tap is still fresh (so the quick Google pop-up is allowed), instead of jumping to Drive's player.
+    if (sw && !(token && tokenExp - Date.now() > 5 * 60 * 1000)) {
+      token = null;
+      const renew = getToken();
+      $('vbody').innerHTML = '<div class="msg" style="margin:auto">Refreshing your sign-in…</div>';
+      const ok = await Promise.race([renew.then(() => true, () => false), new Promise(r => setTimeout(() => r(false), 30000))]);
+      if (!ok) { drivePreview(f.id); return; }
+    }
+    if (sw && token) {
       const t = token;
       shareToken();
       const src = `drive-media/${f.id}?t=${encodeURIComponent(t)}&s=${f.size || ''}&m=${encodeURIComponent(m)}`;
