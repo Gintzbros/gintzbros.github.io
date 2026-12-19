@@ -22,15 +22,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1{position:fixed;top:calc(env(safe-area-inset-top) + 18px);width:100%;text-align:center;
  font:800 30px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:4px;text-shadow:0 2px 8px #000}
 nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
-.btn{position:relative;padding:15px 0 17px;border-radius:14px;border:1px solid #2a1a0c;
- background:linear-gradient(to bottom,#d98a3a 0%,#b8692a 45%,#9a5420 100%);
- color:#fff6e6;font-weight:800;font-size:15px;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.6);
- box-shadow:inset 0 1px 0 rgba(255,235,200,.55),inset 0 -2px 0 rgba(0,0,0,.25),0 5px 0 #5a2f10,0 8px 14px rgba(0,0,0,.55);
+.btn{position:relative;padding:15px 0 17px;border-radius:14px;border:1px solid #000;
+ background:linear-gradient(to bottom,#4a4744 0%,#2b2927 45%,#1a1918 100%);
+ color:#f3e7c9;font-weight:800;font-size:15px;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.8);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.4),0 5px 0 #0a0a0a,0 8px 14px rgba(0,0,0,.6);
  transition:transform .06s,box-shadow .06s}
 .btn:active{transform:translateY(4px);
- box-shadow:inset 0 1px 0 rgba(255,235,200,.4),inset 0 -1px 0 rgba(0,0,0,.25),0 1px 0 #5a2f10,0 3px 6px rgba(0,0,0,.5)}
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 0 #0a0a0a,0 3px 6px rgba(0,0,0,.5)}
 nav{gap:14px !important}
-.btn.lit{border-color:#ffe2a8;transform:translateY(4px);
+.btn.lit{border-color:#ffe2a8;color:#ffe2a8;transform:translateY(4px);
  box-shadow:inset 0 0 0 2px #ffd27a,inset 0 0 12px rgba(255,200,110,.7),0 1px 0 #5a2f10,0 0 0 2px #ffcf6e,0 0 16px 5px rgba(255,190,90,.9),0 0 36px 12px rgba(255,150,40,.5)}
 .wide{grid-column:1/3}
 .page{position:fixed;inset:0;background:#1a1714;display:none;flex-direction:column}
