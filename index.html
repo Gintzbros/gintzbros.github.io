@@ -14,7 +14,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;height:100%;background:#141210;color:#f3e7c9;font-family:-apple-system,Arial,sans-serif}
-input,textarea,.bub,.msg{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+input,textarea,.bub,.msg,#cvpic img{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 button{font:inherit;color:inherit;cursor:pointer}
 .hero{position:fixed;inset:0;background:#141210 center 30%/cover no-repeat;opacity:0;transition:opacity 2s ease-in-out}
 .hero.show{opacity:1}
@@ -65,11 +65,19 @@ nav{gap:14px !important}
 .ren,.del{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid #4a4038;background:#1a1714;font-size:16px}
 .wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 .tabs{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid #3a332b}
-.tab{flex:1;min-width:0;white-space:nowrap;padding:10px 4px;border-radius:10px;border:1px solid #3a332b;background:#221d18;font-size:13px;font-weight:600;color:#cbbfa4}
+.tab{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:clip;padding:10px 2px;border-radius:10px;border:1px solid #3a332b;background:#221d18;font-size:13px;font-weight:600;color:#cbbfa4}
+#twrap .tab{font-size:12px}
 .tab.on{background:#3a2c1e;border-color:#c8782a;color:#ffd27a}
 .pager{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .pager::-webkit-scrollbar{display:none}
 .pane{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;min-height:0}
+.castgrid{flex:1;min-height:0;overflow:auto;padding:12px 14px calc(env(safe-area-inset-bottom) + 20px);display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.cchar{cursor:pointer;background:rgba(30,27,24,.8);border:1px solid rgba(232,178,58,.25);border-radius:14px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.cchar img,.cchar .ph{width:100%;aspect-ratio:1;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:44px;background:#221d18}
+.cchar .nm{padding:8px 10px 2px;font-weight:700;font-size:15px;color:#ffd27a}
+.cchar .ds{padding:0 10px 10px;font-size:12px;opacity:.8;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chip{display:inline-block;margin:4px 6px 4px 0;padding:8px 12px;border-radius:18px;border:1px solid #6b5e4e;background:#1a1714;color:#f3e7c9;font-size:14px}
+.chip.on{background:#4a3420;border-color:#e8b23a;color:#ffd27a}
 .paneadd{display:flex;gap:8px;padding:12px 14px 2px}
 .paneadd .small{flex:1;padding:12px 6px}
 .msg{width:100%;opacity:.75;line-height:1.5;padding:20px 4px;text-align:center}
@@ -78,6 +86,11 @@ nav{gap:14px !important}
 .card{background:#221d18;border:1px solid #6b5e4e;border-radius:14px;padding:22px;max-width:360px;line-height:1.5}
 .card h3{font:800 22px Impact,sans-serif;letter-spacing:2px;margin-bottom:10px}
 .card p{margin-bottom:10px;opacity:.9}
+.steps{font-size:13px;color:#e8dcc0;opacity:.85;margin-bottom:6px}
+.stepbar{height:6px;border-radius:3px;background:#2a241e;margin-bottom:14px;overflow:hidden}
+.stepbar i{display:block;height:100%;background:linear-gradient(90deg,#b8862b,#ffd27a)}
+.wstep{display:none}.wstep.on{display:block}
+.howto{margin:8px 0 12px 20px;line-height:1.5}.howto li{margin-bottom:6px}
 .card .lbl{margin:14px 0 6px;font-weight:700;color:#ffd27a;opacity:1}
 .card .small{margin-top:8px;width:100%;padding:13px;display:block}
 .viewer{position:fixed;inset:0;background:#000;display:none;flex-direction:column;z-index:8}
@@ -136,7 +149,7 @@ nav{gap:14px !important}
   <div id="gwrap" class="wrap">
   <div class="tabs">
     <button class="tab on" onclick="goPane(0,'pager')">💬 Chat</button>
-    <button class="tab" onclick="goPane(1,'pager')">📷 Photos &amp; Videos</button>
+    <button class="tab" onclick="goPane(1,'pager')">📷 Pics &amp; Vids</button>
     <button class="tab" onclick="goPane(2,'pager')">📄 Files</button>
   </div>
   <div class="pager" id="pager">
@@ -163,9 +176,10 @@ nav{gap:14px !important}
   <div id="twrap" class="wrap" style="display:none">
   <div class="tabs">
     <button class="tab on" onclick="goPane(0,'tpager')">💡 Ideas</button>
-    <button class="tab" onclick="goPane(1,'tpager')">🤠 T Dub</button>
-    <button class="tab" onclick="goPane(2,'tpager')">📜 True</button>
-    <button class="tab" onclick="goPane(3,'tpager')">📚 Other</button>
+    <button class="tab" onclick="goPane(1,'tpager')">👥 Cast</button>
+    <button class="tab" onclick="goPane(2,'tpager')">🤠 T Dub</button>
+    <button class="tab" onclick="goPane(3,'tpager')">📜 True</button>
+    <button class="tab" onclick="goPane(4,'tpager')">📚 Other</button>
   </div>
   <div class="pager" id="tpager">
     <div class="pane">
@@ -175,6 +189,11 @@ nav{gap:14px !important}
         <textarea id="tmsg" placeholder="Reply or comment…"></textarea>
         <button class="small go" onclick="sendIdea()">Post</button>
       </div>
+    </div>
+    <div class="pane">
+      <div class="paneadd"><button class="small go" onclick="openCharForm()">+ Add a character</button></div>
+      <p style="padding:8px 16px 0;font-size:14px;color:#e8dcc0;opacity:.85">Tap a character to see their traits, or to add them to a new tale.</p>
+      <div class="castgrid" id="lcast"></div>
     </div>
     <div class="pane"><div class="paneadd"><button class="small go" onclick="pickFile()">+ Add a story</button><button class="small go" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt0"></div></div>
     <div class="pane"><div class="paneadd"><button class="small go" onclick="pickFile()">+ Add a story</button><button class="small go" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt1"></div></div>
@@ -196,9 +215,106 @@ nav{gap:14px !important}
 <input type="file" id="file" multiple hidden onchange="askName(this.files,2)">
 <input type="file" id="fmedia" accept="image/*,video/*" multiple hidden onchange="askName(this.files,1)">
 
+<div class="modal" id="charbox">
+  <div class="card" style="width:100%;max-height:92vh;overflow:auto">
+    <h3 id="charboxtitle">👥 NEW CHARACTER</h3>
+    <p class="lbl">Character's name</p>
+    <input id="cname" type="text" maxlength="60" placeholder="e.g. Old T Dub" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif">
+    <p class="lbl">Describe them</p>
+    <textarea id="cdesc" placeholder="Who are they? What are they like? How do they talk?" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:20vh;resize:none"></textarea>
+    <button class="small" id="mic-cdesc" onclick="toggleMic('cdesc')">🎤 Talk instead of typing</button>
+    <p class="lbl">Traits</p>
+    <textarea id="ctraits" placeholder="Personality, habits, sayings, what they look like, what they'd never do…" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:20vh;resize:none"></textarea>
+    <button class="small" id="mic-ctraits" onclick="toggleMic('ctraits')">🎤 Talk instead of typing</button>
+    <p class="lbl">Picture (optional)</p>
+    <button class="small" onclick="$('cpic').click()">📷 Choose a picture</button>
+    <p id="cpicn" style="opacity:.75;margin:6px 0 0"></p>
+    <input type="file" id="cpic" accept="image/*" hidden onchange="$('cpicn').textContent = this.files.length ? 'Picture added' : ''">
+    <button class="small go" style="margin-top:16px" onclick="saveCharacter()">Save character</button>
+    <button class="small" onclick="stopMic();$('charbox').classList.remove('on')">Cancel</button>
+  </div>
+</div>
+
+<div class="modal" id="charview" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="card" style="width:100%;max-height:92vh;overflow:auto;text-align:center">
+    <div id="cvpic"></div>
+    <h3 id="cvname" style="margin-top:12px"></h3>
+    <p id="cvdesc" style="text-align:left;white-space:pre-wrap"></p>
+    <button class="small go" onclick="useCharacter()">💡 Use in a new tale idea</button>
+    <button class="small" onclick="editCharacter()">✏️ Edit traits &amp; description</button>
+    <button class="small" id="cvcopy" onclick="copyCharacter()">📋 Copy for an AI app</button>
+    <button class="small" onclick="$('charview').classList.remove('on')">Close</button>
+  </div>
+</div>
+
+<div class="modal" id="wizard">
+  <div class="card" style="width:100%;max-height:92vh;overflow:auto">
+
+    <div class="wstep" id="ws2">
+      <div class="steps"><b>Step 2 of 4</b> · Write it with AI</div>
+      <div class="stepbar"><i style="width:50%"></i></div>
+      <h3>✍️ TURN IT INTO A STORY</h3>
+      <p>✅ Your idea is saved. Now let an AI write the full story:</p>
+      <ol class="howto">
+        <li>Tap <b>Copy story prompt</b>.</li>
+        <li>Open ChatGPT, Gemini or Claude and paste it in.</li>
+        <li>Ask for changes until you like it ("make it funnier", "make it shorter").</li>
+        <li>Copy the finished story, come back here and tap <b>Next</b>.</li>
+      </ol>
+      <button class="small go" id="wcopystory" onclick="copyText(storyPrompt, 'wcopystory', '📋 Copy story prompt')">📋 Copy story prompt</button>
+      <button class="small go" onclick="wstep(3)">I have my story → Next</button>
+      <button class="small" onclick="askHelp('writing the story', wTitle)">🙋 I'm stuck, ask the family for help</button>
+      <button class="small" onclick="closeWizard()">I'll finish later</button>
+    </div>
+
+    <div class="wstep" id="ws3">
+      <div class="steps"><b>Step 3 of 4</b> · Save your story</div>
+      <div class="stepbar"><i style="width:75%"></i></div>
+      <h3>📖 SAVE YOUR STORY</h3>
+      <p class="lbl">Which page does it go on?</p>
+      <div id="wpage">
+        <button class="chip on" data-i="0" onclick="pickPage(0)">🤠 Old T Dub</button>
+        <button class="chip" data-i="1" onclick="pickPage(1)">📜 True Events</button>
+        <button class="chip" data-i="2" onclick="pickPage(2)">📚 Other Tales</button>
+      </div>
+      <p class="lbl">Paste your finished story here</p>
+      <textarea id="wstory" placeholder="Press and hold here, then tap Paste" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:30vh;resize:none"></textarea>
+      <button class="small go" onclick="saveFinished()">Save my story → Next</button>
+      <button class="small" onclick="wstep(2)">‹ Back</button>
+      <button class="small" onclick="askHelp('saving the story', wTitle)">🙋 I'm stuck, ask the family for help</button>
+    </div>
+
+    <div class="wstep" id="ws4">
+      <div class="steps"><b>Step 4 of 4</b> · Cover &amp; voice</div>
+      <div class="stepbar"><i style="width:100%"></i></div>
+      <p>✅ Your story is saved in Tales. Two last things, cover first:</p>
+      <h3 style="margin-top:10px">🎨 1. GET YOUR COVER PICTURE</h3>
+      <ol class="howto">
+        <li>Tap <b>Copy cover prompt</b>.</li>
+        <li>Paste it into ChatGPT or Gemini and attach the pictures of <b id="wchars" style="color:#ffd27a"></b>. (On the Cast page, press and hold a character's picture to save it.)</li>
+        <li>Save the picture it makes, then in Tales tap <b>+ Add a story</b> and pick it. Give it the same name as your story.</li>
+      </ol>
+      <button class="small go" id="wcopycover" onclick="copyText(lastCover, 'wcopycover', '🎨 Copy cover prompt')">🎨 Copy cover prompt</button>
+      <button class="small" onclick="askHelp('the COVER picture', wTitle)">🙋 Ask the family to make the cover</button>
+      <h3 style="margin-top:20px">🎧 2. GIVE IT A VOICE</h3>
+      <ol class="howto">
+        <li>Paste your story into ElevenLabs (or any voice app) and pick a voice.</li>
+        <li>Download the MP3 to your phone.</li>
+        <li>In Tales, go to your story's page and tap <b>+ Add a story</b>.</li>
+      </ol>
+      <button class="small" onclick="askHelp('the VOICE (please record it for me)', wTitle)">🙋 Ask the family to do the voice for me</button>
+      <button class="small go" style="margin-top:16px" onclick="closeWizard()">🎉 All done</button>
+    </div>
+
+  </div>
+</div>
+
 <div class="modal" id="ideabox">
   <div class="card" style="width:100%;max-height:92vh;overflow:auto">
+    <div class="steps"><b>Step 1 of 4</b> · Tell us your idea</div>
+    <div class="stepbar"><i style="width:25%"></i></div>
     <h3>💡 NEW TALE IDEA</h3>
+    <p style="opacity:.85">Just tell it like you'd tell it at the campfire. Type it, or tap 🎤 and talk.</p>
     <p class="lbl">Name of the tale</p>
     <input id="ititle" type="text" maxlength="100" placeholder="e.g. Old T Dub and the Runaway Mule" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif">
     <p class="lbl">Explain your story</p>
@@ -207,11 +323,19 @@ nav{gap:14px !important}
     <p class="lbl">Explain your characters</p>
     <textarea id="ichars" placeholder="Who's in it? What are they like?" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:16vh;resize:none"></textarea>
     <button class="small" id="mic-ichars" onclick="toggleMic('ichars')">🎤 Talk instead of typing</button>
+    <p class="lbl">Where should the cover take place? (optional)</p>
+    <p style="opacity:.75;font-size:14px;margin:0 0 4px">Don't worry, the cover won't give away the mystery or the ending.</p>
+    <textarea id="imoment" placeholder="e.g. T Dub and Baldy hiding behind a rock out in the desert at night" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:10vh;resize:none"></textarea>
+    <button class="small" id="mic-imoment" onclick="toggleMic('imoment')">🎤 Talk instead of typing</button>
+    <p class="lbl">Select your characters to add to your new tale</p>
+    <p style="opacity:.75;font-size:14px;margin:0 0 4px">Tap a name to add them. Tap again to take them out.</p>
+    <div id="icast"><span style="opacity:.7">Loading the cast…</span></div>
     <p class="lbl">New characters? Add their pictures (optional)</p>
     <button class="small" onclick="$('ipics').click()">📷 Add pictures</button>
     <p id="ipicsn" style="opacity:.75;margin:6px 0 0"></p>
     <input type="file" id="ipics" accept="image/*" multiple hidden onchange="$('ipicsn').textContent = this.files.length ? this.files.length + ' picture(s) added' : ''">
-    <button class="small go" style="margin-top:16px" onclick="postIdea()">Post idea</button>
+    <button class="small go" style="margin-top:16px" onclick="postIdea()">Save my idea → Next step</button>
+    <button class="small" onclick="askHelp('getting my tale idea down', $('ititle').value.trim())">🙋 I'm stuck, ask the family for help</button>
     <button class="small" onclick="stopMic();$('ideabox').classList.remove('on')">Cancel</button>
   </div>
 </div>
@@ -271,7 +395,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19p';
+const APP_VERSION = '2026-12-19z';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
@@ -417,7 +541,7 @@ async function taleFolder(i, create){
 }
 // Where an upload or a written story goes, and which list shows its progress
 async function target(kind){
-  if (current === 'Tales') { const i = Math.max(0, paneIndex('tpager') - 1); return { folder: await taleFolder(i, true), pane: 'lt' + i }; }
+  if (current === 'Tales') { const i = Math.max(0, paneIndex('tpager') - 2); return { folder: await taleFolder(i, true), pane: 'lt' + i }; }
   return { folder: await sectionId(current), pane: kind === 1 ? 'lmedia' : 'lfiles' };
 }
 function clearBlobs(){ blobUrls.forEach(u => URL.revokeObjectURL(u)); blobUrls = []; }
@@ -457,6 +581,7 @@ async function loadList(){
     fill('lt0', a.concat(loose.filter(tdub)), 'No Old T Dub tales yet.<br>Tap <b>+ Add a story</b> or <b>Write</b>.');
     fill('lt1', b, 'No true-event tales yet.<br>Tap <b>+ Add a story</b> or <b>Write</b>.');
     fill('lt2', c.concat(loose.filter(f => !tdub(f))), 'No other tales yet.<br>Tap <b>+ Add a story</b> or <b>Write</b>.');
+    loadCast().catch(e => { $('lcast').innerHTML = `<div class="msg" style="grid-column:1/3">${e.message}</div>`; });
     return;
   }
   const files = await filesIn(await sectionId(current));
@@ -662,8 +787,119 @@ function toggleMic(field){
   rec.start();
   btn.textContent = '⏹ Listening… tap to stop'; btn.classList.add('lit');
 }
-function openIdea(){
-  ['ititle', 'istory', 'ichars'].forEach(id => $(id).value = '');
+// ---- Cast: characters live in Tales > Characters (a picture named after the character,
+// with the description saved on the file). Anyone can pick them for a new tale idea.
+let castList = [], picked = new Set(), viewing = null;
+async function castFolder(create){
+  if (folderIds.cast) return folderIds.cast;
+  const tales = await sectionId('Tales');
+  let id = await findFolder('Characters', tales);
+  if (!id && create) id = await makeFolder('Characters', tales);
+  return id ? (folderIds.cast = id) : null;
+}
+async function loadCast(){
+  const folder = await castFolder(false);
+  castList = [];
+  if (folder) {
+    const r = await (await api(`/files?q=${q(`'${folder}' in parents and trashed=false`)}&orderBy=name&pageSize=200&fields=files(id,name,description,mimeType,thumbnailLink,ownedByMe)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+    castList = r.files.map(f => Object.assign(f, { cname: f.name.replace(/\.[^.]+$/, '') }));
+  }
+  const box = $('lcast');
+  if (!castList.length) { box.innerHTML = '<div class="msg" style="grid-column:1/3">No characters yet.<br>Tap <b>+ Add a character</b> to start the cast.</div>'; return; }
+  box.innerHTML = '';
+  castList.forEach(c => {
+    const d = document.createElement('div'); d.className = 'cchar';
+    d.innerHTML = '<div class="ph">👤</div><div class="nm"></div><div class="ds"></div>';
+    d.querySelector('.nm').textContent = c.cname;
+    d.querySelector('.ds').textContent = (c.description || '').split('TRAITS:')[0].trim();
+    if (c.mimeType.startsWith('image/')) charPic(c).then(u => { if (u) { const i = new Image(); i.src = u; i.alt = ''; d.querySelector('.ph').replaceWith(i); } });
+    d.onclick = () => viewCharacter(c);
+    box.appendChild(d);
+  });
+}
+async function charPic(c){
+  if (c._url) return c._url;
+  try { const b = await (await api(`/files/${c.id}?alt=media`)).blob(); return c._url = URL.createObjectURL(b); } catch(e){ return null; }
+}
+async function viewCharacter(c){
+  viewing = c;
+  $('cvname').textContent = c.cname; $('cvdesc').textContent = c.description || '';
+  $('cvpic').innerHTML = '';
+  if (c.mimeType.startsWith('image/')) { const u = await charPic(c); if (u) $('cvpic').innerHTML = `<img src="${u}" alt="" style="width:100%;border-radius:12px">`; }
+  $('charview').classList.add('on');
+}
+function characterSheet(c){ return `CHARACTER: ${c.cname}\n${c.description || '(no description yet)'}`; }
+async function copyCharacter(){
+  try { await navigator.clipboard.writeText(characterSheet(viewing)); $('cvcopy').textContent = '✅ Copied! Paste it into your AI app'; }
+  catch(e){ alert(characterSheet(viewing)); }
+  setTimeout(() => $('cvcopy').textContent = '📋 Copy for an AI app', 2500);
+}
+function useCharacter(){ $('charview').classList.remove('on'); openIdea(viewing && viewing.id); }
+let editing = null;
+function editCharacter(){
+  const c = viewing; if (!c) return;
+  $('charview').classList.remove('on');
+  const d = c.description || '', k = d.indexOf('TRAITS:');
+  $('cname').value = c.cname;
+  $('cdesc').value = (k >= 0 ? d.slice(0, k) : d).trim();
+  $('ctraits').value = k >= 0 ? d.slice(k + 7).trim() : '';
+  $('cpic').value = ''; $('cpicn').textContent = c.mimeType.startsWith('image/') ? 'Keeping the current picture' : '';
+  editing = c; $('charboxtitle').textContent = '✏️ EDIT CHARACTER';
+  $('charbox').classList.add('on');
+}
+function openCharForm(){
+  editing = null; $('charboxtitle').textContent = '👥 NEW CHARACTER';
+  ['cname', 'cdesc', 'ctraits'].forEach(id => $(id).value = ''); $('cpic').value = ''; $('cpicn').textContent = '';
+  $('charbox').classList.add('on'); setTimeout(() => $('cname').focus(), 50);
+}
+async function saveCharacter(){
+  stopMic();
+  const name = $('cname').value.trim().replace(/[\/\\]/g, '-');
+  const about = $('cdesc').value.trim(), traits = $('ctraits').value.trim();
+  const desc = about + (traits ? (about ? '\n\n' : '') + 'TRAITS:\n' + traits : '');
+  const pic = $('cpic').files[0];
+  if (!name) { alert('Give the character a name.'); return; }
+  $('charbox').classList.remove('on');
+  $('lcast').insertAdjacentHTML('afterbegin', '<div class="msg" style="grid-column:1/3" id="castsaving">Saving character…</div>');
+  try {
+    if (editing && !pic) {
+      // Same picture, new name / description / traits
+      const ext = (editing.name.match(/\.[^.]+$/) || [''])[0];
+      await api(`/files/${editing.id}?supportsAllDrives=true`, { method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name + ext, description: desc }) });
+      editing = null; await loadCast(); return;
+    }
+    if (editing && pic) { // new picture replaces the old character file
+      await api(`/files/${editing.id}?supportsAllDrives=true`, { method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }).catch(() => {});
+      editing = null;
+    }
+    const folder = await castFolder(true);
+    const ext = pic && (pic.name.match(/\.[^.]+$/) || [''])[0];
+    const meta = pic
+      ? { name: name + ext, parents: [folder], description: desc }
+      : { name, parents: [folder], description: desc, mimeType: 'application/vnd.google-apps.document' };
+    const form = new FormData();
+    form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
+    form.append('file', pic || new Blob([`${name}\n\n${desc}`], { type: 'text/plain' }));
+    await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
+    await loadCast();
+  } catch(e){ alert('Could not save the character: ' + e.message); const s = $('castsaving'); if (s) s.remove(); }
+}
+function renderCastChips(){
+  const box = $('icast');
+  if (!castList.length) { box.innerHTML = '<span style="opacity:.7">No characters in the cast yet. Add some on the Cast page.</span>'; return; }
+  box.innerHTML = '';
+  castList.forEach(c => {
+    const b = document.createElement('button'); b.className = 'chip' + (picked.has(c.id) ? ' on' : ''); b.textContent = c.cname;
+    b.onclick = () => { picked.has(c.id) ? picked.delete(c.id) : picked.add(c.id); b.classList.toggle('on'); };
+    box.appendChild(b);
+  });
+}
+function openIdea(pre){
+  picked = new Set(pre ? [pre] : []);
+  if (castList.length) renderCastChips(); else loadCast().then(renderCastChips).catch(() => renderCastChips());
+  ['ititle', 'istory', 'ichars', 'imoment'].forEach(id => $(id).value = '');
   $('ipics').value = ''; $('ipicsn').textContent = '';
   $('ideabox').classList.add('on'); setTimeout(() => $('ititle').focus(), 50);
 }
@@ -672,6 +908,36 @@ async function makeFolder(name, parent){
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, mimeType: FOLDER, parents: [parent] }) })).json();
   return c.id;
+}
+let lastCover = '', lastCast = [], storyPrompt = '', wTitle = '', wPage = 0;
+function wstep(n){ document.querySelectorAll('.wstep').forEach(el => el.classList.toggle('on', el.id === 'ws' + n)); $('wizard').querySelector('.card').scrollTop = 0; }
+function closeWizard(){ $('wizard').classList.remove('on'); if (current === 'Tales') loadList().catch(() => {}); }
+function pickPage(i){ wPage = i; document.querySelectorAll('#wpage .chip').forEach(c => c.classList.toggle('on', +c.dataset.i === i)); }
+async function copyText(text, btnId, label){
+  try { await navigator.clipboard.writeText(text); $(btnId).textContent = '✅ Copied! Now paste it into the AI app'; }
+  catch(e){ alert(text); }
+  setTimeout(() => $(btnId).textContent = label, 2500);
+}
+async function saveFinished(){
+  const body = $('wstory').value.trim();
+  if (!body) { alert('Paste your finished story first.'); return; }
+  try {
+    const folder = await taleFolder(wPage, true);
+    const meta = new Blob([JSON.stringify({ name: wTitle, parents: [folder], mimeType: 'application/vnd.google-apps.document' })], { type: 'application/json' });
+    const form = new FormData(); form.append('metadata', meta); form.append('file', new Blob([body], { type: 'text/plain' }));
+    await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
+    wstep(4);
+  } catch(e){ alert('Could not save the story: ' + e.message); }
+}
+// "I'm stuck" posts a help request on the Tales Ideas page so someone in the family can jump in
+async function askHelp(what, title){
+  try {
+    const id = await getChatDoc(await sectionId('Tales'), '_Ideas');
+    await api(`/files/${id}/comments?fields=id`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: `🙋 HELP WANTED: I need help with ${what}` + (title ? ` for "${title}"` : '') + `. Can someone give me a hand?` }) });
+    alert('Help request posted on the Tales Ideas page. Someone in the family will jump in!');
+    if (current === 'Tales') loadSectionChat(true).catch(() => {});
+  } catch(e){ alert('Could not post the help request: ' + e.message); }
 }
 // Each idea is saved as its own folder in Tales > Tale Ideas (the write-up + character pictures),
 // and announced on the Ideas page so everyone sees it.
@@ -690,7 +956,20 @@ async function postIdea(){
     try { who = (await (await api('/about?fields=user(displayName)')).json()).user.displayName; } catch(e){}
     const date = new Date().toLocaleDateString();
     const folder = await makeFolder(`${title} (${date})`, folderIds.ideas);
-    const text = `NEW TALE IDEA: ${title}\nFrom: ${who || 'someone in the family'}\nDate: ${date}\n\nTHE STORY\n${story}\n\nTHE CHARACTERS\n${chars || '(not described)'}\n\nCharacter pictures: ${pics.length}\n`;
+    const cast = castList.filter(c => picked.has(c.id));
+    const looks = cast.map(c => `- ${c.cname}: ${(c.description || '').replace(/\s+/g, ' ').trim() || 'see attached picture'}`).join('\n');
+    const moment = $('imoment').value.trim().replace(/\s+/g, ' ');
+    lastCover = `Make a cover picture for our family story "${title}".\n\n`
+      + `STYLE: Match the attached character pictures exactly: the same detailed, painted cartoon style, lighting and level of detail.\n\n`
+      + (cast.length ? `CHARACTERS (${cast.length}): ${cast.map(c => c.cname).join(', ')}. Each one must look exactly like their attached picture: same face, hair, beard, build, clothes, hats and gear. Don't change, age, restyle or swap any of them.\n${looks}\n\n` : '')
+      + (chars ? `OTHER CHARACTERS IN THE STORY: ${chars.replace(/\s+/g, ' ')}\n\n` : '')
+      + `THE SCENE: ` + (moment ? `${moment}. ` : `Pick a scene from the story that sets up the adventure. `)
+      + `Show the characters reacting, surprised, amazed or curious, at a big moment, but DON'T show what they're reacting to. Keep it off the edge of the picture, hidden in shadow, or just a glow. No spoilers: never show the mystery, the twist or the ending. The cover should make people want to hear the story.\n\n`
+      + `THE STORY: ${story.replace(/\s+/g, ' ')}\n\n`
+      + `RULES: Stick to the story. Don't add characters, places or events that aren't in it. Tall, phone-screen shaped picture. No words or titles in the picture.`;
+    lastCast = cast.map(c => c.cname);
+    const castText = picked.size ? castList.filter(c => picked.has(c.id)).map(c => `- ${c.cname}: ${c.description || '(no description)'}`).join('\n') : '(none picked)';
+    const text = `NEW TALE IDEA: ${title}\nFrom: ${who || 'someone in the family'}\nDate: ${date}\n\nTHE STORY\n${story}\n\nCOVER SCENE\n${$('imoment').value.trim() || '(not given)'}\n\nCHARACTERS FROM THE CAST\n${castText}\n\nNEW CHARACTERS\n${chars || '(not described)'}\n\nNew character pictures: ${pics.length}\n\nCOVER PICTURE PROMPT (paste into an AI picture app, attach the character pictures)\n${lastCover}\n`;
     const meta = new Blob([JSON.stringify({ name: `Idea - ${title}`, parents: [folder], mimeType: 'application/vnd.google-apps.document' })], { type: 'application/json' });
     const form = new FormData(); form.append('metadata', meta); form.append('file', new Blob([text], { type: 'text/plain' }));
     await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
@@ -700,8 +979,20 @@ async function postIdea(){
       await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: f });
     }
     const short = story.length > 280 ? story.slice(0, 280) + '…' : story;
-    $('tmsg').value = `💡 New tale idea: ${title}\n\n${short}` + (pics.length ? `\n\n📷 ${pics.length} character picture(s)` : '');
+    const castNames = castList.filter(c => picked.has(c.id)).map(c => c.cname);
+    $('tmsg').value = `💡 New tale idea: ${title}\n\n${short}` + (castNames.length ? `\n\n👥 Starring: ${castNames.join(', ')}` : '') + (pics.length ? `\n\n📷 ${pics.length} new character picture(s)` : '');
     await sendIdea();
+    $('wchars').textContent = lastCast.length ? lastCast.join(', ') + (pics.length ? ' + your new characters' : '') : (pics.length ? 'your new characters' : 'the characters in it');
+    wTitle = title;
+    storyPrompt = `Write a family story called "${title}". It will be read out loud as an audio story, so write it as smooth narration, about 5 to 10 minutes long.\n\n`
+      + `THE IDEA: ${story.replace(/\s+/g, ' ')}\n\n`
+      + (moment ? `A SCENE TO INCLUDE: ${moment}\n\n` : '')
+      + (cast.length ? `CHARACTERS (stay true to each one's traits, how they talk and act):\n${cast.map(c => `- ${c.cname}: ${(c.description || '').replace(/\s+/g, ' ')}`).join('\n')}\n\n` : '')
+      + (chars ? `NEW CHARACTERS: ${chars.replace(/\s+/g, ' ')}\n\n` : '')
+      + `Keep it friendly and fun for the whole family. Don't add main characters that aren't listed.`;
+    wPage = /t[\s-]*dub/i.test(title + ' ' + lastCast.join(' ')) ? 0 : 2; pickPage(wPage);
+    $('wstory').value = '';
+    wstep(2); $('wizard').classList.add('on');
   } catch(e){ alert('Could not save the idea: ' + e.message); }
   const s = $('ideasaving'); if (s) s.remove();
 }
