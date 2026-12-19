@@ -15,7 +15,9 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#141210;color:#f3e7c9;font-family:-apple-system,Arial,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
-.hero{position:fixed;inset:0;background:url(hero.jpg) center 30%/cover no-repeat}
+.hero{position:fixed;inset:0;background:#141210 center 30%/cover no-repeat;opacity:0;transition:opacity 2s ease-in-out}
+.hero.show{opacity:1}
+#h1{background-image:url(hero.jpg)}
 .shade{position:fixed;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 55%,rgba(0,0,0,.85) 100%)}
 h1{position:fixed;top:calc(env(safe-area-inset-top) + 18px);width:100%;text-align:center;
  font:800 30px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:4px;text-shadow:0 2px 8px #000}
@@ -50,7 +52,7 @@ nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px
 </style>
 </head>
 <body>
-<div class="hero"></div><div class="shade"></div>
+<div class="hero show" id="h1"></div><div class="hero" id="h2"></div><div class="shade"></div>
 <h1>GINTZ BROS</h1>
 
 <div id="signin"><button class="btn" onclick="signIn()">Sign in with Google</button></div>
@@ -69,7 +71,18 @@ nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px
   </div>
   <div class="list" id="list"></div>
 </div>
-<input type="file" id="file" multiple hidden onchange="upload(this.files)">
+<input type="file" id="file" multiple hidden onchange="askName(this.files)">
+
+<div class="modal" id="namer">
+  <div class="card" style="width:100%">
+    <h3>NAME IT</h3>
+    <p id="namehint">Give it a title (optional).</p>
+    <input id="nameinput" type="text" maxlength="120" placeholder="e.g. Baja Bug at Glamis"
+      style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font-size:16px">
+    <button class="small go" onclick="confirmName()">Upload</button>
+    <button class="small" onclick="cancelName()">Cancel</button>
+  </div>
+</div>
 
 <div class="viewer" id="viewer">
   <div class="bar"><button class="small" onclick="closeViewer()">‹ Back</button><h2 id="vtitle" style="font-size:16px;letter-spacing:1px"></h2></div>
@@ -98,6 +111,26 @@ let tokenClient, token = null, tokenExp = 0, pending = null;
 let folderIds = {}, current = null, blobUrls = [];
 
 const $ = id => document.getElementById(id);
+
+// Cover slideshow: hero.jpg plus any pictures in the repo's "covers" folder
+(async function covers(){
+  let pics = ['hero.jpg'];
+  try {
+    const r = await fetch('https://api.github.com/repos/Gintzbros/gintzbros.github.io/contents/covers');
+    if (r.ok) (await r.json())
+      .filter(f => /\.(jpe?g|png|webp|gif)$/i.test(f.name))
+      .forEach(f => pics.push('covers/' + encodeURIComponent(f.name)));
+  } catch(e){}
+  if (pics.length < 2) return;
+  for (const p of pics) { const i = new Image(); i.src = p; }
+  let idx = 0, front = $('h1'), back = $('h2');
+  setInterval(() => {
+    idx = (idx + 1) % pics.length;
+    back.style.backgroundImage = `url("${pics[idx]}")`;
+    back.classList.add('show'); front.classList.remove('show');
+    [front, back] = [back, front];
+  }, 7000);
+})();
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
   set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
@@ -220,14 +253,36 @@ async function openFile(f){
 function closeViewer(){ $('viewer').classList.remove('on'); $('vbody').innerHTML = ''; }
 
 function pickFile(){ $('file').value = ''; $('file').click(); }
-async function upload(files){
+let chosen = [];
+function askName(files){
+  chosen = Array.from(files);
+  if (!chosen.length) return;
+  $('nameinput').value = '';
+  $('namehint').textContent = chosen.length > 1
+    ? `Give these ${chosen.length} a title (optional). They'll be numbered.`
+    : 'Give it a title (optional).';
+  $('namer').classList.add('on');
+  setTimeout(() => $('nameinput').focus(), 50);
+}
+function cancelName(){ $('namer').classList.remove('on'); chosen = []; }
+function confirmName(){
+  const title = $('nameinput').value.trim().replace(/[\/\\]/g, '-');
+  $('namer').classList.remove('on');
+  upload(chosen, title); chosen = [];
+}
+function fileName(file, title, i, total){
+  if (!title) return file.name;
+  const m = file.name.match(/\.[^.]+$/);
+  return title + (total > 1 ? ` ${i}` : '') + (m ? m[0] : '');
+}
+async function upload(files, title){
   if (!files.length) return;
   try {
     const id = await sectionId(current);
     let n = 0;
     for (const file of files) {
       setMsg(`Uploading ${++n} of ${files.length}…`);
-      const meta = new Blob([JSON.stringify({ name: file.name, parents: [id] })], { type: 'application/json' });
+      const meta = new Blob([JSON.stringify({ name: fileName(file, title, n, files.length), parents: [id] })], { type: 'application/json' });
       const form = new FormData(); form.append('metadata', meta); form.append('file', file);
       await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
     }
