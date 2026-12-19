@@ -395,7 +395,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19za';
+const APP_VERSION = '2026-12-19zc';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
@@ -459,6 +459,7 @@ function gsiReady(){
       if (r.error) { pending && pending.reject(r); pending = null; showSignIn(); return; }
       token = r.access_token; tokenExp = Date.now() + (r.expires_in - 60) * 1000;
       store.set('tok', JSON.stringify({ token, tokenExp }));
+      shareToken();
       store.set('signedIn', '1');
       showMenu();
       pending && pending.resolve(token); pending = null;
@@ -473,6 +474,12 @@ function showMenu(){
 }
 function closeNotice(){ $('notice').classList.remove('on'); store.set('noticeSeen','1'); }
 function signIn(){ getToken(true).catch(()=>{}); }
+function shareToken(){ try { token && navigator.serviceWorker && navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage({ tok: token }); } catch(e){} }
+if (navigator.serviceWorker) navigator.serviceWorker.ready.then(shareToken).catch(() => {});
+function drivePreview(id){
+  $('vbody').innerHTML = `<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen
+    style="flex:1;width:100%;border:0;background:#000"></iframe>`;
+}
 
 function getToken(force){
   if (token && Date.now() < tokenExp) return Promise.resolve(token);
@@ -639,9 +646,11 @@ async function openFile(f){
   $('vlink').href = f.webViewLink;
   $('viewer').classList.add('on');
   if (media) {
-    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-      // Streams straight from Drive (via sw.js), so it starts playing within a second or two
-      const t = await getToken();
+    // Streams straight from Drive (via sw.js) only if the sign-in is still good for a while.
+    // Otherwise it uses Google Drive's own player right away, so nobody waits on a sign-in pop-up.
+    if (navigator.serviceWorker && navigator.serviceWorker.controller && token && tokenExp - Date.now() > 10 * 60 * 1000) {
+      const t = token;
+      shareToken();
       const src = `drive-media/${f.id}?t=${encodeURIComponent(t)}`;
       const isVid = m.startsWith('video/');
       $('vbody').innerHTML = isVid
@@ -653,10 +662,13 @@ async function openFile(f){
            </div>`;
       if (!isVid) $('atitle').textContent = f.name.replace(/\.[^.]+$/, '');
       const el = $('vbody').querySelector('audio,video');
+      // If it can't play this way, switch to Google Drive's own player instead of showing an error
+      el.addEventListener('error', () => drivePreview(f.id), { once: true });
+      const slow = setTimeout(() => { if (el.readyState < 2 && $('vbody').contains(el)) drivePreview(f.id); }, 12000);
+      el.addEventListener('canplay', () => clearTimeout(slow), { once: true });
       el.play().catch(() => {});
     } else {
-      $('vbody').innerHTML = `<iframe src="https://drive.google.com/file/d/${f.id}/preview" allow="autoplay; fullscreen" allowfullscreen
-        style="flex:1;width:100%;border:0;background:#000"></iframe>`;
+      drivePreview(f.id);
     }
     return;
   }
