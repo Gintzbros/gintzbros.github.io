@@ -408,7 +408,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zj';
+const APP_VERSION = '2026-12-19zk';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
@@ -681,7 +681,7 @@ async function openFile(f){
              <div class="ain">
                <div class="acover" id="acover"></div>
                <div class="atitle" id="atitle"></div>
-               <audio src="${src}" controls autoplay preload="auto" style="width:100%"></audio>
+               <audio src="${src}" controls preload="auto" style="width:100%"></audio>
              </div></div>`;
       if (!isVid) { $('atitle').textContent = f.name.replace(/\.[^.]+$/, ''); playerSlides(f); storyCover(f).catch(() => {}); }
       const el = $('vbody').querySelector('audio,video');
@@ -689,6 +689,9 @@ async function openFile(f){
       el.addEventListener('error', () => drivePreview(f.id), { once: true });
       const slow = setTimeout(() => { if (el.readyState < 2 && $('vbody').contains(el)) drivePreview(f.id); }, 12000);
       el.addEventListener('canplay', () => clearTimeout(slow), { once: true });
+      // iPhones sometimes start a story with no sound until you drag back to the start.
+      // So the app does that drag for you, once, as soon as it starts playing.
+      if (!isVid) el.addEventListener('playing', () => { if (el.currentTime < 3) el.currentTime = 0; }, { once: true });
       el.play().catch(() => {});
     } else {
       drivePreview(f.id);
