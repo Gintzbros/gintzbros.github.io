@@ -36,14 +36,12 @@ nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px
  color:#f3e7c9;font-weight:800;font-size:15px;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 2px rgba(0,0,0,.8);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.4),0 5px 0 #0a0a0a,0 8px 14px rgba(0,0,0,.6);
  transition:transform .06s,box-shadow .06s}
-/* Right after the gold title flash, Gintz Girls gives a quick electric purple flash */
+/* Right after the gold title flash, the words GINTZ GIRLS give a quick electric purple flash (just the name, not the button) */
 .btn.girls{animation:girlsflash 1.1s ease-out 1.0s both}
 @keyframes girlsflash{
- 0%,100%{color:#f3e7c9;border-color:#000;text-shadow:0 1px 2px rgba(0,0,0,.8)}
- 20%{color:#f2d9ff;border-color:#c77dff;text-shadow:0 0 6px #e0a8ff,0 0 16px #b44cff,0 0 30px #9d00ff;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 0 #0a0a0a,0 0 14px #b44cff,0 0 30px rgba(157,0,255,.75),0 0 54px rgba(157,0,255,.45)}
- 45%{color:#e6c2ff;border-color:#a24dff;text-shadow:0 0 5px #d08cff,0 0 14px rgba(180,76,255,.7);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 5px 0 #0a0a0a,0 0 10px rgba(180,76,255,.6),0 0 24px rgba(157,0,255,.35)}
+ 0%,100%{color:#f3e7c9;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+ 20%{color:#f2d9ff;text-shadow:0 0 6px #e0a8ff,0 0 14px #b44cff,0 0 26px #9d00ff,0 0 40px rgba(157,0,255,.7)}
+ 45%{color:#e6c2ff;text-shadow:0 0 5px #d08cff,0 0 12px rgba(180,76,255,.7)}
 }
 .btn:active{transform:translateY(4px);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 0 #0a0a0a,0 3px 6px rgba(0,0,0,.5)}
@@ -58,6 +56,9 @@ nav{gap:14px !important}
 .boardbtn.lit{animation:none;border-color:#fff0b0 !important;box-shadow:0 0 18px 7px rgba(255,210,90,.95),inset 0 0 10px 3px rgba(255,210,90,.8) !important}
 .btn.lit{border-color:#ffe2a8;color:#ffe2a8;transform:translateY(4px);
  box-shadow:inset 0 0 0 2px #ffd27a,inset 0 0 12px rgba(255,200,110,.7),0 1px 0 #5a2f10,0 0 0 2px #ffcf6e,0 0 16px 5px rgba(255,190,90,.9),0 0 36px 12px rgba(255,150,40,.5)}
+/* Gintz Girls lights up purple instead of gold when tapped */
+.btn.girls.lit{animation:none;border-color:#e6c2ff;color:#f2d9ff;
+ box-shadow:inset 0 0 0 2px #c77dff,inset 0 0 12px rgba(190,110,255,.7),0 1px 0 #2a0f3d,0 0 0 2px #b44cff,0 0 16px 5px rgba(180,76,255,.9),0 0 36px 12px rgba(157,0,255,.5)}
 .wide{grid-column:1/3}
 .page{position:fixed;inset:0;background:#1a1714;display:none;flex-direction:column;z-index:5}
 .page.on{display:flex}
@@ -433,7 +434,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zn';
+const APP_VERSION = '2026-12-19zp';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
