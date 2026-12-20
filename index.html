@@ -366,7 +366,7 @@ nav{gap:14px !important}
           <div class="exrow"><button class="whorow" onclick="toggleWho()">👥 Who's where<small>Everyone's last check-in</small></button><span class="info" onclick="openHow('who')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="toggleFind()">🔎 Find<small>A place, or things like plane wrecks, mines, hot springs</small></button><span class="info" onclick="openHow('find')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="toggleHistory()">📜 History here<small>What happened around here long ago</small></button><span class="info" onclick="openHow('hist')">ⓘ</span></div>
-          <div class="exrow"><button class="whorow" onclick="toggleOHV()">🏍️ <span id="ohvlbl">Show OHV trails</span><small>Forest Service &amp; BLM roads and trails open to dirt bikes and off-road vehicles</small></button><span class="info" onclick="openHow('ohv')">ⓘ</span></div>
+          <div class="exrow"><button class="whorow" onclick="toggleOHV()">🏍️ <span id="ohvlbl">Show OHV trails</span><small>Trails open to dirt bikes and off-road vehicles, including riding areas like Hungry Valley</small></button><span class="info" onclick="openHow('ohv')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="saveArea()">📥 <span id="savelbl">Save this area for no service</span><small>Before a trip: keeps the map and trails you're looking at on your phone</small></button><span class="info" onclick="openHow('save')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="toggleScores()">🏆 Treasure scores<small>Points for hiding and finding treasure</small></button><span class="info" onclick="openHow('scores')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="openBury()">🪙 Bury a treasure<small>Hide a secret note or picture for the family to find</small></button><span class="info" onclick="openHow('bury')">ⓘ</span></div>
@@ -669,7 +669,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20zf';
+const APP_VERSION = '2026-12-20zg';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1408,12 +1408,56 @@ function ArcTiles(url, opts){ if (!ArcTilesCls) ArcTilesCls = L.TileLayer.extend
   }
 });
   return new ArcTilesCls(url, opts); }
+// OpenStreetMap trails: riding-area trails (like Hungry Valley and other state SVRAs) and dirt tracks,
+// which the Forest Service and BLM maps don't cover. Loaded for what's on screen when zoomed in.
+let osmLayer = null, osmTimer = null, osmLast = '';
+const OSM_OHV = /^(yes|designated|permissive)$/;
+function osmTrails(){
+  osmLayer = L.layerGroup();
+  osmLayer.on('add', () => { tmap.on('moveend', osmSoon); osmSoon(); });
+  osmLayer.on('remove', () => tmap.off('moveend', osmSoon));
+  return osmLayer;
+}
+function osmSoon(){ clearTimeout(osmTimer); osmTimer = setTimeout(loadOsmTrails, 700); }
+const osmQuery = b => `[out:json][timeout:25];(way["highway"="track"](${b});way["highway"~"path|footway|bridleway|unclassified"]["motorcycle"~"yes|designated|permissive"](${b});way["highway"]["atv"~"yes|designated|permissive"](${b});way["highway"]["motor_vehicle"~"yes|designated|permissive"]["highway"~"path|track"](${b});way["highway"]["ohv"~"yes|designated"](${b}););out geom 4000;`;
+function drawOsm(data){
+  osmLayer.clearLayers();
+  (data.elements || []).forEach(w => {
+    if (!w.geometry) return;
+    const t = w.tags || {}, ohv = OSM_OHV.test(t.motorcycle || '') || OSM_OHV.test(t.atv || '') || OSM_OHV.test(t.ohv || '') || (t.highway !== 'track' && OSM_OHV.test(t.motor_vehicle || ''));
+    const line = L.polyline(w.geometry.map(g => [g.lat, g.lon]), ohv
+      ? { pane: 'ohv', color: '#b3121b', weight: 4, opacity: .9 }
+      : { pane: 'ohv', color: '#5a3a1a', weight: 3, opacity: .75, dashArray: '7 5' });
+    const what = ohv ? 'OHV trail' : 'Dirt track';
+    const who = [OSM_OHV.test(t.motorcycle || '') && 'motorcycles', OSM_OHV.test(t.atv || '') && 'ATVs'].filter(Boolean).join(', ');
+    line.bindPopup(`<b>${(t.name || t.ref || what).replace(/[<>&]/g, '')}</b><br>${what}${who ? ' · open to ' + who : ''}${t.surface ? '<br>Surface: ' + t.surface : ''}<br><small>From OpenStreetMap. Check posted signs.</small>`);
+    line.addTo(osmLayer);
+  });
+}
+async function loadOsmTrails(){
+  if (!osmLayer || !tmap.hasLayer(osmLayer)) return;
+  if (tmap.getZoom() < 12) { osmLayer.clearLayers(); osmLast = ''; return; }
+  const b = tmap.getBounds().pad(.2), key = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(v => v.toFixed(3)).join(',');
+  if (key === osmLast) return;
+  // with no service, use any trails saved with "Save this area" that cover this spot
+  if (!navigator.onLine) {
+    const saved = jget('osmSaved', []), c = tmap.getCenter();
+    const hit = saved.find(a => c.lat > a.s && c.lat < a.n && c.lng > a.w && c.lng < a.e);
+    if (hit) { try { const r = await (await caches.open('gb-tiles')).match('/osm-trails/' + hit.k); if (r) { drawOsm(await r.json()); osmLast = key; } } catch(e){} }
+    return;
+  }
+  try {
+    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(osmQuery(key)) });
+    const data = await r.json(); osmLast = key; drawOsm(data);
+  } catch(e){}
+}
 function toggleOHV(restore){
   if (!ohvLayer) {
     if (!tmap.getPane('ohv')) { tmap.createPane('ohv'); tmap.getPane('ohv').style.zIndex = 420; }
     ohvLayer = L.layerGroup([
       new ArcTiles('https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer', { pane: 'ohv', minZoom: 9, maxZoom: 18, show: '0,1', opacity: .95, attribution: 'BLM' }),
-      new ArcTiles('https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer', { pane: 'ohv', minZoom: 9, maxZoom: 18, opacity: .95, attribution: 'USDA Forest Service MVUM' })
+      new ArcTiles('https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer', { pane: 'ohv', minZoom: 9, maxZoom: 18, show: '1,2', opacity: .95, attribution: 'USDA Forest Service MVUM' }),
+      osmTrails()
     ]);
   }
   const on = !tmap.hasLayer(ohvLayer);
@@ -1431,7 +1475,7 @@ async function saveArea(){
   const z0 = tmap.getZoom(), b = tmap.getBounds(), esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
   const zs = []; for (let z = Math.max(z0 - 3, 3); z <= Math.min(z0 + 3, 16); z++) zs.push(z);
   const blm = new ArcTiles('https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer', { show: '0,1' });
-  const fs = new ArcTiles('https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer', {});
+  const fs = new ArcTiles('https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer', { show: '1,2' });
   blm._map = tmap; fs._map = tmap;
   const urls = [];
   zs.forEach(z => {
@@ -1451,6 +1495,13 @@ async function saveArea(){
     try { if (!(await cache.match(u))) { const r = await fetch(u, { mode: 'no-cors' }); await cache.put(u, r); } } catch(e){}
     done++; if (done % 10 === 0) lbl.textContent = `Saving… ${Math.round(done / urls.length * 100)}%`; } };
   await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+  try {
+    lbl.textContent = 'Saving trails…';
+    const k = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(v => v.toFixed(3)).join(',');
+    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(osmQuery(k)) });
+    if (r.ok) { await cache.put('/osm-trails/' + k, new Response(await r.text(), { headers: { 'Content-Type': 'application/json' } }));
+      const saved = jget('osmSaved', []); saved.push({ k, s: b.getSouth(), w: b.getWest(), n: b.getNorth(), e: b.getEast() }); jset('osmSaved', saved); }
+  } catch(e){}
   saving = false; lbl.textContent = '✓ Saved! Tap to save another area';
   const areas = jget('savedAreas', []); areas.push({ at: Date.now(), c: tmap.getCenter(), z: z0 }); jset('savedAreas', areas);
 }
@@ -1880,10 +1931,11 @@ const HOWTO = {
     <li>Keep the app open until it says <b>✓ Saved!</b> It takes a minute or two.</li></ol>
     <p>It saves the old map plus the <b>OHV trail lines</b>, from zoomed way out to zoomed in close. You can save as many areas as you want.</p>
     <p><b>Tip:</b> your GPS dot, coordinates, compass and treasure all work with no service too.</p>`],
-  ohv: ['🏍️ OHV trails', `<p>Shows roads and trails that are <b>open to dirt bikes and off-road vehicles</b>, drawn right on top of the old map. It uses the free government maps from the <b>Forest Service</b> (their Motor Vehicle Use Maps) and the <b>BLM</b> (desert routes).</p><ol>
+  ohv: ['🏍️ OHV trails', `<p>Shows roads and trails that are <b>open to dirt bikes and off-road vehicles</b>, drawn right on top of the old map. It uses the free government maps from the <b>Forest Service</b> (their Motor Vehicle Use Maps) and the <b>BLM</b> (desert routes), plus <b>OpenStreetMap</b> for state riding areas and other trails.</p><ol>
     <li>Tap <b>🧭 Explore</b>, then <b>🏍️ Show OHV trails</b>.</li>
     <li>Zoom in close. The trails only draw when you're zoomed in to about a town-size area.</li>
-    <li>Colored lines are routes that are open. On Forest Service land the color tells you who can use it: some are open to <b>all vehicles</b>, some are <b>under 50 inches wide</b> (quads and side-by-sides), some are <b>motorcycles only</b>.</li>
+    <li><b>Solid red lines</b> are riding trails from OpenStreetMap, including state riding areas like <b>Hungry Valley</b> and other SVRAs. <b>Dashed brown lines</b> are dirt tracks. Tap a line to see its name and who can ride it. These show when you're zoomed in close.</li>
+    <li>Other colored lines are routes the Forest Service and BLM say are open. On Forest Service land the color tells you who can use it: some are open to <b>all vehicles</b>, some are <b>under 50 inches wide</b> (quads and side-by-sides), some are <b>motorcycles only</b>.</li>
     <li>Tap <b>🏍️ Hide OHV trails</b> to turn them off. Your phone remembers if you left them on.</li></ol>
     <p><b>Find riding areas:</b> in <b>🔎 Find</b>, type <i>OHV</i> to find State Vehicular Recreation Areas (SVRAs) and off-highway parks near where you're looking.</p>
     <p><b>Important:</b> always check the posted signs and the official map for the area. Rules and closures change, and these lines need cell service to load, unless you saved the area first with <b>📥 Save this area</b>.</p>`],
