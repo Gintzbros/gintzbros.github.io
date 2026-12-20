@@ -446,12 +446,15 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zx';
+const APP_VERSION = '2026-12-19zy';
 async function checkForUpdate(){
+  // never reload in the middle of a Google sign-in
+  if (typeof pending !== 'undefined' && pending) return;
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
     const m = (await r.text()).match(/APP_VERSION = '([^']+)'/);
-    if (m && m[1] !== APP_VERSION) location.replace(location.pathname + '?v=' + m[1]);
+    // only move forward to a NEWER version (right after an upload GitHub can briefly hand out an older copy)
+    if (m && m[1] > APP_VERSION) location.replace(location.pathname + '?v=' + m[1]);
   } catch(e){}
 }
 checkForUpdate();
