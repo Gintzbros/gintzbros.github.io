@@ -969,7 +969,8 @@ nav{gap:14px !important}
 
 <!-- Family calling: the call itself -->
 <div id="callscr">
-  <video id="cvremote" autoplay playsinline></video>
+  <video id="cvremote" autoplay playsinline muted></video>
+  <audio id="caudio" autoplay playsinline></audio>
   <video id="cvlocal" autoplay playsinline muted></video>
   <div class="ctop">
     <div class="who" id="cwho"></div>
@@ -1092,7 +1093,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-21a';
+const APP_VERSION = '2026-12-21b';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -3877,11 +3878,18 @@ function makePc(ice){
   catch(e){ console.warn('call: ice list refused, using STUN only', e); pc = new RTCPeerConnection({ iceServers: cleanIce([]) }); }
   call.pc = pc;
   pc.onicecandidate = e => { if (e.candidate) wsSend({ type: 'ice', c: e.candidate }); };
+  // The other person's voice plays in its own sound player. (Phones won't start a video player that has
+  // no picture, so on voice-only calls the sound never played when it rode along with the video.)
   pc.ontrack = e => {
-    const v = $('cvremote');
-    if (!v.srcObject) v.srcObject = new MediaStream();
-    v.srcObject.addTrack(e.track);
-    v.play().then(() => $('cbhear').hidden = true).catch(() => { $('cbhear').hidden = false; });
+    if (e.track.kind === 'audio') {
+      const a = $('caudio');
+      a.srcObject = new MediaStream([e.track]);
+      a.play().then(() => $('cbhear').hidden = true).catch(() => { $('cbhear').hidden = false; });
+    } else {
+      const v = $('cvremote');
+      v.srcObject = new MediaStream([e.track]);
+      v.play().catch(() => {});
+    }
   };
   pc.onconnectionstatechange = () => {
     const s = pc.connectionState;
@@ -4013,7 +4021,7 @@ function callEnd(msg){
   try { call.ws && call.ws.close(); } catch(e){}
   try { call.stream && call.stream.getTracks().forEach(t => t.stop()); } catch(e){}
   try { call.lock && call.lock.release(); } catch(e){}
-  $('cvremote').srcObject = null; $('cvlocal').srcObject = null;
+  $('cvremote').srcObject = null; $('cvlocal').srcObject = null; $('caudio').srcObject = null;
   $('callscr').className = '';
   const keep = { lastRoom: call.lastRoom, people: call.people };
   Object.keys(call).forEach(k => delete call[k]);
@@ -4056,7 +4064,7 @@ async function callFlip(){
     showLocal();
   } catch(e){ alert(mediaHelp(e)); }
 }
-function callHear(){ $('cvremote').play().then(() => $('cbhear').hidden = true).catch(() => {}); }
+function callHear(){ $('caudio').play().then(() => $('cbhear').hidden = true).catch(() => {}); $('cvremote').play().catch(() => {}); }
 function closeCallAlerts(){
   try { navigator.serviceWorker.ready.then(r => r.getNotifications({ tag: 'gb-call' })).then(ns => ns.forEach(n => n.close())).catch(() => {}); } catch(e){}
 }
