@@ -446,7 +446,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zy';
+const APP_VERSION = '2026-12-19zz';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -506,6 +506,16 @@ const store = {
   set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 };
 
+// Coming back from Google's own sign-in page (used by "Switch account"): pick up the new sign-in from the address
+(function fromGoogle(){
+  const h = new URLSearchParams(location.hash.slice(1));
+  const t = h.get('access_token');
+  if (!t) return;
+  const exp = Date.now() + ((+h.get('expires_in') || 3600) - 60) * 1000;
+  store.set('tok', JSON.stringify({ token: t, tokenExp: exp }));
+  store.set('signedIn', '1'); store.set('alertsSaved', '');
+  history.replaceState(null, '', location.pathname);
+})();
 try { const t = JSON.parse(store.get('tok') || 'null'); if (t && Date.now() < t.tokenExp) { token = t.token; tokenExp = t.tokenExp; } } catch(e){}
 function gsiReady(){
   tokenClient = google.accounts.oauth2.initTokenClient({
@@ -533,10 +543,12 @@ function signIn(){ getToken(true).catch(()=>{}); }
 // Sign in with a different Google account (e.g. your own Gmail instead of the shared one)
 function switchAccount(){
   if (!confirm('Switch to a different Google account? You\'ll pick the account next.')) return;
-  token = null; tokenExp = 0; store.set('tok', 'null'); store.set('alertsSaved', '');
   ['seen:Garage','seen:Adventure','seen:Tales','seen:Gintz Girls'].forEach(k => store.set(k, new Date().toISOString()));
-  pending = { resolve: () => location.reload(), reject: () => {} };
-  tokenClient.requestAccessToken({ prompt: 'select_account' });
+  // Go to Google's own sign-in page in this same window (pop-ups don't work well in home screen apps),
+  // then Google sends you straight back to the app signed in with the account you picked.
+  location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({
+    client_id: CLIENT_ID, redirect_uri: 'https://gintzbros.github.io/', response_type: 'token',
+    scope: SCOPE, prompt: 'select_account', include_granted_scopes: 'true' });
 }
 function shareToken(){ try { token && navigator.serviceWorker && navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage({ tok: token }); } catch(e){} }
 if (navigator.serviceWorker) navigator.serviceWorker.ready.then(shareToken).catch(() => {});
