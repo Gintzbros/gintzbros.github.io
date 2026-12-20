@@ -1093,7 +1093,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-21b';
+const APP_VERSION = '2026-12-21c';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1578,7 +1578,7 @@ const COVER_TAGS = {
   'hero.jpg': 'tdub', 'beach-tw200.jpg': 'tdub tw200', 'belair-wagon.jpg': 'tdub nomad belair',
   'bigfoot-rescue.jpg': 'tdub nomad bigfoot', 'boars-nest.jpg': 'boarsnest', 'desert-rain.jpg': 'tdub nomad',
   'desert-ufo.jpg': 'tdub nomad ufo', 'sand-worms.jpg': 'tdub nomad sandworms', 'spirit-of-76.jpg': 'tdub nomad',
-  'yellow-baja-bug.jpg': 'bajabug'
+  'yellow-baja-bug.jpg': 'bajabug', 'nomad-red-belair.jpg': 'nomad belair'
 };
 const squash = t => decodeURIComponent(t).toLowerCase().replace(/[^a-z0-9]/g, '');
 const picTags = p => { const f = decodeURIComponent(p.split('/').pop()); return squash(f.replace(/\.[^.]+$/, '')) + ' ' + (COVER_TAGS[f] || ''); };
