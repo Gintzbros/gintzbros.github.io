@@ -210,6 +210,16 @@ nav{gap:14px !important}
 .gitem p{font-size:17px;line-height:1.45;opacity:.9}
 .gitem .grow{display:flex;gap:8px;margin-top:10px}
 .gitem .grow button{flex:1;padding:12px 6px;font-size:16px}
+/* comments under a picture or video in the viewer */
+.vcom{background:#1a1714;border-top:1px solid #3a332b}
+.vcomhead{width:100%;display:flex;align-items:center;gap:8px;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px);background:none;border:0;color:#ffd27a;font-size:18px;font-weight:700;text-align:left}
+.vcom.open .vcomhead{padding-bottom:14px}
+.vcomhead .vcomarrow{margin-left:auto;transition:transform .2s}
+.vcom.open .vcomarrow{transform:rotate(180deg)}
+.vcombody{display:none}
+.vcom.open .vcombody{display:flex;flex-direction:column;max-height:46vh}
+.vcom .chat{min-height:80px}
+.bub .piclink{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8px;background:#3a2c1e;border:1px solid #c8782a;color:#ffd27a;font-size:14px}
 /* ---- Family calling ---- */
 .btn.callbtn{grid-column:1/-1;background:linear-gradient(to bottom,#2f6b3a 0%,#1f4a28 50%,#14321b 100%)}
 #callpage .list{gap:12px}
@@ -864,6 +874,18 @@ nav{gap:14px !important}
 <div class="viewer" id="viewer">
   <div class="bar"><button class="small" onclick="closeViewer()">‹ Back</button><h2 id="vtitle" style="font-size:16px;letter-spacing:1px"></h2><a class="small" id="vlink" target="_blank" style="text-decoration:none">Open in Drive</a></div>
   <div id="vbody" style="flex:1;display:flex;min-height:0"></div>
+  <!-- comments that belong to this one picture or video -->
+  <div id="vcom" class="vcom" hidden>
+    <button class="vcomhead" onclick="$('vcom').classList.toggle('open');if($('vcom').classList.contains('open'))$('vchat').scrollTop=$('vchat').scrollHeight">💬 <span id="vcomn">Comments</span><span class="vcomarrow">▲</span></button>
+    <div class="vcombody">
+      <div class="chat" id="vchat"></div>
+      <div class="compose">
+        <textarea id="vmsg" placeholder="Say something… Whoever posted it gets a pop-up. Type @ and a name to tell someone else too."></textarea>
+        <button class="small go" onclick="sendPicComment()">Send</button>
+      </div>
+      <button class="small" id="mic-vmsg" style="margin:0 14px calc(env(safe-area-inset-bottom) + 10px)" onclick="toggleMic('vmsg')">🎤 Talk instead of typing</button>
+    </div>
+  </div>
 </div>
 
 <div class="modal paperbox" id="burybox">
@@ -1070,7 +1092,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20zz';
+const APP_VERSION = '2026-12-21a';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1291,7 +1313,7 @@ async function openSection(name){
 }
 function closeSection(){ stopTracking(); if (current) markSeen(current); $('page').classList.remove('on'); current = null; setTimeout(checkUnread, 300); clearBlobs(); clearInterval(sectionTimer); }
 
-const LIST_FIELDS = 'files(id,name,mimeType,webViewLink,hasThumbnail,thumbnailLink,ownedByMe,size,capabilities(canRename))';
+const LIST_FIELDS = 'files(id,name,mimeType,webViewLink,hasThumbnail,thumbnailLink,ownedByMe,size,owners(emailAddress),capabilities(canRename))';
 async function filesIn(folderId){
   if (!folderId) return [];
   const r = await (await api(`/files?q=${q(`'${folderId}' in parents and trashed=false`)}&orderBy=modifiedTime desc&pageSize=200&fields=${LIST_FIELDS}&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
@@ -1367,6 +1389,7 @@ async function openFile(f){
   $('vtitle').textContent = f.name.replace(/\.[^.]+$/, '');
   $('vlink').href = f.webViewLink;
   $('viewer').classList.add('on');
+  openPicComments(f);
   if (media) {
     const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
     // Google sign-ins only last an hour. If this one is almost used up, renew it right now, while the
@@ -1649,7 +1672,7 @@ async function storyScenes(f){
   };
   show(); el.addEventListener('timeupdate', show); el.addEventListener('loadedmetadata', show);
 }
-function closeViewer(){ clearInterval(slideTimer); $('viewer').classList.remove('on'); $('vbody').innerHTML = ''; }
+function closeViewer(){ picFile = null; $('vcom').hidden = true; clearInterval(slideTimer); $('viewer').classList.remove('on'); $('vbody').innerHTML = ''; }
 
 // ---- Chats: messages are stored as comments on a Google Doc.
 // Family Board = "Family Board" doc in the Gintz Bros folder; each section = "_Chat" doc in its folder.
@@ -3260,10 +3283,10 @@ async function turnOnAlerts(){
   try { await saveAlertPhone(); $('bellbtn').style.display = 'none'; alert('🔔 You\'re all set! You\'ll get a pop-up when someone posts.\n\nTip: type @ and a name (like @Scott) to only notify that person.'); }
   catch(e){ alert('Could not turn on notifications: ' + e.message); }
 }
-function tellFamily(section, text){
+function tellFamily(section, text, to){
   if (!token) return;
   fetch(PUSH + '/notify', { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ section, text }) }).catch(() => {});
+    body: JSON.stringify(to ? { section, text, to } : { section, text }) }).catch(() => {});
 }
 // Tapping a notification opens the app right to that section
 (function openFromAlert(){
@@ -3336,8 +3359,12 @@ async function showComments(docId, boxId, scroll, emptyText){
     const d = document.createElement('div'); d.className = 'bub' + (c.author && c.author.me ? ' me' : '');
     const w = document.createElement('div'); w.className = 'who';
     w.textContent = `${(c.author && c.author.displayName) || 'Someone'} · ${when(c.createdTime)}`;
-    const t = document.createElement('div'); t.textContent = c.content;
-    d.append(w, t); box.appendChild(d);
+    const t = document.createElement('div');
+    const pm = /\n?\[\[pic:([A-Za-z0-9_-]+)\|([^\]]*)\]\]/.exec(c.content || '');
+    t.textContent = pm ? c.content.replace(pm[0], '') : c.content;
+    d.append(w, t);
+    if (pm) { const b = document.createElement('button'); b.className = 'piclink'; b.textContent = '📷 See "' + pm[2] + '" and its comments'; b.onclick = () => openPicById(pm[1]); d.appendChild(b); }
+    box.appendChild(d);
   }
   if (scroll || atBottom) box.scrollTop = box.scrollHeight;
 }
@@ -3349,7 +3376,7 @@ async function postComment(docId, inputId){
     await api(`/files/${docId}/comments?fields=id`, { method: 'POST',
       headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: text }) });
     $(inputId).value = '';
-    if (inputId !== 'msg' && current) tellFamily(current, text);
+    if (inputId !== 'msg' && inputId !== 'vmsg' && current) tellFamily(current, text);
     return true;
   } catch(e){ alert('Could not send: ' + e.message); return false; }
   finally { $(inputId).disabled = false; }
@@ -4120,6 +4147,52 @@ function guideGo(i){ guideClose(); const b = document.querySelectorAll('#menu > 
 function guideSec(sec, pane, pager){
   guideClose(); openSection(sec);
   if (pane) setTimeout(() => goPane(pane, pager || 'pager'), 700);
+}
+
+// ---- Comments on one picture or video ----
+// Each picture keeps its own comments (saved on the picture itself in Google Drive). A short note also
+// goes in the section's chat, with a button that opens the picture, so everyone sees it.
+let picFile = null;
+async function openPicComments(f){
+  const ok = /^(image|video)\//.test(f.mimeType);
+  $('vcom').hidden = !ok; $('vcom').classList.remove('open');
+  if (!ok) { picFile = null; return; }
+  picFile = f; $('vcomn').textContent = 'Comments'; $('vchat').innerHTML = '<div class="msg">Loading…</div>';
+  try { await loadPicComments(true); } catch(e){ $('vchat').innerHTML = `<div class="msg">${e.message}</div>`; }
+}
+async function loadPicComments(scroll){
+  const f = picFile; if (!f) return;
+  await showComments(f.id, 'vchat', scroll, 'No comments yet. Be the first to say something about it!');
+  if (picFile !== f) return;
+  const n = $('vchat').querySelectorAll('.bub').length;
+  $('vcomn').textContent = n ? `${n} comment${n > 1 ? 's' : ''}: tap to read or add` : 'Add a comment';
+}
+async function sendPicComment(){
+  const f = picFile; if (!f) return;
+  const text = $('vmsg').value.trim(); if (!text) return;
+  const name = f.name.replace(/\.[^.]+$/, '');
+  const sec = current;
+  if (!(await postComment(f.id, 'vmsg'))) return;
+  // pop-up to whoever posted the picture, plus anyone @named in the comment (like @Vic or @Vickie Lynne)
+  const poster = f.ownedByMe ? [] : ((f.owners || []).map(o => o.emailAddress).filter(Boolean));
+  if (sec) tellFamily(sec, `💬 on "${name}": ${text}`, poster);
+  await loadPicComments(true).catch(() => {});
+  // also a note in this section's chat, with a button back to the picture
+  try {
+    if (sec) {
+      const chat = await getChatDoc(await sectionId(sec), sec === 'Tales' ? '_Ideas' : '_Chat');
+      await api(`/files/${chat}/comments?fields=id`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: `💬 on "${name}": ${text}\n[[pic:${f.id}|${name}]]` }) });
+      loadSectionChat(false).catch(() => {});
+    }
+  } catch(e){}
+}
+async function openPicById(id){
+  try {
+    const f = await (await api(`/files/${id}?fields=${LIST_FIELDS.replace(/^files\(|\)$/g, '')}&supportsAllDrives=true`)).json();
+    if (!f.id) throw new Error('That picture may have been deleted.');
+    openFile(f).then(() => { $('vcom').classList.add('open'); $('vchat').scrollTop = $('vchat').scrollHeight; });
+  } catch(e){ alert('Could not open the picture: ' + e.message); }
 }
 </script>
 </body>
