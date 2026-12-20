@@ -445,7 +445,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zu';
+const APP_VERSION = '2026-12-19zw';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
@@ -968,7 +968,8 @@ const PUSH = 'https://gintzbros-push.gintzbros.workers.dev';
 const b64key = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
 async function refreshBell(){
   const on = window.Notification && Notification.permission === 'granted';
-  $('bellbtn').classList.toggle('on', !!on);
+  // the bell goes away only once this phone is really signed up with the helper
+  if (on && store.get('alertsSaved')) $('bellbtn').style.display = 'none';
   // already on: quietly re-register this phone so the helper always has it
   if (on && token && Date.now() < tokenExp) saveAlertPhone().catch(() => {});
 }
@@ -981,16 +982,21 @@ async function saveAlertPhone(){
   }
   const t = await getToken();
   const r = await fetch(PUSH + '/subscribe', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ sub }) });
-  if (!r.ok) throw new Error('helper said ' + r.status);
+  if (!r.ok) throw new Error('helper said ' + r.status + (r.status === 403 ? ' (this Gmail is not on the family list)' : ''));
+  store.set('alertsSaved', '1');
 }
 async function turnOnAlerts(){
   const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
   if (/iPhone|iPad/.test(navigator.userAgent) && !standalone) { alert('To get notifications on an iPhone or iPad, first add Gintz Bros to your Home Screen (Share → Add to Home Screen), then open it from there and tap the bell.'); return; }
   if (!('PushManager' in window) || !window.Notification) { alert('This phone or browser can\'t do notifications. On iPhone, update to iOS 16.4 or newer.'); return; }
-  if (Notification.permission === 'granted') { alert('🔔 Notifications are on. You\'ll get a pop-up when someone posts.\n\nTip: type @ and a name (like @Scott) to only notify that person.'); saveAlertPhone().catch(() => {}); return; }
+  if (Notification.permission === 'granted') {
+    try { await saveAlertPhone(); $('bellbtn').style.display = 'none'; alert('🔔 You\'re all set! You\'ll get a pop-up when someone posts.\n\nTip: type @ and a name (like @Scott) to only notify that person.'); }
+    catch(e){ alert('Could not turn on notifications: ' + e.message); }
+    return;
+  }
   const p = await Notification.requestPermission();
   if (p !== 'granted') { alert('Notifications are off. You can turn them on later in your phone\'s Settings.'); return; }
-  try { await saveAlertPhone(); $('bellbtn').classList.add('on'); alert('🔔 You\'re all set! You\'ll get a pop-up when someone posts.\n\nTip: type @ and a name (like @Scott) to only notify that person.'); }
+  try { await saveAlertPhone(); $('bellbtn').style.display = 'none'; alert('🔔 You\'re all set! You\'ll get a pop-up when someone posts.\n\nTip: type @ and a name (like @Scott) to only notify that person.'); }
   catch(e){ alert('Could not turn on notifications: ' + e.message); }
 }
 function tellFamily(section, text){
