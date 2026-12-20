@@ -1070,7 +1070,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20zy';
+const APP_VERSION = '2026-12-20zz';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1273,7 +1273,16 @@ async function openSection(name){
   $('page').classList.add('on'); $('pager').scrollLeft = 0; $('tpager').scrollLeft = 0;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === t.parentNode.firstElementChild));
   setMsg('Loading…');
+  const sec = name;
   loadList().catch(e => setMsg(e.message));
+  // if the list is still stuck on "Loading…" after 25 seconds, say so and offer a retry
+  setTimeout(() => {
+    if (current !== sec) return;
+    (sec === 'Tales' ? ['lt0'] : ['lmedia', 'lfiles']).forEach(id => {
+      const m = $(id).querySelector('.msg');
+      if (m && m.textContent === 'Loading…') m.innerHTML = 'This is taking a long time. 😕<br><br><button class="small go" onclick="setMsg(\'Loading…\');loadList().catch(e => setMsg(e.message))">↻ Try again</button><br><br>If it keeps happening, close the app and open it again.';
+    });
+  }, 25000);
   const box = tales ? 'tchat' : 'schat';
   $(box).innerHTML = '<div class="msg">Loading…</div>';
   loadSectionChat(true).catch(e => { $(box).innerHTML = `<div class="msg">${e.message}</div>`; });
@@ -1329,7 +1338,7 @@ function tile(f){
     img.onload = () => b.querySelector('.ph') && b.querySelector('.ph').replaceWith(img);
     img.onerror = () => { if (isImg) loadThumb(f, b); };
     img.src = f.thumbnailLink;
-  } else if (isImg) loadThumb(f, b);
+  } else if (isImg && !(+f.size > 8e6)) loadThumb(f, b);
   b.onclick = () => openFile(f);
   if (f.capabilities && f.capabilities.canRename) {
     const r = document.createElement('button'); r.className = 'ren'; r.textContent = '✏️'; r.title = 'Rename';
@@ -1398,11 +1407,29 @@ async function openFile(f){
     return;
   }
   $('vbody').innerHTML = '<div class="msg" style="margin:auto">Loading…</div>';
-  try {
-    const blob = await (await api(`/files/${f.id}?alt=media`)).blob();
+  // Big phone photos (and iPhone HEIC photos, which many phones can't show) used to sit on "Loading…".
+  // So first show Google's own screen-size copy of the picture (quick, works for any photo type), then
+  // fall back to downloading the original, and if that takes too long, to Google Drive's viewer.
+  const showBlob = async () => {
+    const r = await api(`/files/${f.id}?alt=media`);
+    const blob = await r.blob();
     const u = URL.createObjectURL(blob); blobUrls.push(u);
-    $('vbody').innerHTML = `<img src="${u}" alt="">`;
-  } catch(e){ $('vbody').innerHTML = `<div class="msg" style="margin:auto">${e.message}</div>`; }
+    return new Promise((ok, bad) => { const im = new Image(); im.alt = ''; im.onload = () => ok(im); im.onerror = () => bad(new Error('this phone can\'t show that kind of picture')); im.src = u; });
+  };
+  const showThumb = () => new Promise((ok, bad) => {
+    if (!f.thumbnailLink) return bad(new Error('no preview'));
+    const im = new Image(); im.alt = ''; im.referrerPolicy = 'no-referrer';
+    im.onload = () => ok(im); im.onerror = () => bad(new Error('no preview'));
+    im.src = f.thumbnailLink.replace(/=s\d+(-[a-z]+)?$/, '') + '=s2000';
+  });
+  const shown = f.id;
+  const slow = setTimeout(() => { if ($('viewer').classList.contains('on') && $('vtitle').dataset.id === shown && $('vbody').querySelector('.msg')) drivePreview(f.id); }, 20000);
+  $('vtitle').dataset.id = shown;
+  try {
+    const im = await showThumb().catch(() => showBlob());
+    clearTimeout(slow);
+    if ($('vtitle').dataset.id === shown) { $('vbody').innerHTML = ''; $('vbody').appendChild(im); }
+  } catch(e){ clearTimeout(slow); if ($('vtitle').dataset.id === shown) drivePreview(f.id); }
 }
 async function renameFile(f){
   const m = f.name.match(/\.[^.]+$/);
@@ -3783,6 +3810,18 @@ function showLocal(){
   $('cbmute').classList.toggle('off', call.muted); $('cbmute').querySelector('span').textContent = call.muted ? 'Unmute' : 'Mute';
   $('cbcam').classList.toggle('off', !call.camOn); $('cbcam').querySelector('span').textContent = call.camOn ? 'Camera off' : 'Camera on';
 }
+function connectWatch(){
+  clearTimeout(call.watch);
+  const room = call.room;
+  call.watch = setTimeout(() => {
+    if (!call.on || call.connected || call.room !== room) return;
+    const st = call.pc ? call.pc.iceConnectionState : 'no-offer';
+    console.warn('call: still not connected after 30 s, state', st);
+    callEnd(st === 'no-offer'
+      ? 'The other phone never answered back. 😕\n\nMake sure both phones have the newest version: swipe the app closed and open it again on both, then try once more.'
+      : 'Couldn\'t connect the call. 😕\n\nOne of you may be on a network that blocks calls. Try again with both phones on Wi-Fi.');
+  }, 30000);
+}
 function wsSend(o){ try { call.ws && call.ws.readyState === 1 && call.ws.send(JSON.stringify(o)); } catch(e){} }
 function openRoom(room, ticket){
   return new Promise((ok, bad) => {
@@ -3790,12 +3829,25 @@ function openRoom(room, ticket){
     call.ws = ws;
     ws.onopen = () => ok(ws);
     ws.onerror = () => bad(new Error('could not reach the call helper'));
-    ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch(x){ return; } onRoomNote(m); };
+    ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch(x){ return; }
+      onRoomNote(m).catch(err => { console.error('call step failed', m.type, err); callEnd('The call couldn\'t connect (' + (err && err.message || err) + '). Please try again.'); }); };
     ws.onclose = () => { if (call.on && call.ws === ws && !call.connected && call.answered) callEnd('Call ended.'); };
   });
 }
+// Cloudflare's relay list includes port 53, which phone browsers refuse (and that can stop the call
+// from ever connecting), so drop those addresses. If the list still won't load, fall back to plain STUN.
+function cleanIce(ice){
+  const out = [];
+  for (const s of (Array.isArray(ice) ? ice : [ice]).filter(Boolean)) {
+    const urls = (Array.isArray(s.urls) ? s.urls : [s.urls || s.url]).filter(u => u && !/:53(\?|$)/.test(u));
+    if (urls.length) out.push(Object.assign({}, s, { urls }));
+  }
+  return out.length ? out : [{ urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.l.google.com:19302'] }];
+}
 function makePc(ice){
-  const pc = new RTCPeerConnection({ iceServers: ice });
+  let pc;
+  try { pc = new RTCPeerConnection({ iceServers: cleanIce(ice) }); }
+  catch(e){ console.warn('call: ice list refused, using STUN only', e); pc = new RTCPeerConnection({ iceServers: cleanIce([]) }); }
   call.pc = pc;
   pc.onicecandidate = e => { if (e.candidate) wsSend({ type: 'ice', c: e.candidate }); };
   pc.ontrack = e => {
@@ -3831,15 +3883,17 @@ async function onRoomNote(m){
   if (!call.on) return;
   if (m.type === 'joined' && call.caller && !call.pc) {      // they answered: start connecting
     call.answered = true; clearTimeout(call.noAnswer);
-    callStatus('Connecting…'); ringStop();
+    callStatus('Connecting…'); ringStop(); connectWatch();
     const pc = makePc(call.ice);
     pc.addTransceiver('audio', { direction: 'sendrecv' }); pc.addTransceiver('video', { direction: 'sendrecv' });
     await putTracks();
     await pc.setLocalDescription(await pc.createOffer());
     wsSend({ type: 'offer', sdp: pc.localDescription.sdp, cam: call.camOn });
+    callStatus('Connecting… (step 3 of 3)');
   }
   if (m.type === 'hello' && !call.caller && m.others === 0) callEnd(`${call.name} already hung up.`);
   if (m.type === 'offer' && !call.caller) {
+    callStatus('Connecting… (step 3 of 3)');
     const pc = call.pc || makePc(call.ice);
     await pc.setRemoteDescription({ type: 'offer', sdp: m.sdp });
     await putTracks();
@@ -3907,14 +3961,14 @@ async function joinRoom(){
   await openRoom(call.room, j.ticket);
 }
 async function callAnswer(){
-  ringStop(); $('callscr').classList.add('lift'); clearTimeout(call.noAnswer); call.answered = true;
+  ringStop(); $('callscr').classList.add('lift'); clearTimeout(call.noAnswer); call.answered = true; connectWatch();
   callStatus('Connecting…'); callShow(['cbhang']);
   try { call.stream = await getMedia(call.video); }
   catch(e){ if (call.video) { try { call.stream = await getMedia(false); call.camOn = false; } catch(e2){ callEnd(); alert(mediaHelp(e2)); return; } } else { callEnd(); alert(mediaHelp(e)); return; } }
   showLocal();
   callShow(['cbmute', 'cbcam', 'cbhang'].concat(call.video ? ['cbflip'] : []));
   closeCallAlerts();
-  try { await joinRoom(); } catch(e){ callEnd('Couldn\'t answer: ' + e.message); }
+  try { callStatus('Connecting… (step 1 of 3)'); await joinRoom(); if (call.on && !call.connected) callStatus('Connecting… (step 2 of 3)'); } catch(e){ callEnd('Couldn\'t answer: ' + e.message); }
 }
 async function callDecline(){
   ringStop(); closeCallAlerts();
@@ -3927,7 +3981,7 @@ function callHangUp(){
   wsSend({ type: 'bye' }); callEnd();
 }
 function callEnd(msg){
-  ringStop(); clearTimeout(call.noAnswer); clearInterval(call.clock);
+  ringStop(); clearTimeout(call.noAnswer); clearTimeout(call.watch); clearInterval(call.clock);
   try { call.pc && call.pc.close(); } catch(e){}
   try { call.ws && call.ws.close(); } catch(e){}
   try { call.stream && call.stream.getTracks().forEach(t => t.stop()); } catch(e){}
