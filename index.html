@@ -341,11 +341,12 @@ nav{gap:14px !important}
 .rkeys{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
 .rkeys button{font:bold 14px/1.05 Georgia,serif;color:#2a1a0e;padding:12px 2px;border-radius:6px 6px 10px 10px;border:2px solid #2a1a0e;
   background:linear-gradient(#fff6dc,#e9d6a6);box-shadow:0 5px 0 #8f7440,0 6px 6px rgba(0,0,0,.5)}
+.rkeys button small{display:block;font:normal 11px Georgia,serif;margin-top:3px}
 .rkeys button.on{transform:translateY(4px);box-shadow:0 1px 0 #8f7440;background:linear-gradient(#e9c97a,#d8b25a)}
 .rknobs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
 .rknob{width:64px;height:64px;border-radius:50%;font-size:22px;color:#3b220e;border:3px solid #2a1a0e;
   background:radial-gradient(circle at 35% 30%,#fff3c8,#d1a94e 45%,#8a6420 100%);box-shadow:0 4px 8px rgba(0,0,0,.6)}
-.rplay{flex:1;font:bold 20px Georgia,serif;letter-spacing:2px;color:#fff3d6;padding:16px 4px;border-radius:12px;border:3px solid #2a1a0e;
+.rplay{flex:1;font:bold 19px Georgia,serif;letter-spacing:2px;color:#fff3d6;padding:16px 4px;border-radius:12px;border:3px solid #2a1a0e;
   background:linear-gradient(#a3201a,#6e120e);box-shadow:0 4px 0 #3a0a06,0 6px 8px rgba(0,0,0,.5)}
 .rplay.on{background:linear-gradient(#3b220e,#1d1006)}
 .rplay:disabled{background:linear-gradient(#8a7a60,#5e5240);color:#d8cdb4}
@@ -360,6 +361,9 @@ nav{gap:14px !important}
 .rcard a{display:block;margin:9px 0;font-size:19px;color:#7a1f12;text-decoration:underline}
 .rcard details{border-top:1px dashed #8a6a3a;padding:8px 0}
 .rcard summary{font-size:20px;font-weight:bold;cursor:pointer;color:#3b220e}
+.rcard a.bigbtn{display:block;text-decoration:none;margin:12px 0;padding:14px;border-radius:12px;border:3px solid #3a0a06;
+  background:linear-gradient(#a3201a,#6e120e);color:#fff6e0;font:bold 21px Georgia,serif;box-shadow:0 4px 0 #3a0a06}
+.rcard a.bigbtn small{display:block;margin-top:6px;font:normal 16px/1.35 Georgia,serif;color:#f5dcc0}
 .rinput{width:100%;box-sizing:border-box;font:19px Georgia,serif;padding:10px;border:2px solid #7a4e28;border-radius:8px;background:#fffaf0}
 .phout{margin-top:8px;font:bold 19px 'Courier New',monospace;color:#7a1f12;line-height:1.5}
 .qz{margin:10px 0}.qz b{display:block;font-size:19px;margin-bottom:6px}
@@ -467,6 +471,7 @@ nav{gap:14px !important}
           <div class="exrow"><button class="whorow" onclick="toggleHistory()">📜 History here<small>What happened around here long ago</small></button><span class="info" onclick="openHow('hist')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="toggleOHV()">🏍️ <span id="ohvlbl">Show OHV trails</span><small>Trails open to dirt bikes and off-road vehicles, including riding areas like Hungry Valley</small></button><span class="info" onclick="openHow('ohv')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="saveArea()">📥 <span id="savelbl">Save this area for no service</span><small>Before a trip: keeps the map and trails you're looking at on your phone</small></button><span class="info" onclick="openHow('save')">ⓘ</span></div>
+          <div class="exrow"><button class="whorow" onclick="openHow('map')">❓ How this map works<small>What every button on this map does, in plain words</small></button></div>
           <div class="exrow"><button class="whorow" onclick="raOpen()">🎲 Random adventure<small>Answer a few questions and get a surprise place to go</small></button><span class="info" onclick="openHow('rand')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="openRadioPage()">📻 Radio<small>Stations near you, listen online, practice tuning a real radio, trail radio channels</small></button><span class="info" onclick="openHow('radio')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="toggleScores()">🏆 Treasure scores<small>Points for hiding and finding treasure</small></button><span class="info" onclick="openHow('scores')">ⓘ</span></div>
@@ -508,8 +513,8 @@ nav{gap:14px !important}
             </svg>
           </div>
           <div class="rkeys" id="rkeys">
-            <button data-b="FM">FM</button><button data-b="AM">AM</button><button data-b="HAM">HAM</button>
-            <button data-b="GMRS">FRS/<br>GMRS</button><button data-b="CB">CB</button><button data-b="WX">WX</button>
+            <button data-b="FM">FM<small>radio</small></button><button data-b="AM">AM<small>radio</small></button><button data-b="HAM">HAM<small>hobby</small></button>
+            <button data-b="GMRS">FRS<small>walkie</small></button><button data-b="CB">CB<small>trucker</small></button><button data-b="WX">WX<small>weather</small></button>
           </div>
           <div class="rknobs">
             <button class="rknob" onclick="rTune(-1)" aria-label="Tune down">◀</button>
@@ -518,6 +523,28 @@ nav{gap:14px !important}
           </div>
           <div class="rvol">VOLUME <input type="range" min="0" max="1" step="0.05" value="0.8" id="rvolume" oninput="radioAudio && (radioAudio.volume = this.value)"></div>
           <div class="rwhere" id="rwhere">📍 Stations for your location</div>
+        </div>
+
+        <div class="rcard">
+          <h4>📖 How to use this radio</h4>
+          <ol>
+            <li><b>Pick what to listen to</b> with the cream buttons:
+              <br>• <b>FM</b> and <b>AM</b>: regular radio stations near you. <b>These play right here</b> (needs internet).
+              <br>• <b>HAM</b>: ham radio repeaters near you (a hobby radio). To hear hams talk, use the red buttons in the next box.
+              <br>• <b>FRS</b> (walkie-talkies), <b>CB</b> (trucker radio), <b>WX</b> (weather radio): a list of channels to set on your own radio. They don't play on the phone.</li>
+            <li><b>Change stations</b> with the round brass buttons: ◀ goes down the dial, ▶ goes up.</li>
+            <li>Tap the big red <b>▶ LISTEN</b> to play the station. Tap <b>■ STOP</b> to stop.</li>
+            <li>Slide <b>VOLUME</b> to make it louder or softer (your phone's volume buttons work too).</li>
+          </ol>
+          <p><small>The black window shows the station, its town and how far away it is. The red needle shows where you are on the dial. The little meter shows how strong the station should be where you are.</small></p>
+        </div>
+
+        <div class="rcard hamlive" id="hamlive">
+          <h4>🎙️ Want to hear live ham radio?</h4>
+          <p>The dial above can't play ham radio, but these two buttons can. Each one <b>opens an outside website</b> (not part of Gintz Bros). When you're done, tap <b>Done</b> (iPhone) or <b>Back</b> to come back here.</p>
+          <a class="bigbtn" href="https://www.broadcastify.com/listen/coid/1/amateur" target="_blank" rel="noopener">▶ Hear live ham radio now<small>Opens Broadcastify. Pick a feed from the list (try one in California) and press play. It's like a radio station of hams talking. Pick a different feed to change stations.</small></a>
+          <a class="bigbtn" href="https://sdrutah.org/" target="_blank" rel="noopener">🎛️ Tune a real ham radio yourself<small>Opens a website with a real radio in Utah that you control. Change stations by typing a frequency or tapping a bright streak on the scrolling picture. Steps are in "Practice on a real radio online" below.</small></a>
+          <p><small>Both are free. Listening is legal for everyone.</small></p>
         </div>
 
         <div class="rcard">
@@ -861,7 +888,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20zr';
+const APP_VERSION = '2026-12-20zu';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -2284,6 +2311,15 @@ async function openTreasure(f, spot, m){
 }
 // "How to" pages behind each ⓘ
 const HOWTO = {
+  map: ['❓ How this map works', `<p>This is the family's adventure map. Here's what everything does:</p><ul>
+    <li><b>Moving around:</b> drag with one finger to slide the map. Pinch two fingers apart to zoom in, together to zoom out.</li>
+    <li><b>The box at the top</b> shows exactly where you are (your GPS numbers) and how high up you are. Tap ✕ to hide it.</li>
+    <li><b>The arrow marked "You"</b> is you, pointing the way you face. <b>The compass</b> shows which way is north.</li>
+    <li><b>✕ Check In</b> (the red wax seal at the bottom) saves "I was here" on the map for the family, with a picture and note if you want.</li>
+    <li><b>🧭 Explore</b> (bottom left) opens the menu of fun things: who's where, find places, history, treasure hunt, riding trails, radio and random adventures. Each one has a <b>ⓘ</b> that explains it.</li>
+    <li><b>☀️ Bright</b> (bottom right) makes the map darker and easier to see in sunshine. Tap it again (it will say <b>🌙 Old look</b>) to go back.</li>
+    <li><b>The tabs at the very top</b> are 💬 chat, 📷 pictures, 📄 files, 🗺️ this map, and 📻 the radio.</li></ul>
+    <p>Nothing you tap here can break anything. If you get lost, close the app and open it again.</p>`],
   rand: ['🎲 Random adventure', `<p>Can't decide where to go? Let the dice pick.</p><ol>
     <li>Tap <b>🧭 Explore</b>, then <b>🎲 Random adventure</b>.</li>
     <li>Pick <b>how you're traveling</b>: hike, easy or hard dirt bike, 2x4, 4x4, street bike local, or street bike world travel.</li>
@@ -2402,7 +2438,7 @@ async function radioLoad(){
 function rItemsFor(b){
   if (b === 'FM' || b === 'AM') return (rData ? rData.list.filter(x => x.band === b) : []).map(x => ({ f: x.f, label: x.call + (x.small || ''), sub: `${x.city} · ${Math.round(x.km / 1.609)} mi · ${x.odds === 'Good' ? 'strong' : 'weak'}`, sig: x.odds === 'Good' ? .85 : .45, st: x }));
   if (b === 'HAM') return (rData ? rData.ham : []).filter(x => +x.frequency >= 144e6 && +x.frequency <= 148e6).sort((a, b) => a.frequency - b.frequency)
-    .map(x => ({ f: +x.frequency / 1e6, label: x.callsign + ' repeater', sub: `${x.city || ''} · ${Math.round(x.km / 1.609)} mi · needs a ham radio`, sig: x.km < 25 ? .7 : .4 }));
+    .map(x => ({ f: +x.frequency / 1e6, label: x.callsign + ' repeater', sub: `${x.city || ''} · ${Math.round(x.km / 1.609)} mi · needs a ham radio (or see "Hear live ham radio" below)`, sig: x.km < 25 ? .7 : .4 }));
   if (b === 'GMRS') return GMRS_CH.map((f, i) => ({ f, label: `Channel ${i + 1}`, sub: (i === 19 ? 'Often used for emergencies (GMRS 20) · ' : '') + (i >= 7 && i <= 13 ? 'FRS low power only' : 'FRS & GMRS') + ' · needs a walkie-talkie', sig: 0 }));
   if (b === 'CB') return CB_CH.map((f, i) => ({ f, label: `Channel ${i + 1}`, sub: i === 8 ? 'EMERGENCY channel' : i === 18 ? 'Highway / truckers' : 'Needs a CB radio', sig: 0 }));
   if (b === 'WX') return WX_CH.map((f, i) => ({ f, label: `Weather ${i + 1}`, sub: 'Nonstop weather & warnings · needs a weather radio', sig: 0 }));
@@ -2431,19 +2467,20 @@ function rShow(){
   if (!it) {
     $('rfreq').textContent = '— — —';
     $('rinfo').textContent = rLoading || !rData ? 'Looking for stations…' : (playable && rData.failed ? 'Station list needs service' : 'Nothing found near here');
-    $('rneedle').style.left = '50%'; rMeter(0); $('rplay').disabled = true; return;
+    $('rneedle').style.left = '50%'; rMeter(0); $('rplay').disabled = rBand !== 'HAM'; if (rBand === 'HAM') $('rplay').textContent = '🎙️ HEAR HAM ONLINE'; return;
   }
   $('rneedle').style.left = ((it.f - B.lo) / (B.hi - B.lo) * 92 + 4) + '%';
   { const [n, u] = rFmt(rBand, it.f).split(' '); $('rfreq').innerHTML = `${n}<span class="ru"> ${u}</span>`; }
   $('rinfo').innerHTML = `${it.label.replace(/[<>&]/g, '')} <span style="opacity:.7">(${rIdx + 1}/${rItems.length})</span><br>${it.sub.replace(/[<>&]/g, '')}`;
   rMeter(it.sig);
   const on = radioAudio && rPlaying === it;
-  $('rplay').disabled = !playable; $('rplay').classList.toggle('on', !!on);
-  $('rplay').textContent = !playable ? 'NEEDS A RADIO' : on ? '■ STOP' : '▶ LISTEN';
+  $('rplay').disabled = !playable && rBand !== 'HAM'; $('rplay').classList.toggle('on', !!on);
+  $('rplay').textContent = rBand === 'HAM' ? '🎙️ HEAR HAM ONLINE' : !playable ? 'NEEDS A RADIO' : on ? '■ STOP' : '▶ LISTEN';
 }
 let rPlaying = null, rJit = null;
 function rTune(d){ if (!rItems.length) return; rIdx = (rIdx + d + rItems.length) % rItems.length; rShow(); }
 async function rPlay(){
+  if (rBand === 'HAM') { $('hamlive').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const it = rItems[rIdx]; if (!it || !it.st) return;
   if (rPlaying === it && radioAudio) { stopRadio(); return; }
   const btn = { classList: { contains: () => false, add(){}, remove(){} }, set textContent(t){ $('rplay').textContent = t === '■ Stop' ? '■ STOP' : t === '▶ Listen' ? '▶ LISTEN' : t.toUpperCase(); }, set disabled(v){ $('rplay').disabled = v; } };
@@ -2540,7 +2577,7 @@ function raClose(){ $('rabox').classList.remove('on'); }
 function raStep(n){
   const b = $('rabody');
   if (n === 1) {
-    b.innerHTML = `<p class="raq">How are you traveling?</p>` + Object.entries(RA_TYPES).map(([k, t]) =>
+    b.innerHTML = `<p><small>Can't decide where to go? Answer a few questions by tapping the buttons, and the app will pick a surprise place for you. Nothing gets booked; it's just an idea. You can always tap <b>← Back</b> or <b>Close</b>.</small></p><p class="raq">How are you traveling?</p>` + Object.entries(RA_TYPES).map(([k, t]) =>
       `<button class="rabtn" onclick="raAns.type='${k}';raStep(${t.world ? 9 : 2})">${t.icon} ${t.name}</button>`).join('');
   } else if (n === 2) {
     const ride = { hike: 'hiking', car2: 'driving', car4: 'wheeling' }[raAns.type] || 'riding';
@@ -2641,6 +2678,7 @@ function raShowPick(p, world){
   const camp = !world && raAns.hours >= 24 ? `<p><small>🏕️ Overnight: use <b>Find</b> on the map and type <i>campgrounds</i> near this spot.</small></p>` : '';
   $('rabody').innerHTML = `<p class="raq">${t.icon} Your adventure:</p><div class="rapick"><div class="rak">${p.kind}</div><div class="ran">${safe(p.name)}</div><div class="raw">${safe(p.why)}</div>${p.plan ? `<div class="raplan">📋 ${safe(p.plan)}</div>` : ''}<div id="ratime"></div></div>
     <p><small>💡 ${tips[raAns.type]}</small></p>${camp}
+    <p><small>What the buttons do: <b>Show it on the map</b> puts a 🎲 there. <b>Directions</b> opens Google Maps to drive there. <b>Spin again</b> picks a different place.</small></p>
     <button class="rabtn go" id="ramap">🗺️ Show it on the map</button>
     <a class="rabtn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">🧭 Directions</a>
     <button class="rabtn" onclick="${world ? 'raWorld()' : 'raSpin()'}">🎲 Spin again</button>
