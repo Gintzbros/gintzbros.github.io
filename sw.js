@@ -1,6 +1,7 @@
 // Gintz Bros service worker.
 // 1) Always loads the newest version of the app, so updates show up without reinstalling.
-// 2) Streams Drive audio/video in small pieces, so stories start playing right away (iPhone too).
+// 2) Keeps a copy of the app so it opens out of service (for backcountry treasure).
+// 3) Streams Drive audio/video in small pieces, so stories start playing right away (iPhone too).
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
@@ -8,6 +9,7 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 let latestToken = null;
 self.addEventListener('message', e => { if (e.data && e.data.tok) latestToken = e.data.tok; });
 
+const SHELL = 'gb-shell-1';   // saved copy of the app for when there's no service
 const CHUNK = 1024 * 1024; // 1 MB pieces: about a minute of story each
 
 async function mediaPiece(id, url, request){
@@ -53,8 +55,23 @@ self.addEventListener('notificationclick', e => {
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
+  // the app page: always the newest from the internet, but keep a copy so it still opens with no service
   if (e.request.mode === 'navigate' && url.origin === self.location.origin) {
-    e.respondWith(fetch(e.request, { cache: 'no-store' }).catch(() => fetch(e.request)));
+    e.respondWith(fetch(e.request, { cache: 'no-store' }).then(r => {
+      if (r.ok) { const c = r.clone(); caches.open(SHELL).then(k => k.put('./', c)); }
+      return r;
+    }).catch(() => caches.open(SHELL).then(k => k.match('./')).then(r => r || fetch(e.request))));
+    return;
+  }
+  // the map's code and old-style font: keep copies so the map works out of service
+  if (e.request.method === 'GET' && /cdnjs\.cloudflare\.com\/ajax\/libs\/leaflet|fonts\.(googleapis|gstatic)\.com/.test(url.href)) {
+    e.respondWith(caches.open(SHELL).then(k => k.match(e.request).then(hit => hit || fetch(e.request).then(r => { k.put(e.request, r.clone()); return r; }))));
+    return;
+  }
+  // the app's own pictures and files: internet first, saved copy if there's no service
+  if (e.request.method === 'GET' && url.origin === self.location.origin && !url.search && !url.pathname.includes('/drive-media/')) {
+    e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(SHELL).then(k => k.put(e.request, c)); } return r; })
+      .catch(() => caches.open(SHELL).then(k => k.match(e.request)).then(r => r || Response.error())));
     return;
   }
   const m = url.pathname.match(/\/drive-media\/([A-Za-z0-9_-]+)$/);

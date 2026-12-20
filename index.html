@@ -77,15 +77,48 @@ nav{gap:14px !important}
  font:22px/1 'IM Fell English',Georgia,serif;color:#3b220e;padding:6px 18px 8px;background:rgba(236,218,178,.85);
  border:2px double #5a3a1a;border-radius:4px;box-shadow:0 2px 8px rgba(60,30,0,.35)}
 .cartouche small{font-size:13px;font-style:italic;letter-spacing:2px}
-.compass{position:absolute;right:10px;bottom:84px;width:70px;height:70px;z-index:500;pointer-events:none;opacity:.85}
-.dragons{position:absolute;left:12px;bottom:90px;z-index:500;pointer-events:none;font:italic 15px 'IM Fell English',Georgia,serif;color:#5a3a1a;opacity:.8;transform:rotate(-8deg)}
-.checkin{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);z-index:600;
- font:700 16px -apple-system,Arial,sans-serif;color:#f3e7c9;padding:13px 22px;border-radius:30px;border:2px solid #5a3a1a;
- background:linear-gradient(#8a3b22,#5e2414);box-shadow:0 4px 0 #2a0f06,0 6px 14px rgba(0,0,0,.5)}
-.checkin:active{transform:translateX(-50%) translateY(3px);box-shadow:0 1px 0 #2a0f06}
-.whobtn{position:absolute;top:92px;left:10px;z-index:600;font:15px 'IM Fell English',Georgia,serif;color:#3b220e;padding:8px 10px;
+.compwrap{position:absolute;right:8px;bottom:80px;width:80px;z-index:600;text-align:center;cursor:pointer}
+.compass{width:74px;height:74px;opacity:.9;filter:drop-shadow(0 1px 2px rgba(60,30,0,.4))}
+.facing{position:absolute;left:3px;top:0;width:74px;height:74px;display:none;transition:transform .2s linear;filter:drop-shadow(0 1px 1px rgba(60,30,0,.5))}
+.facing.on{display:block}
+.youarrow{width:46px;height:46px;transition:transform .2s linear;filter:drop-shadow(0 1px 2px rgba(60,30,0,.5))}
+.youwrap{text-align:center}
+.youwrap span{display:block;margin-top:-4px;font:italic 13px/1 'IM Fell English',Georgia,serif;color:#3b220e;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
+.comptip{font:italic 11px/1.1 'IM Fell English',Georgia,serif;color:#3b220e;background:rgba(236,218,178,.8);border-radius:3px;padding:1px 3px}
+.coords{position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:600;max-width:42%;
+ font:13px/1.25 'IM Fell English',Georgia,serif;color:#3b220e;background:rgba(236,218,178,.92);border:1px solid #5a3a1a;border-radius:4px;padding:5px 7px;box-shadow:0 2px 5px rgba(60,30,0,.35)}
+.coords small{font-size:11px;font-style:italic}
+.coords .cx{float:right;margin:-3px -3px 0 6px;padding:0 3px;font-size:14px;cursor:pointer}
+#tcoords:not(:empty){margin-top:4px;padding-top:4px;border-top:1px dashed #8a6a3a}
+.coordsbtn{display:none;position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:600;font:14px 'IM Fell English',Georgia,serif;color:#3b220e;
+ background:rgba(236,218,178,.92);border:1px solid #5a3a1a;border-radius:4px;padding:6px 8px}
+.coords.off{display:none}.coords.off ~ .coordsbtn{display:block}
+.dragons{position:absolute;left:12px;bottom:120px;z-index:500;pointer-events:none;font:italic 15px 'IM Fell English',Georgia,serif;color:#5a3a1a;opacity:.8;transform:rotate(-8deg)}
+.checkin{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%) rotate(-4deg);z-index:600;
+ width:96px;height:96px;padding:0;border:0;color:#f3d9b0;cursor:pointer;
+ /* a red wax seal: lumpy edge, pressed inner ring, stamped lettering */
+ border-radius:47% 53% 50% 50% / 52% 46% 54% 48%;
+ background:radial-gradient(circle at 38% 32%,#b0362a 0%,#8a1f16 45%,#5e120c 100%);
+ box-shadow:inset 0 0 0 7px rgba(70,10,5,.35),inset 0 0 0 9px rgba(240,170,140,.25),inset -4px -6px 10px rgba(0,0,0,.35),
+  inset 4px 5px 8px rgba(255,200,170,.25),0 4px 8px rgba(40,10,0,.55);
+ font-family:'IM Fell English',Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
+ text-shadow:0 -1px 0 rgba(0,0,0,.5),0 1px 0 rgba(255,190,160,.3)}
+.checkin b{font-size:26px;font-weight:normal;margin-bottom:1px}
+.checkin span{font-size:17px;letter-spacing:.5px}
+.checkin small{font-size:10px;font-style:italic;margin-top:2px;opacity:.85}
+.checkin:active{transform:translateX(-50%) rotate(-4deg) scale(.94)}
+/* check-in box looks like a note on old paper */
+#cibox .card,.paperbox .card{background:#efdfb8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .15 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+ color:#3b220e;border:2px solid #5a3a1a;border-radius:6px;box-shadow:inset 0 0 40px rgba(120,80,30,.35),0 10px 30px rgba(0,0,0,.6);font-family:'IM Fell English',Georgia,serif}
+#cibox h3,.paperbox h3{color:#3b220e;font-family:'IM Fell English',Georgia,serif;font-weight:normal;letter-spacing:1px}
+#cibox .lbl,#cibox p,.paperbox .lbl,.paperbox p{color:#3b220e;font-family:"IM Fell English",Georgia,serif;font-weight:normal;font-size:16px}
+#cibox input[type=text],#cibox textarea,.paperbox input[type=text],.paperbox textarea{background:#fbf3dc!important;color:#3b220e!important;border:1px solid #8a6a3a!important;font-family:'IM Fell English',Georgia,serif!important}
+#cibox input[type=file],.paperbox input[type=file]{color:#3b220e!important}
+#cibox .small,.paperbox .small{background:linear-gradient(#f4e6c3,#dcc596);color:#3b220e;border:1px solid #5a3a1a;box-shadow:0 2px 0 #8a6a3a;font-family:'IM Fell English',Georgia,serif;font-weight:normal;font-size:16px}
+#cibox .small.go,.paperbox .small.go{background:radial-gradient(circle at 40% 30%,#b0362a,#7a1a12);color:#f3d9b0;border-color:#4a0e08}
+.whobtn{position:absolute;top:12px;left:10px;z-index:600;font:15px 'IM Fell English',Georgia,serif;color:#3b220e;padding:8px 10px;
  background:rgba(236,218,178,.95);border:2px solid #5a3a1a;border-radius:6px;box-shadow:0 2px 6px rgba(60,30,0,.4)}
-.whopanel{display:none;position:absolute;top:134px;left:10px;z-index:650;width:min(78%,300px);max-height:55%;overflow:auto;
+.whopanel{display:none;position:absolute;top:56px;left:10px;z-index:650;width:min(78%,300px);max-height:55%;overflow:auto;
  background:#f1e2bd;border:2px solid #5a3a1a;border-radius:6px;box-shadow:0 4px 14px rgba(60,30,0,.5);font-family:'IM Fell English',Georgia,serif;color:#3b220e}
 .whopanel.on{display:block}
 .whopanel h4{margin:0;padding:8px 12px;font-size:17px;border-bottom:1px solid #b89a63}
@@ -94,8 +127,11 @@ nav{gap:14px !important}
 .hist{font:22px/22px serif;text-align:center;filter:drop-shadow(0 0 3px #f4e4c1)}
 .histrow{display:flex;gap:8px;align-items:flex-start}
 .histrow img{width:54px;height:54px;object-fit:cover;border:1px solid #5a3a1a;flex:0 0 auto}
-.spot{font:700 24px/24px Georgia,serif;color:#1f4e79;text-align:center;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
-.spot span{display:block;font:italic 12px/1 'IM Fell English',Georgia,serif;color:#1f3a5a;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;margin:-2px auto 0}
+.spot{font:700 24px/24px Georgia,serif;color:#2e4a3e;text-align:center;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
+.spot span{display:block;font:italic 12px/1 'IM Fell English',Georgia,serif;color:#24382f;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;margin:-2px auto 0}
+.chest{width:34px;height:30px;filter:drop-shadow(0 1px 2px rgba(60,30,0,.5))}
+.chestwrap{text-align:center}
+.chestwrap span{display:block;font:italic 11px/1 'IM Fell English',Georgia,serif;color:#3b220e;white-space:nowrap;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
 .found{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid #b3001b;animation:found 1.2s ease-out infinite}
 @keyframes found{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .xmark{font:700 26px/26px 'IM Fell English',Georgia,serif;color:#8b1a1a;text-align:center;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
@@ -275,26 +311,36 @@ nav{gap:14px !important}
         <div id="tmap"></div>
         <div class="parch"></div>
         <div class="cartouche">Gintz Bros<br><small>Adventures</small></div>
-        <svg class="compass" viewBox="0 0 100 100" aria-hidden="true">
+        <div class="compwrap" onclick="startCompass()"><svg class="compass" id="compass" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="44" fill="none" stroke="#5a3a1a" stroke-width="1.5"/>
           <circle cx="50" cy="50" r="38" fill="none" stroke="#5a3a1a" stroke-width=".7" stroke-dasharray="2 3"/>
           <polygon points="50,6 56,50 50,94 44,50" fill="#7a2e1a" stroke="#3b220e" stroke-width=".8"/>
           <polygon points="6,50 50,44 94,50 50,56" fill="#c9a66b" stroke="#3b220e" stroke-width=".8"/>
           <polygon points="50,6 56,50 50,50" fill="#3b220e"/><polygon points="94,50 50,56 50,50" fill="#5a3a1a"/>
           <text x="50" y="5" text-anchor="middle" font-size="9" fill="#3b220e" font-family="serif" font-weight="bold">N</text>
-        </svg>
+        </svg><svg class="facing" id="facing" viewBox="0 0 100 100" aria-hidden="true">
+          <polygon points="50,10 57,50 50,58 43,50" fill="#7a1f12" stroke="#b08d3c" stroke-width="1.6"/>
+          <polygon points="50,58 55,50 50,86 45,50" fill="#3b220e" stroke="#b08d3c" stroke-width="1.2" opacity=".8"/>
+          <circle cx="50" cy="50" r="4" fill="#b08d3c" stroke="#3b220e" stroke-width="1"/>
+          <path d="M50 10 l-3 -6 l3 2 l3 -2 z" fill="#7a1f12"/>
+        </svg><div class="comptip" id="comptip">Tap to see which way you face</div></div>
         <div class="dragons">Here be adventures</div>
-        <button class="checkin" onclick="openCheckin()">📍 Check in here</button>
+        <div class="coords" id="coordsbox"><span class="cx" onclick="toggleCoords(false)">✕</span><div id="coords" onclick="startTracking(true)">📍 Tap to show where you are</div><div id="tcoords"></div></div>
+        <button class="coordsbtn" id="coordsbtn" onclick="toggleCoords(true)">📍 Coordinates</button>
+        <button class="checkin" onclick="openCheckin()" aria-label="Check in here"><b>✕</b><span>Check In</span><small>mark the spot</small></button>
         <button class="whobtn" onclick="toggleExplore()">🧭 Explore</button>
         <div class="whopanel" id="explpanel">
           <h4>Explore</h4>
           <button class="whorow" onclick="toggleWho()">👥 Who's where<small>Everyone's last check-in</small></button>
           <button class="whorow" onclick="toggleFind()">🔎 Find<small>A place, or things like plane wrecks, mines, hot springs</small></button>
           <button class="whorow" onclick="toggleHistory()">📜 History here<small>What happened around here long ago</small></button>
+          <button class="whorow" onclick="toggleScores()">🏆 Treasure scores<small>Points for hiding and finding treasure</small></button>
+          <button class="whorow" onclick="openBury()">🪙 Bury a treasure<small>Hide a secret note or photo at a real spot. It only opens for someone standing there.</small></button>
         </div>
         <div class="whopanel" id="whopanel"></div>
 
         <div class="whopanel" id="histpanel"></div>
+        <div class="whopanel" id="scorepanel"></div>
         <div class="whopanel" id="findpanel">
           <h4>Find on the map</h4>
           <div style="padding:8px 10px;display:flex;gap:6px">
@@ -504,9 +550,35 @@ nav{gap:14px !important}
   <div id="vbody" style="flex:1;display:flex;min-height:0"></div>
 </div>
 
+<div class="modal paperbox" id="burybox">
+  <div class="card">
+    <h3>🪙 Bury a Treasure</h3>
+    <p id="burywhere">Finding where you are…</p>
+    <p style="font-size:14px;font-style:italic">Treasure can only be buried right where you're standing. No GPS, no treasure!</p>
+    <p class="lbl">Clue everyone can see</p>
+    <input id="buryhint" type="text" maxlength="120" placeholder="e.g. Where the old bus died in '09" style="width:100%;padding:12px;border-radius:6px;font-size:16px">
+    <p class="lbl">Secret message (only opens when someone is standing there)</p>
+    <textarea id="burysecret" maxlength="1000" placeholder="e.g. You found it! First one here buys tacos 🌮" style="width:100%;padding:12px;border-radius:6px;font-size:16px;height:14vh;resize:none"></textarea>
+    <p class="lbl">Planter picture: a selfie or your group (optional, everyone sees it)</p>
+    <input id="buryselfie" type="file" accept="image/*" style="width:100%">
+    <p class="lbl">Secret picture (optional)</p>
+    <input id="buryphoto" type="file" accept="image/*" style="width:100%">
+    <p class="lbl">Horizon clue pictures (optional, everyone sees these)</p>
+    <p style="font-size:14px;font-style:italic;margin-top:0">Stand on the spot and take a picture facing each way. Tap the compass on the map to see which way you're facing.</p>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center;font-size:15px">
+      <span>North</span><input id="bury_n" type="file" accept="image/*">
+      <span>East</span><input id="bury_e" type="file" accept="image/*">
+      <span>South</span><input id="bury_s" type="file" accept="image/*">
+      <span>West</span><input id="bury_w" type="file" accept="image/*">
+    </div>
+    <button class="small go" id="burysave" onclick="saveTreasure()" disabled>Bury it</button>
+    <button class="small" onclick="$('burybox').classList.remove('on')">Cancel</button>
+  </div>
+</div>
+
 <div class="modal" id="cibox">
   <div class="card">
-    <h3>📍 CHECK IN</h3>
+    <h3>✕ Mark the Spot</h3>
     <p id="ciwhere" style="opacity:.85">Finding where you are…</p>
     <p class="lbl">Somewhere else? Type a place or coordinates</p>
     <div style="display:flex;gap:6px">
@@ -533,7 +605,12 @@ nav{gap:14px !important}
   </div>
 </div>
 
-<script src="https://accounts.google.com/gsi/client" async defer onload="gsiReady()"></script>
+<script>
+// No service (Google's sign-in code can't load): still open the app with what's saved on the phone
+function offlineStart(){ const go = () => { try { if (localStorage.getItem('signedIn')) showMenu(); } catch(e){} };
+  if (document.readyState === 'complete') go(); else addEventListener('load', go); }
+</script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="gsiReady()" onerror="offlineStart()"></script>
 <script>
 const CLIENT_ID = '311263822764-1sc3hutfppmfkl8m0andl7jgvcqionnr.apps.googleusercontent.com';
 const SCOPE = 'https://www.googleapis.com/auth/drive';
@@ -550,7 +627,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20g';
+const APP_VERSION = '2026-12-20u';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -750,7 +827,7 @@ async function openSection(name){
   clearInterval(sectionTimer);
   sectionTimer = setInterval(() => { if (current) loadSectionChat(false).catch(() => {}); }, 20000);
 }
-function closeSection(){ if (current) markSeen(current); $('page').classList.remove('on'); current = null; setTimeout(checkUnread, 300); clearBlobs(); clearInterval(sectionTimer); }
+function closeSection(){ stopTracking(); if (current) markSeen(current); $('page').classList.remove('on'); current = null; setTimeout(checkUnread, 300); clearBlobs(); clearInterval(sectionTimer); }
 
 const LIST_FIELDS = 'files(id,name,mimeType,webViewLink,hasThumbnail,thumbnailLink,ownedByMe,size,capabilities(canRename))';
 async function filesIn(folderId){
@@ -1105,7 +1182,7 @@ async function checkinFolder(){
 async function showMap(){
   if (!window.L) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js');
   if (!tmap) {
-    tmap = L.map('tmap', { zoomControl: true, worldCopyJump: true, minZoom: 2 }).setView([30, -40], 2);
+    tmap = L.map('tmap', { zoomControl: false, worldCopyJump: true, minZoom: 2 })  // pinch to zoom.setView([30, -40], 2);
     const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
     // far away: the hand-shaded mountains map; close up: a detailed topo map, both aged to sepia
     L.tileLayer(esri + 'World_Physical_Map/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 8, maxZoom: 7,
@@ -1115,7 +1192,9 @@ async function showMap(){
     ciLayer = L.layerGroup().addTo(tmap);
   }
   setTimeout(() => tmap.invalidateSize(), 50);
+  $('coordsbox').classList.toggle('off', !!store.get('coordsOff'));
   await loadCheckins(true);
+  loadTreasures().catch(() => {});
 }
 async function loadCheckins(fit){
   const folder = await checkinFolder();
@@ -1163,9 +1242,80 @@ function setSpot(pos, label){
   ciPos = pos; $('cisave').disabled = false;
   $('ciwhere').innerHTML = `${label}<br><span style="font-family:monospace">${fmt(pos)}</span>`;
 }
+// Facing arrow: the compass rose always shows north (map north is up). Tap it and a blue arrow
+// turns with your phone to show which way you're facing, on the compass and at your spot on the map.
+let compassOn = false, youMark = null;
+const CARD = ['N','NE','E','SE','S','SW','W','NW'];
+// ---- Live position: the phone's own GPS (works with no cell service). While the map is open, your
+// "You" marker follows you and your coordinates show at the bottom, updating as you move.
+let watchId = null, lastFix = null;
+const YOU_HTML = '<div class="youwrap"><svg class="youarrow" id="youarrow" viewBox="0 0 100 100">'
+  + '<circle cx="50" cy="50" r="30" fill="rgba(236,218,178,.85)" stroke="#b08d3c" stroke-width="5"/>'
+  + '<circle cx="50" cy="50" r="24" fill="none" stroke="#3b220e" stroke-width="1" stroke-dasharray="2 3"/>'
+  + '<polygon points="50,4 60,48 50,56 40,48" fill="#7a1f12" stroke="#3b220e" stroke-width="2"/>'
+  + '<polygon points="50,56 56,48 50,80 44,48" fill="#3b220e" opacity=".75"/>'
+  + '<circle cx="50" cy="50" r="5" fill="#b08d3c" stroke="#3b220e" stroke-width="1.5"/></svg><span>You</span></div>';
+function startTracking(center){
+  if (!navigator.geolocation) { $('coords').textContent = 'No GPS on this device'; return; }
+  if (watchId !== null) { if (center && lastFix) tmap.setView([lastFix.lat, lastFix.lng], Math.max(tmap.getZoom(), 13)); return; }
+  $('coords').textContent = '📍 Finding you…';
+  let first = true;
+  watchId = navigator.geolocation.watchPosition(p => {
+    lastFix = { lat: p.coords.latitude, lng: p.coords.longitude };
+    if (!youMark) youMark = L.marker([lastFix.lat, lastFix.lng], { interactive: false, zIndexOffset: 3000,
+      icon: L.divIcon({ className: '', iconSize: [46, 60], iconAnchor: [23, 23], html: YOU_HTML }) }).addTo(tmap);
+    else youMark.setLatLng([lastFix.lat, lastFix.lng]);
+    const alt = p.coords.altitude != null ? ` · ${Math.round(p.coords.altitude * 3.28)} ft up` : '';
+    $('coords').innerHTML = `📍 ${fmt(lastFix)}<br><small>within ${Math.round(p.coords.accuracy * 3.28)} ft${alt}${navigator.onLine ? '' : ' · no service, GPS only'}</small>`;
+    showTarget();
+    if (first && center) tmap.setView([lastFix.lat, lastFix.lng], Math.max(tmap.getZoom(), 13));
+    first = false;
+  }, e => { $('coords').textContent = e.code === 1 ? '📍 Location is off for this app' : '📍 Looking for GPS…'; },
+  { enableHighAccuracy: true, maximumAge: 3000, timeout: 60000 });
+}
+// the coordinates box can be hidden and brought back (remembered on this phone)
+function toggleCoords(show){ $('coordsbox').classList.toggle('off', !show); store.set('coordsOff', show ? '' : '1'); }
+// the cache you tapped shows under your own coordinates, with how far away it is
+let cacheTarget = null;
+function showTarget(){
+  const el = $('tcoords'), t = cacheTarget;
+  if (!t) { el.innerHTML = ''; return; }
+  const far = lastFix ? ` · ${howFar(meters(lastFix, t))} away` : '';
+  el.innerHTML = `🪙 ${t.name}: ${fmt(t)}<br><small>${far.slice(3) || 'turn on location to see how far'}</small> <a href="#" onclick="cacheTarget=null;showTarget();return false" style="color:#7a1f12">✕</a>`;
+}
+function stopTracking(){ if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; } }
+async function startCompass(){
+  const tip = $('comptip');
+  if (compassOn) {
+    compassOn = false; $('facing').classList.remove('on'); tip.textContent = 'Tap to see which way you face';
+    const ya = document.getElementById('youarrow'); if (ya) ya.style.transform = ''; return;
+  }
+  try {
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      const ok = await DeviceOrientationEvent.requestPermission();   // iPhone asks once
+      if (ok !== 'granted') { tip.textContent = 'Compass not allowed'; return; }
+    }
+  } catch(e){ tip.textContent = 'No compass here'; return; }
+  compassOn = true; tip.textContent = 'Finding your heading…';
+  startTracking(true);
+  let got = false;
+  const turn = e => {
+    if (!compassOn) return;
+    // iPhone gives the heading directly; Android gives alpha (from the "absolute" event)
+    const h = e.webkitCompassHeading != null ? e.webkitCompassHeading : (e.absolute && e.alpha != null ? (360 - e.alpha) % 360 : null);
+    if (h == null) return;
+    got = true;
+    $('facing').classList.add('on'); $('facing').style.transform = `rotate(${h}deg)`;
+    const ya = document.getElementById('youarrow'); if (ya) ya.style.transform = `rotate(${h}deg)`;
+    tip.textContent = `Facing ${CARD[Math.round(h / 45) % 8]} ${Math.round(h)}° · tap to stop`;
+  };
+  window.addEventListener('deviceorientationabsolute', turn);
+  window.addEventListener('deviceorientation', turn);
+  setTimeout(() => { if (compassOn && !got) tip.textContent = 'No compass on this device'; }, 3000);
+}
 // "Who's where": everyone's latest check-in; tap a name to fly there and highlight it
 let latestBy = [], foundMark = null;
-const PANELS = ['explpanel', 'whopanel', 'findpanel', 'histpanel'];
+const PANELS = ['explpanel', 'whopanel', 'findpanel', 'histpanel', 'scorepanel'];
 function onlyPanel(id){ PANELS.forEach(x => { if (x !== id) $(x).classList.remove('on'); }); return $(id).classList.toggle('on'); }
 function toggleExplore(){
   // the Explore button opens the menu, or closes whatever is open
@@ -1244,7 +1394,7 @@ async function runFind(){
     pop.innerHTML = `<b>${h.name.replace(/[<>&]/g, '')}</b>` + (h.kind && h.kind !== h.name ? `<br><i>${String(h.kind).replace(/_/g, ' ')}</i>` : '')
       + `<br><small style="font-family:monospace">${fmt(h)}</small>`;
     const go = document.createElement('a'); go.href = '#'; go.textContent = '📍 Check in at this spot';
-    go.style.cssText = 'display:block;margin-top:8px;color:#1f4e79;font-weight:bold';
+    go.style.cssText = 'display:block;margin-top:8px;color:#2e4a3e;font-weight:bold';
     go.onclick = e => { e.preventDefault(); openCheckin(true); ciPlace = h.name.slice(0, 60); setSpot({ lat: h.lat, lng: h.lng }, '📌 ' + h.name); };
     pop.appendChild(go); m.bindPopup(pop);
     const row = document.createElement('button'); row.className = 'whorow';
@@ -1318,7 +1468,7 @@ async function loadHistory(){
   const when = x => x.year !== null ? (x.year < 0 ? `${-x.year} BC` : `${x.year}`) + ` · about ${new Date().getFullYear() - x.year} years ago` : (x.arch ? 'Archaeological site' : 'Historic landmark');
   items.forEach(x => {
     const html = `<b>${safe(x.name)}</b><br><i>${when(x)}</i>` + (x.thumb ? `<img src="${x.thumb}">` : '')
-      + `<br>${safe(x.extract || x.desc)}` + (x.url ? `<br><a href="${x.url}" target="_blank" style="color:#1f4e79">Read more on Wikipedia</a>` : '');
+      + `<br>${safe(x.extract || x.desc)}` + (x.url ? `<br><a href="${x.url}" target="_blank" style="color:#2e4a3e">Read more on Wikipedia</a>` : '');
     const m = L.marker([x.lat, x.lng], { icon: L.divIcon({ className: '', iconSize: [24, 24], iconAnchor: [12, 12], html: '<div class="hist">📜</div>' }) })
       .bindPopup(html, { maxWidth: 240 }).addTo(histLayer);
     const row = document.createElement('button'); row.className = 'whorow';
@@ -1329,6 +1479,294 @@ async function loadHistory(){
   const clr = document.createElement('button'); clr.className = 'whorow'; clr.innerHTML = '<i>✕ Clear history pins</i>';
   clr.onclick = () => { histLayer.clearLayers(); p.classList.remove('on'); };
   p.appendChild(clr);
+}
+// ---- Virtual geocache: bury a secret at a real spot; it opens only for someone standing there ----
+// Each treasure is a small hidden file in Adventure > "_Treasure" with the spot and clue on it; the secret is
+// tucked inside. Finds are logged as comments on the treasure. (On the honor system: it's all in the family Drive.)
+// BACKCOUNTRY: bury one with no cell service and it's saved on your phone (GPS works without service) and buried
+// for everyone once you're back in range. Backcountry treasure shows only a search circle plus the hider's
+// horizon pictures (N/E/S/W), and is worth more to find. Treasure also works offline once the map has loaded.
+let treasureLayer = null, buryPos = null;
+const CHEST = '<svg class="chest" viewBox="0 0 40 34"><path d="M4 14 Q20 2 36 14 V30 H4 Z" fill="#7a4a1e" stroke="#3b220e" stroke-width="2"/>'
+  + '<rect x="4" y="14" width="32" height="16" fill="#8b5a2b" stroke="#3b220e" stroke-width="2"/>'
+  + '<path d="M4 14 H36 M12 9 V30 M28 9 V30" stroke="#b08d3c" stroke-width="2.5" fill="none"/>'
+  + '<rect x="17" y="15" width="6" height="7" fill="#b08d3c" stroke="#3b220e" stroke-width="1"/></svg>';
+const DIRS = ['n', 'e', 's', 'w'], DIRNAME = { n: 'North', e: 'East', s: 'South', w: 'West' };
+const enc64 = t => btoa(unescape(encodeURIComponent(t))), dec64 = t => decodeURIComponent(escape(atob(t)));
+const jget = (k, d) => { try { return JSON.parse(store.get(k) || '') ?? d; } catch(e){ return d; } };
+const jset = (k, v) => { const t = JSON.stringify(v); store.set(k, t); if (store.get(k) !== t) alert('Your phone is out of room to save this offline.'); };
+function meters(a, b){ const R = 6371000, r = x => x * Math.PI / 180;
+  const h = Math.sin(r(b.lat - a.lat) / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(r(b.lng - a.lng) / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h)); }
+const howFar = m => m < 300 ? `${Math.round(m * 3.28)} feet` : `${(m / 1609).toFixed(m < 16000 ? 1 : 0)} miles`;
+const fileToData = blob => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(blob); });
+const dataToBlob = async d => (await fetch(d)).blob();
+async function treasureFolder(){
+  if (folderIds._tr) return folderIds._tr;
+  const adv = await sectionId('Adventure');
+  return folderIds._tr = (await findFolder('_Treasure', adv)) || await makeFolder('_Treasure', adv);
+}
+function openBury(){
+  PANELS.forEach(x => $(x).classList.remove('on'));
+  buryPos = null; $('burysave').disabled = true;
+  ['buryhint', 'burysecret', 'buryphoto', 'buryselfie', ...DIRS.map(d => 'bury_' + d)].forEach(id => $(id).value = '');
+  $('burybox').classList.add('on');
+  const off = !navigator.onLine;
+  $('burywhere').textContent = 'Finding where you are…';
+  if (!navigator.geolocation) { $('burywhere').textContent = 'This device can\'t share its location, so it can\'t bury treasure.'; return; }
+  navigator.geolocation.getCurrentPosition(p => {
+    buryPos = { lat: p.coords.latitude, lng: p.coords.longitude }; $('burysave').disabled = false;
+    $('burywhere').innerHTML = (off ? '🏜️ <b>No service here: this will be a BACKCOUNTRY treasure</b> (worth a little extra to find). It saves on your phone and gets buried for everyone when you\'re back in range.<br>' : '')
+      + `📍 Burying it right where you're standing<br><span style="font-family:monospace">${fmt(buryPos)}</span>`;
+  }, e => { $('burywhere').textContent = e.code === 1
+      ? 'Location is off. You have to be there to bury treasure. On iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using.'
+      : 'Couldn\'t find you. Step outside or get better signal, then try again.'; }, { enableHighAccuracy: true, timeout: 30000 });
+}
+async function saveTreasure(){
+  const hint = $('buryhint').value.trim(), secret = $('burysecret').value.trim(), photo = $('buryphoto').files[0];
+  if (!buryPos) return;
+  if (!hint) { alert('Add a clue so people know what they\'re looking for.'); return; }
+  if (!secret && !photo) { alert('Add a secret message or picture to bury.'); return; }
+  const btn = $('burysave'); btn.disabled = true; btn.textContent = 'Burying…';
+  try {
+    // gather everything (pictures shrunk) so it can be saved on the phone if there's no service
+    const item = { hint, secret, lat: buryPos.lat, lng: buryPos.lng, backcountry: !navigator.onLine, when: Date.now(),
+      who: store.get('myName') || '', photo: photo ? await fileToData(await shrink(photo, 1200)) : '', clues: {},
+      selfie: $('buryselfie').files[0] ? await fileToData(await shrink($('buryselfie').files[0], 900)) : '' };
+    for (const d of DIRS) { const f = $('bury_' + d).files[0]; if (f) item.clues[d] = await fileToData(await shrink(f, 1000)); }
+    if (!navigator.onLine) {
+      const q2 = jget('pendingTreasure', []); q2.push(item); jset('pendingTreasure', q2);
+      $('burybox').classList.remove('on');
+      alert('🏜️ Backcountry treasure saved on your phone! It will be buried for everyone automatically when you have service again. Keep the app on your phone until then.');
+      return;
+    }
+    await uploadTreasure(item);
+    $('burybox').classList.remove('on');
+    await loadTreasures();
+  } catch(e){ alert('Could not bury it: ' + e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Bury it'; }
+}
+async function upImage(folder, name, data){
+  const f = new FormData();
+  f.append('metadata', new Blob([JSON.stringify({ name, parents: [folder], mimeType: 'image/jpeg' })], { type: 'application/json' }));
+  f.append('file', await dataToBlob(data));
+  return (await (await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id', { method: 'POST', body: f })).json()).id;
+}
+async function uploadTreasure(item){
+  const folder = await treasureFolder();
+  const me = item.who || (await (await api('/about?fields=user(displayName)')).json()).user.displayName || 'Someone';
+  const photoId = item.photo ? await upImage(folder, '_treasure-photo.jpg', item.photo) : '';
+  const props = { lat: item.lat.toFixed(5), lng: item.lng.toFixed(5), who: me.slice(0, 60), kind: 'treasure', bc: item.backcountry ? '1' : '' };
+  for (const d of DIRS) if (item.clues[d]) props['c' + d] = await upImage(folder, '_clue-' + d + '.jpg', item.clues[d]);
+  if (item.selfie) props.sp = await upImage(folder, '_planter-photo.jpg', item.selfie);
+  props.at = String(item.when);   // when it was actually planted (even if uploaded later)
+  const meta = { name: `Treasure - ${item.hint.slice(0, 40)}.txt`, parents: [folder], mimeType: 'text/plain', description: item.hint, appProperties: props };
+  const f = new FormData();
+  f.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
+  f.append('file', new Blob([enc64(JSON.stringify({ secret: item.secret, photoId }))], { type: 'text/plain' }));
+  await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id', { method: 'POST', body: f });
+  tellFamily('Adventure', `${item.backcountry ? '🏜️ buried a BACKCOUNTRY treasure' : '🪙 buried a treasure'}! Clue: ${item.hint}`);
+}
+// When service comes back: bury saved treasure and log saved finds
+async function flushTreasure(){
+  if (!navigator.onLine || !token || Date.now() > tokenExp) return;
+  const pend = jget('pendingTreasure', []);
+  while (pend.length) { try { await uploadTreasure(pend[0]); pend.shift(); jset('pendingTreasure', pend); } catch(e){ break; } }
+  const finds = jget('pendingFinds', []);
+  while (finds.length) { try { await logFind(finds[0].id, finds[0].hint); finds.shift(); jset('pendingFinds', finds); } catch(e){ break; } }
+}
+addEventListener('online', () => setTimeout(flushTreasure, 2000));
+setTimeout(flushTreasure, 4000);
+async function logFind(id, hint){
+  const j = await (await api(`/files/${id}/comments?fields=comments(author(me))&pageSize=100`)).json();
+  if ((j.comments || []).some(c => c.author && c.author.me)) return;
+  const me = store.get('myName') || (await (await api('/about?fields=user(displayName)')).json()).user.displayName || 'Someone';
+  await api(`/files/${id}/comments?fields=id`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: 'Found by ' + me }) });
+  tellFamily('Adventure', `🪙 found the treasure: ${hint}`);
+}
+// a steady random nudge so the search circle doesn't sit right on top of the treasure
+function circleCenter(id, spot){
+  let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const ang = (h % 360) * Math.PI / 180, dist = 60 + (h % 140);   // 60–200 m off
+  return { lat: spot.lat + dist * Math.cos(ang) / 111320, lng: spot.lng + dist * Math.sin(ang) / (111320 * Math.cos(spot.lat * Math.PI / 180)) };
+}
+async function loadTreasures(){
+  let files;
+  try {
+    if (!navigator.onLine) throw new Error('offline');
+    const folder = await treasureFolder();
+    const r = await (await api(`/files?q=${q(`'${folder}' in parents and trashed=false and mimeType='text/plain'`)}&pageSize=300&fields=files(id,createdTime,description,appProperties,ownedByMe,owners(displayName))&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+    files = (r.files || []).filter(f => (f.appProperties || {}).kind === 'treasure');
+    jset('trList', files);
+    try { const me = (await (await api('/about?fields=user(displayName)')).json()).user.displayName; if (me) store.set('myName', me); } catch(e){}
+    // keep each treasure's secret text on the phone so it can be opened out of service
+    const cache = jget('trSecrets', {});
+    await Promise.all(files.filter(f => !cache[f.id]).map(async f => {
+      try { cache[f.id] = await (await api(`/files/${f.id}?alt=media&supportsAllDrives=true`)).text(); } catch(e){}
+    }));
+    jset('trSecrets', cache);
+  } catch(e){ files = jget('trList', []); }   // no service: use what we saved last time
+  if (!treasureLayer) treasureLayer = L.layerGroup().addTo(tmap);
+  treasureLayer.clearLayers();
+  files.forEach(f => {
+    const a = f.appProperties, spot = { lat: +a.lat, lng: +a.lng }, bc = a.bc === '1';
+    const at = bc ? circleCenter(f.id, spot) : spot;
+    if (bc) L.circle([at.lat, at.lng], { radius: 280, color: '#7a1f12', weight: 2, dashArray: '6 6', fillColor: '#b08d3c', fillOpacity: .12, interactive: false }).addTo(treasureLayer);
+    const m = L.marker([at.lat, at.lng], { icon: L.divIcon({ className: '', iconSize: [90, 44], iconAnchor: [45, 18],
+      html: `<div class="chestwrap">${CHEST}<span>${bc ? 'Backcountry' : 'Treasure'}</span></div>` }) }).addTo(treasureLayer);
+    m.on('click', () => openTreasure(f, spot, m));
+  });
+}
+async function loadLogbook(id, book, m){
+  const safe = t => String(t || '').replace(/[<>&]/g, '');
+  const j = await (await api(`/files/${id}/comments?fields=comments(content,createdTime,author(displayName))&pageSize=100`)).json();
+  const cs = (j.comments || []).sort((x, y) => x.createdTime.localeCompare(y.createdTime));
+  const finds = cs.filter(c => c.content.startsWith('Found by '));
+  if (!finds.length) { book.innerHTML = '<br><small><i>Logbook: nobody has found it yet.</i></small>'; return; }
+  book.innerHTML = '<div style="margin-top:8px;border-top:1px solid #b89a63;padding-top:4px"><b>📖 Logbook</b></div>';
+  finds.forEach(c => {
+    const name = (c.author && c.author.displayName) || c.content.slice(9);
+    const when = new Date(c.createdTime).toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    // their logbook entry (note / selfie), if they signed it
+    const entry = cs.filter(x => x.content.startsWith('Log|') && x.author && x.author.displayName === (c.author && c.author.displayName)).pop();
+    const row = document.createElement('div'); row.style.cssText = 'margin-top:5px;font-size:14px';
+    row.innerHTML = `✓ <b>${safe(name.split(' ')[0])}</b> · ${when}`;
+    if (entry) {
+      const [, note, pic] = entry.content.split('|');
+      if (note) row.insertAdjacentHTML('beforeend', `<br><i>"${safe(note)}"</i>`);
+      if (pic) api(`/files/${pic}?alt=media&supportsAllDrives=true`).then(r => r.blob()).then(b => {
+        const u = URL.createObjectURL(b); blobUrls.push(u);
+        row.insertAdjacentHTML('beforeend', `<br><img src="${u}" style="width:80px;height:80px;object-fit:cover;border-radius:6px">`);
+        m.getPopup() && m.getPopup().update();
+      }).catch(() => {});
+    }
+    book.appendChild(row);
+  });
+  m.getPopup() && m.getPopup().update();
+}
+// after you find one: sign the logbook with a note and a selfie
+function signLogbook(f, stat, m){
+  const w = document.createElement('div');
+  w.innerHTML = `<div style="margin-top:8px;border-top:1px dashed #8a6a3a;padding-top:6px"><b>✍️ Sign the logbook</b>
+    <input type="text" maxlength="120" placeholder="Say something…" style="width:100%;margin-top:4px;padding:6px;border:1px solid #8a6a3a;background:#fbf3dc;font:15px 'IM Fell English',Georgia,serif">
+    <small>Picture: a selfie, your group, something cool (optional):</small><input type="file" accept="image/*" style="width:100%">
+    <a href="#" style="display:block;margin-top:6px;color:#7a1f12;font-weight:bold">Sign it</a></div>`;
+  const [txt, pic] = w.querySelectorAll('input');
+  w.querySelector('a').onclick = async e => {
+    e.preventDefault();
+    if (!navigator.onLine) { alert('Signing the logbook needs service. Your find is already saved and will be counted.'); return; }
+    const a = w.querySelector('a'); a.textContent = 'Signing…';
+    try {
+      let id = '';
+      if (pic.files[0]) id = await upImage(await treasureFolder(), '_finder-photo.jpg', await fileToData(await shrink(pic.files[0], 900)));
+      const note = txt.value.trim().replace(/\|/g, '/');
+      await api(`/files/${f.id}/comments?fields=id`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: `Log|${note}|${id}` }) });
+      w.innerHTML = '<small>✓ Signed! Thanks.</small>';
+      const book = stat.parentNode.querySelector('.book'); if (book) loadLogbook(f.id, book, m);
+    } catch(err){ a.textContent = 'Sign it'; alert('Could not sign: ' + err.message); }
+  };
+  stat.appendChild(w); m.getPopup().update();
+}
+async function openTreasure(f, spot, m){
+  const safe = t => String(t || '').replace(/[<>&]/g, '');
+  const a = f.appProperties, bc = a.bc === '1';
+  const who = (a.who || (f.owners && f.owners[0] && f.owners[0].displayName) || 'Someone');
+  const box = document.createElement('div');
+  const planted = new Date(+a.at || f.createdTime).toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  box.innerHTML = `<b>${bc ? '🏜️ Backcountry treasure' : '🪙 Buried treasure'}</b><br><i>Planted by ${safe(who)}<br>${planted}</i><div class="psel"></div>`
+    + (bc ? `<br><small>Buried with no service · worth ${PTS.findBc} pts</small>` : '')
+    + `<br>Clue: ${safe(f.description)}<br><small style="font-family:monospace">${fmt(spot)}</small><div class="clues"></div><div class="tstat">Checking how close you are…</div>`;
+  cacheTarget = { name: bc ? 'Backcountry cache' : 'Cache', lat: spot.lat, lng: spot.lng }; showTarget();
+  if (a.sp) api(`/files/${a.sp}?alt=media&supportsAllDrives=true`).then(r => r.blob()).then(b => {
+    const u = URL.createObjectURL(b); blobUrls.push(u);
+    box.querySelector('.psel').innerHTML = `<img src="${u}" style="width:90px;height:90px;object-fit:cover;border-radius:50%;margin-top:6px">`;
+    m.getPopup() && m.getPopup().update();
+  }).catch(() => {});
+  // the hider's horizon pictures, to help match the view
+  const clueBox = box.querySelector('.clues');
+  DIRS.filter(d => a['c' + d]).forEach(async d => {
+    try {
+      const u = URL.createObjectURL(await (await api(`/files/${a['c' + d]}?alt=media&supportsAllDrives=true`)).blob()); blobUrls.push(u);
+      clueBox.insertAdjacentHTML('beforeend', `<div style="margin-top:6px"><small>Looking ${DIRNAME[d]}:</small><img src="${u}" onclick="window.open('${u}')"></div>`);
+      m.getPopup() && m.getPopup().update();
+    } catch(e){ if (!clueBox.dataset.off) { clueBox.dataset.off = 1; clueBox.insertAdjacentHTML('beforeend', '<small>(Clue pictures load when you have service.)</small>'); } }
+  });
+  // the logbook: who found it and when, with their note and selfie
+  const book = document.createElement('div'); book.className = 'book'; box.appendChild(book);
+  loadLogbook(f.id, book, m).catch(() => {});
+  if (f.ownedByMe) {
+    const del = document.createElement('a'); del.href = '#'; del.textContent = '🗑 Dig it up (delete)';
+    del.style.cssText = 'display:block;margin-top:8px;color:#8b1a1a;font-weight:bold';
+    del.onclick = async e => { e.preventDefault(); if (!confirm('Delete this treasure?')) return;
+      await api(`/files/${f.id}?supportsAllDrives=true`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) });
+      tmap.closePopup(); loadTreasures(); };
+    box.appendChild(del);
+  }
+  m.bindPopup(box, { maxWidth: 250 }).openPopup();
+  const stat = box.querySelector('.tstat');
+  navigator.geolocation.getCurrentPosition(async p => {
+    const here = { lat: p.coords.latitude, lng: p.coords.longitude }, d = meters(here, spot);
+    const reach = Math.max(60, Math.min(p.coords.accuracy || 0, 150));   // about 200 feet, more if GPS is fuzzy
+    if (d > reach) {
+      stat.innerHTML = `🔒 Locked. You're <b>${howFar(d)}</b> away. Get within about 200 feet to open it.`;
+      return;
+    }
+    stat.textContent = '🔓 You found it! Opening…';
+    try {
+      let raw = jget('trSecrets', {})[f.id];
+      if (!raw) raw = await (await api(`/files/${f.id}?alt=media&supportsAllDrives=true`)).text();
+      const data = JSON.parse(dec64(raw));
+      stat.innerHTML = `<div style="margin-top:6px;padding:6px;border:1px dashed #5a3a1a;background:#fbf3dc">${safe(data.secret).replace(/\n/g, '<br>')}</div>`;
+      if (data.photoId) {
+        try { const u = URL.createObjectURL(await (await api(`/files/${data.photoId}?alt=media&supportsAllDrives=true`)).blob()); blobUrls.push(u);
+          stat.insertAdjacentHTML('beforeend', `<img src="${u}">`); }
+        catch(e){ stat.insertAdjacentHTML('beforeend', '<small>(The secret picture will show when you have service.)</small>'); }
+      }
+      if (!f.ownedByMe) {
+        if (navigator.onLine) logFind(f.id, f.description).catch(() => { const q3 = jget('pendingFinds', []); q3.push({ id: f.id, hint: f.description }); jset('pendingFinds', q3); });
+        else { const q3 = jget('pendingFinds', []); if (!q3.some(x => x.id === f.id)) q3.push({ id: f.id, hint: f.description }); jset('pendingFinds', q3);
+          stat.insertAdjacentHTML('beforeend', '<small>Your points get counted when you\'re back in service.</small>'); }
+      }
+      if (!f.ownedByMe) signLogbook(f, stat, m);
+      m.getPopup().update();
+    } catch(e){ stat.textContent = 'Couldn\'t open it: ' + e.message; }
+  }, () => { stat.textContent = '📍 Turn on location to see if you\'re close enough to open it.'; }, { enableHighAccuracy: true, timeout: 30000 });
+}
+// ---- Treasure scores ----
+// Hiding: 5 points for each treasure you bury, +1 every time someone finds it.
+// Finding: 10 points for each treasure you find, +5 bonus if you're the first to find it.
+const PTS = { bury: 5, foundYours: 1, find: 10, findBc: 12, first: 5 };
+async function toggleScores(){
+  if (!onlyPanel('scorepanel')) return;
+  const p = $('scorepanel');
+  p.innerHTML = '<h4>🏆 Treasure scores</h4><div class="whorow">Counting the loot…</div>';
+  try {
+    const folder = await treasureFolder();
+    const r = await (await api(`/files?q=${q(`'${folder}' in parents and trashed=false and mimeType='text/plain'`)}&pageSize=300&fields=files(id,appProperties,owners(displayName))&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+    const score = {}, add = (who, n, what) => { const s = score[who] = score[who] || { pts: 0, hid: 0, found: 0 }; s.pts += n; if (what) s[what]++; };
+    const list = (r.files || []).filter(f => (f.appProperties || {}).kind === 'treasure');
+    await Promise.all(list.map(async f => {
+      const hider = (f.appProperties.who || (f.owners && f.owners[0] && f.owners[0].displayName) || 'Someone').split(' ')[0];
+      add(hider, PTS.bury, 'hid');
+      const j = await (await api(`/files/${f.id}/comments?fields=comments(content,createdTime,author(displayName))&pageSize=100`)).json();
+      const finds = (j.comments || []).filter(c => c.content.startsWith('Found by '))
+        .sort((a, b) => a.createdTime.localeCompare(b.createdTime));
+      const seen = new Set();
+      finds.forEach((c, i) => {
+        const who = ((c.author && c.author.displayName) || c.content.slice(9)).split(' ')[0];
+        if (seen.has(who) || who === hider) return; seen.add(who);
+        add(who, ((f.appProperties || {}).bc === '1' ? PTS.findBc : PTS.find) + (seen.size === 1 ? PTS.first : 0), 'found');
+        add(hider, PTS.foundYours);
+      });
+    }));
+    const rows = Object.entries(score).sort((a, b) => b[1].pts - a[1].pts);
+    p.innerHTML = '<h4>🏆 Treasure scores</h4>';
+    if (!rows.length) p.innerHTML += '<div class="whorow">No treasure yet. Bury one to get on the board!</div>';
+    rows.forEach(([who, s], i) => {
+      p.innerHTML += `<div class="whorow"><b>${['🥇','🥈','🥉'][i] || '·'} ${who.replace(/[<>&]/g, '')} — ${s.pts} pts</b><small>Found ${s.found} · Hid ${s.hid}</small></div>`;
+    });
+    p.innerHTML += `<div class="whorow"><small>Bury one: ${PTS.bury} pts · Each time yours is found: +${PTS.foundYours}<br>Find one: ${PTS.find} pts (backcountry: ${PTS.findBc}) · First to find it: +${PTS.first}</small></div>`;
+  } catch(e){ p.innerHTML = '<h4>🏆 Treasure scores</h4><div class="whorow">Couldn\'t count scores right now.</div>'; }
 }
 function openCheckin(atSpot){
   ciPos = null; $('cisave').disabled = true; $('ciphoto').value = ''; $('cinote').value = ''; $('ciplace').value = '';
@@ -1383,10 +1821,10 @@ function useMyLocation(){
   }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
 }
 // shrink big phone photos so check-ins upload fast
-function shrink(file){
+function shrink(file, max = 1600){
   return new Promise(ok => {
     const img = new Image(); img.onload = () => {
-      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const k = Math.min(1, max / Math.max(img.width, img.height));
       const c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k;
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       c.toBlob(b => ok(b || file), 'image/jpeg', .85); URL.revokeObjectURL(img.src);
@@ -1421,7 +1859,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let onMap = false;
   $('pager').addEventListener('scroll', () => {
     const now = current === 'Adventure' && paneIndex('pager') === 3;
-    if (now && !onMap) showMap().catch(e => alert('Map: ' + e.message));
+    if (now && !onMap) showMap().then(() => startTracking(false)).catch(e => alert('Map: ' + e.message));
+    if (!now && onMap) stopTracking();   // save battery when you leave the map
     onMap = now;
   }, { passive: true });
 });
