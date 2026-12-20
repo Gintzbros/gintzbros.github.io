@@ -147,6 +147,11 @@ nav{gap:14px !important}
 .rabtn{display:block;width:100%;box-sizing:border-box;text-align:left;margin:8px 0;font:19px 'IM Fell English',Georgia,serif;padding:12px 14px;border-radius:10px;
   border:2px solid #7a4e28;background:#fffaf0;color:#2a1a0e;text-decoration:none}
 .rabtn.go{background:#7a1f12;color:#fff6e0;border-color:#3b220e}.rabtn.back{text-align:center;background:transparent;border-style:dashed}
+.radie{width:96px;height:96px;margin:18px auto 14px;background:#fffaf0;border:3px solid #7a1f12;border-radius:18px;box-shadow:0 6px 0 #c9a46a;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:12px;box-sizing:border-box;animation:radie .9s ease-in-out infinite}
+.radie i{width:18px;height:18px;border-radius:50%;background:#7a1f12;place-self:center;visibility:hidden}
+.radie i.on{visibility:visible}
+@keyframes radie{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-22px) rotate(90deg)}50%{transform:translateY(0) rotate(180deg)}75%{transform:translateY(-12px) rotate(270deg)}100%{transform:translateY(0) rotate(360deg)}}
+#rastep{font-size:20px;text-align:center;margin:4px 0}
 .rapick{background:#fffaf0;border:3px double #7a1f12;border-radius:12px;padding:14px;text-align:center;margin:6px 0 10px}
 .ratl{width:100%;margin-top:10px;border-collapse:collapse;font-size:18px;text-align:left}
 .ratl td{color:#2a1a0e;padding:5px 4px;border-bottom:1px dashed #b89a63}.ratl td:last-child{text-align:right;font-weight:bold;white-space:nowrap}
@@ -199,6 +204,42 @@ nav{gap:14px !important}
 .badge{position:absolute;top:-8px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff3b30;color:#fff;
  font:700 13px/22px -apple-system,Arial,sans-serif;letter-spacing:0;text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.6),0 0 0 2px #1a1918;display:none;animation:none}
 .badge.on{display:block}
+#glist h4{font:800 22px Impact,sans-serif;letter-spacing:2px;color:#ffd27a;margin:14px 0 2px}
+.gitem{background:#2a241e;border:1px solid #3a332b;border-radius:14px;padding:12px 14px}
+.gitem b{display:block;font-size:20px;margin-bottom:4px}
+.gitem p{font-size:17px;line-height:1.45;opacity:.9}
+.gitem .grow{display:flex;gap:8px;margin-top:10px}
+.gitem .grow button{flex:1;padding:12px 6px;font-size:16px}
+/* ---- Family calling ---- */
+.btn.callbtn{grid-column:1/-1;background:linear-gradient(to bottom,#2f6b3a 0%,#1f4a28 50%,#14321b 100%)}
+#callpage .list{gap:12px}
+.cperson{display:flex;flex-direction:column;gap:10px;background:#2a241e;border:1px solid #3a332b;border-radius:16px;padding:14px}
+.cperson .nm{font-size:24px;font-weight:800;color:#ffd27a}
+.cperson .row{display:flex;gap:10px}
+.cperson .row button{flex:1;padding:16px 6px;border-radius:14px;font-size:20px;font-weight:800;border:1px solid #000;color:#fff}
+.cvoice{background:linear-gradient(#3e8f4e,#25622f)}
+.cvideo{background:linear-gradient(#3a6fb0,#244c80)}
+.cnote{font-size:18px;line-height:1.5;opacity:.9;padding:6px 2px}
+#callscr{position:fixed;inset:0;z-index:30;background:#0d0c0b;display:none;flex-direction:column;align-items:center;justify-content:space-between;color:#fff}
+#callscr.on{display:flex}
+#cvremote{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;opacity:0;transition:opacity .4s}
+#callscr.rvid #cvremote{opacity:1}
+#cvlocal{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 14px);width:28vw;max-width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:2px solid #fff;background:#222;display:none;transform:scaleX(-1);z-index:2}
+#callscr.lvid #cvlocal{display:block}
+#callscr.back #cvlocal{transform:none}
+.ctop{position:relative;z-index:1;margin-top:calc(env(safe-area-inset-top) + 70px);text-align:center;padding:0 20px;text-shadow:0 2px 8px #000}
+.ctop .who{font:800 42px/1.1 Impact,sans-serif;letter-spacing:2px}
+.ctop .st{font-size:22px;margin-top:12px;opacity:.95}
+.ctop .face{font-size:90px;margin-top:24px}
+#callscr.rvid .ctop .face{display:none}
+.cbtns{position:relative;z-index:1;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:0 16px calc(env(safe-area-inset-bottom) + 34px)}
+.cbtns button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;font-size:16px;font-weight:700;text-shadow:0 1px 4px #000}
+.cbtns button i{font-style:normal;width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5)}
+.cbtns button.off i{background:#fff;color:#000}
+.cbtns .chang i{background:#d9302c;border-color:#ff7a74;width:84px;height:84px;font-size:36px}
+.cbtns .cans i{background:#2fa84a;border-color:#8ef0a2;width:84px;height:84px;font-size:36px;animation:cring 1s ease-in-out infinite}
+@keyframes cring{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-8deg)}}
+.cbtns button[hidden]{display:none}
 .page{position:fixed;inset:0;background:#1a1714;display:none;flex-direction:column;z-index:5}
 .page.on{display:flex}
 .bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 14px 12px;border-bottom:1px solid #3a332b}
@@ -386,6 +427,7 @@ nav{gap:14px !important}
   <button class="btn" onclick="press(this,()=>openSection('Adventure'))">Adventure<span class="badge" data-sec="Adventure"></span></button>
   <button class="btn" onclick="press(this,()=>openSection('Tales'))">Tales<span class="badge" data-sec="Tales"></span></button>
   <button class="btn girls" onclick="press(this,()=>openSection('Gintz Girls'))">Gintz Girls<span class="badge" data-sec="Gintz Girls"></span></button>
+  <button class="btn callbtn" onclick="press(this,()=>openCallPage())">📞 Call Family</button>
 </nav>
 
 <div class="page" id="page"><canvas id="zap"></canvas>
@@ -602,7 +644,7 @@ nav{gap:14px !important}
   </div>
   <div id="twrap" class="wrap" style="display:none">
   <div class="tabs">
-    <button class="tab on" onclick="goPane(0,'tpager')">💡 Ideas</button>
+    <button class="tab on" onclick="goPane(0,'tpager')">💬 Chat</button>
     <button class="tab" onclick="goPane(1,'tpager')">👥 Cast</button>
     <button class="tab" onclick="goPane(2,'tpager')">🤠 T Dub</button>
     <button class="tab" onclick="goPane(3,'tpager')">📜 True</button>
@@ -610,7 +652,7 @@ nav{gap:14px !important}
   </div>
   <div class="pager" id="tpager">
     <div class="pane">
-      <div class="paneadd"><button class="small go" onclick="openIdea()">💡 New Tale Idea</button></div>
+      <p style="padding:10px 16px 0;font-size:15px;color:#e8dcc0;opacity:.9">Talk about the tales here. New tale ideas show up here too. To make a new tale, open <b>🤠 T Dub</b>, <b>📜 True</b> or <b>📚 Other</b> and tap <b>💡 Make a new tale</b>.</p>
       <div class="chat" id="tchat"></div>
       <div class="compose">
         <textarea id="tmsg" placeholder="Reply or comment…"></textarea>
@@ -622,9 +664,9 @@ nav{gap:14px !important}
       <p style="padding:8px 16px 0;font-size:14px;color:#e8dcc0;opacity:.85">Tap a character to see their traits, or to add them to a new tale.</p>
       <div class="castgrid" id="lcast"></div>
     </div>
-    <div class="pane"><div class="paneadd"><button class="small go" onclick="pickFile()">+ Add a story</button><button class="small go" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt0"></div></div>
-    <div class="pane"><div class="paneadd"><button class="small go" onclick="pickFile()">+ Add a story</button><button class="small go" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt1"></div></div>
-    <div class="pane"><div class="paneadd"><button class="small go" onclick="pickFile()">+ Add a story</button><button class="small go" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt2"></div></div>
+    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,0)">💡 Make a new tale</button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt0"></div></div>
+    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,1)">💡 Make a new tale</button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt1"></div></div>
+    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,2)">💡 Make a new tale</button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt2"></div></div>
   </div>
   </div>
 </div>
@@ -633,6 +675,7 @@ nav{gap:14px !important}
     <button class="small" onclick="closeBoard()">‹ Back</button>
     <h2>SUGGESTIONS</h2>
   </div>
+  <div style="padding:10px 14px 0"><button class="small go" style="width:100%;padding:16px;font-size:20px" onclick="openGuide()">📖 Everything this app can do</button></div>
   <div style="padding:8px 14px 0;font-size:13px;color:#e8dcc0">Signed in as <b id="whoami">…</b> · <a href="#" onclick="switchAccount();return false" style="color:#ffd27a">Switch account</a></div>
   <div class="chat" id="chat"></div>
   <div class="compose">
@@ -657,6 +700,7 @@ nav{gap:14px !important}
     <p class="lbl">Picture (optional)</p>
     <button class="small" onclick="$('cpic').click()">📷 Choose a picture</button>
     <p id="cpicn" style="opacity:.75;margin:6px 0 0"></p>
+    <p style="opacity:.75;margin:6px 0 0;font-size:14px">🎨 Use a comic-book style picture of them, not a real photo, so the whole cast matches.</p>
     <input type="file" id="cpic" accept="image/*" hidden onchange="$('cpicn').textContent = this.files.length ? 'Picture added' : ''">
     <button class="small go" style="margin-top:16px" onclick="saveCharacter()">Save character</button>
     <button class="small" onclick="stopMic();$('charbox').classList.remove('on')">Cancel</button>
@@ -685,9 +729,9 @@ nav{gap:14px !important}
       <p>✅ Your idea is saved. Now let an AI write the full story:</p>
       <ol class="howto">
         <li>Tap <b>Copy story prompt</b>.</li>
-        <li>Open ChatGPT, Gemini or Claude and paste it in.</li>
+        <li>Open ChatGPT, Gemini or Claude and paste it in. It writes a <b>title</b>, a long story ready for a voice to read, and <b>4 scene pictures</b> to draw in the comic-book style.</li>
         <li>Ask for changes until you like it ("make it funnier", "make it shorter").</li>
-        <li>Copy the finished story, come back here and tap <b>Next</b>.</li>
+        <li>Copy its <b>whole answer</b>, come back here and tap <b>Next</b>. The app sorts out the title, story and scenes by itself.</li>
       </ol>
       <button class="small go" id="wcopystory" onclick="copyText(storyPrompt, 'wcopystory', '📋 Copy story prompt')">📋 Copy story prompt</button>
       <button class="small go" onclick="wstep(3)">I have my story → Next</button>
@@ -705,7 +749,7 @@ nav{gap:14px !important}
         <button class="chip" data-i="1" onclick="pickPage(1)">📜 True Events</button>
         <button class="chip" data-i="2" onclick="pickPage(2)">📚 Other Tales</button>
       </div>
-      <p class="lbl">Paste your finished story here</p>
+      <p class="lbl">Paste the AI's whole answer here (title, story and scenes)</p>
       <textarea id="wstory" placeholder="Press and hold here, then tap Paste" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:30vh;resize:none"></textarea>
       <button class="small go" onclick="saveFinished()">Save my story → Next</button>
       <button class="small" onclick="wstep(2)">‹ Back</button>
@@ -715,21 +759,32 @@ nav{gap:14px !important}
     <div class="wstep" id="ws4">
       <div class="steps"><b>Step 4 of 4</b> · Cover &amp; voice</div>
       <div class="stepbar"><i style="width:100%"></i></div>
-      <p>✅ Your story is saved in Tales. Two last things, cover first:</p>
+      <p>✅ Your story <b id="wsaved" style="color:#ffd27a"></b> is saved in Tales. A few last things, cover first:</p>
       <h3 style="margin-top:10px">🎨 1. GET YOUR COVER PICTURE</h3>
       <ol class="howto">
         <li>Tap <b>Copy cover prompt</b>.</li>
         <li>Paste it into ChatGPT or Gemini and attach the pictures of <b id="wchars" style="color:#ffd27a"></b>. (On the Cast page, press and hold a character's picture to save it.)</li>
         <li>Save the picture it makes, then in Tales tap <b>+ Add a story</b> and pick it. Give it the same name as your story.</li>
       </ol>
-      <button class="small go" id="wcopycover" onclick="copyText(lastCover, 'wcopycover', '🎨 Copy cover prompt')">🎨 Copy cover prompt</button>
+      <button class="small go" id="wcopycover" onclick="copyText(lastCover.replace(/%%TITLE%%/g, wTitle), 'wcopycover', '🎨 Copy cover prompt')">🎨 Copy cover prompt</button>
       <button class="small" onclick="askHelp('the COVER picture', wTitle)">🙋 Ask the family to make the cover</button>
-      <h3 style="margin-top:20px">🎧 2. GIVE IT A VOICE</h3>
+      <h3 style="margin-top:20px">🎬 2. THE 4 SCENE PICTURES</h3>
+      <p style="font-size:15px">These show one after another while the story plays, so people can see what's happening.</p>
       <ol class="howto">
-        <li>Paste your story into ElevenLabs (or any voice app) and pick a voice.</li>
-        <li>Download the MP3 to your phone.</li>
-        <li>In Tales, go to your story's page and tap <b>+ Add a story</b>. Give it the same name as your story, so the app knows who's in it.</li>
+        <li>Tap a <b>Copy Scene</b> button below and paste it into ChatGPT or Gemini, with the character pictures attached like the cover.</li>
+        <li>Save each picture, then in Tales tap <b>+ Add a story</b> and pick it. Name them <b id="wscenename" style="color:#ffd27a"></b> 1, 2, 3 and 4.</li>
       </ol>
+      <div id="wscenes"></div>
+      <button class="small" onclick="askHelp('the 4 SCENE pictures', wTitle)">🙋 Ask the family to make the scenes</button>
+      <h3 style="margin-top:20px">🎧 3. GIVE IT A VOICE</h3>
+      <ol class="howto">
+        <li>Voice apps only read so much at once, so the story is cut into parts below. Pick your ElevenLabs plan and the parts change to fit. Tap <b>Copy Part 1</b>, paste it into ElevenLabs (or any voice app) and pick a voice. Use the <b>same voice</b> for every part.</li>
+        <li>Download each MP3 to your phone.</li>
+        <li>In Tales, go to your story's page and tap <b>+ Add a story</b>. Name them <b id="wpartname" style="color:#ffd27a"></b> Part 1, Part 2 and so on. Use that same story name (<b id="wsaved2" style="color:#ffd27a"></b>) so the app shows the cover and scenes while it plays.</li>
+      </ol>
+      <p class="lbl">Which ElevenLabs plan do you have?</p>
+      <div id="wplan"></div>
+      <div id="wparts"></div>
       <button class="small" onclick="askHelp('the VOICE (please record it for me)', wTitle)">🙋 Ask the family to do the voice for me</button>
       <button class="small go" style="margin-top:16px" onclick="closeWizard()">🎉 All done</button>
     </div>
@@ -741,9 +796,9 @@ nav{gap:14px !important}
   <div class="card" style="width:100%;max-height:92vh;overflow:auto">
     <div class="steps"><b>Step 1 of 4</b> · Tell us your idea</div>
     <div class="stepbar"><i style="width:25%"></i></div>
-    <h3>💡 NEW TALE IDEA</h3>
-    <p style="opacity:.85">Just tell it like you'd tell it at the campfire. Type it, or tap 🎤 and talk.</p>
-    <p class="lbl">Name of the tale</p>
+    <h3 id="ideahead">💡 NEW TALE IDEA</h3>
+    <p style="opacity:.85">Just tell it like you'd tell it at the campfire. Tap <b>🎤 Talk</b> and say it out loud, or type it. It doesn't have to be perfect: the AI will turn it into a full story.</p>
+    <p class="lbl">Name of the tale (optional: leave it blank and the AI will name it)</p>
     <input id="ititle" type="text" maxlength="100" placeholder="e.g. Old T Dub and the Runaway Mule" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif">
     <p class="lbl">Explain your story</p>
     <textarea id="istory" placeholder="What happens? Tell it however you like." style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:22vh;resize:none"></textarea>
@@ -856,6 +911,45 @@ nav{gap:14px !important}
   </div>
 </div>
 
+<!-- The "everything this app can do" page (opened from the gold ring) -->
+<div class="page" id="guide" style="z-index:7">
+  <div class="bar">
+    <button class="small" onclick="$('guide').classList.remove('on')">‹ Back</button>
+    <h2>📖 EVERYTHING</h2>
+  </div>
+  <div class="list" id="glist"></div>
+</div>
+
+<!-- Family calling: who to call -->
+<div class="page" id="callpage">
+  <div class="bar">
+    <button class="small" onclick="$('callpage').classList.remove('on')">‹ Back</button>
+    <h2>📞 CALL</h2>
+    <button class="small" style="font-size:20px;padding:6px 12px" onclick="openHow('call')" aria-label="How calling works">ⓘ</button>
+  </div>
+  <div class="list" id="clist"></div>
+</div>
+
+<!-- Family calling: the call itself -->
+<div id="callscr">
+  <video id="cvremote" autoplay playsinline></video>
+  <video id="cvlocal" autoplay playsinline muted></video>
+  <div class="ctop">
+    <div class="who" id="cwho"></div>
+    <div class="st" id="cst"></div>
+    <div class="face">📞</div>
+  </div>
+  <div class="cbtns">
+    <button id="cbhear" hidden onclick="callHear()"><i>🔊</i>Tap to hear</button>
+    <button id="cbmute" hidden onclick="callMute()"><i>🎙️</i><span>Mute</span></button>
+    <button id="cbcam" hidden onclick="callCam()"><i>🎥</i><span>Camera</span></button>
+    <button id="cbflip" hidden onclick="callFlip()"><i>🔄</i>Flip</button>
+    <button id="cbdecl" class="chang" hidden onclick="callDecline()"><i>✕</i>Decline</button>
+    <button id="cbans" class="cans" hidden onclick="callAnswer()"><i>📞</i>Answer</button>
+    <button id="cbhang" class="chang" hidden onclick="callHangUp()"><i>📞</i>Hang up</button>
+  </div>
+</div>
+
 <div class="modal" id="notice">
   <div class="card">
     <h3>WELCOME</h3>
@@ -888,10 +982,12 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20zu';
+const APP_VERSION = '2026-12-20zv';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
+  // never reload in the middle of a phone call
+  if (typeof call !== 'undefined' && call.on) return;
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
     const m = (await r.text()).match(/APP_VERSION = '([^']+)'/);
@@ -1198,7 +1294,7 @@ async function openFile(f){
                <div class="atitle" id="atitle"></div>
                <audio src="${src}" controls preload="auto" style="width:100%"></audio>
              </div></div>`;
-      if (!isVid) { $('atitle').textContent = f.name.replace(/\.[^.]+$/, ''); playerSlides(f); storyCover(f).catch(() => {}); }
+      if (!isVid) { $('atitle').textContent = f.name.replace(/\.[^.]+$/, ''); playerSlides(f); storyCover(f).catch(() => {}); storyScenes(f).catch(() => {}); }
       const el = $('vbody').querySelector('audio,video');
       // If it can't play this way, switch to Google Drive's own player instead of showing an error
       el.addEventListener('error', () => drivePreview(f.id), { once: true });
@@ -1414,6 +1510,29 @@ async function storyCover(f){
     cv.textContent = ' '; cv.style.backgroundImage = `url(${u})`;
     return;
   }
+}
+// Scene pictures named like the story plus "Scene 1" to "Scene 4" (e.g. "Old T Dub and the Mule Scene 2.jpg").
+// If a story has them, the background shows them in order as the story plays, instead of the usual slideshow.
+async function storyScenes(f){
+  const base = f.name.replace(/\.[^.]+$/, '').trim();
+  const short = base.replace(/\s*[-–]?\s*part\s*\w+$/i, '').trim();
+  const r = await (await api(`/files?q=${q(`name contains '${esc(short)}' and name contains 'Scene' and mimeType contains 'image/' and trashed=false`)}&fields=files(id,name)&pageSize=20&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+  const re = new RegExp('^' + short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[-–]?\\s*scene\\s*(\\d+)', 'i');
+  const hits = (r.files || []).map(x => ({ x, m: re.exec(x.name) })).filter(o => o.m).sort((a, b) => a.m[1] - b.m[1]).map(o => o.x);
+  if (!hits.length) return;
+  const urls = [];
+  for (const h of hits) { try { const u = URL.createObjectURL(await (await api(`/files/${h.id}?alt=media`)).blob()); blobUrls.push(u); urls.push(u); } catch(e){} }
+  const el = $('vbody').querySelector('audio'), front = $('as1'), back = $('as2');
+  if (!urls.length || !el || !front || !$('viewer').classList.contains('on')) return;
+  clearInterval(slideTimer); slidePics = urls;
+  let shown = -1, a = front, b = back;
+  const show = () => {
+    const d = el.duration, i = d > 0 ? Math.min(urls.length - 1, Math.floor(el.currentTime / d * urls.length)) : 0;
+    if (i === shown) return; shown = i;
+    b.style.backgroundImage = `url("${urls[i]}")`; b.style.backgroundPosition = 'center 30%';
+    b.classList.add('show'); a.classList.remove('show'); [a, b] = [b, a];
+  };
+  show(); el.addEventListener('timeupdate', show); el.addEventListener('loadedmetadata', show);
 }
 function closeViewer(){ clearInterval(slideTimer); $('viewer').classList.remove('on'); $('vbody').innerHTML = ''; }
 
@@ -1648,9 +1767,14 @@ function osmTrails(){
 function osmSoon(){ clearTimeout(osmTimer); osmTimer = setTimeout(loadOsmTrails, 700); }
 const osmQuery = b => `[out:json][timeout:30];way["highway"~"^(track|path|bridleway|unclassified)$"](${b});out geom 5000;`;
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
-async function overpass(ql){
+// ms = most time to spend in total, across all the servers (so the app never waits forever)
+async function overpass(ql, ms = 35000){
+  const end = Date.now() + ms;
   for (const u of OVERPASS) {
-    try { const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(ql) }); if (r.ok) return await r.json(); } catch(e){}
+    const left = end - Date.now(); if (left < 1500) break;
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), left);
+    try { const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(ql), signal: ac.signal }); if (r.ok) return await r.json(); } catch(e){}
+    finally { clearTimeout(t); }
   }
   throw new Error('trail servers busy');
 }
@@ -2311,6 +2435,16 @@ async function openTreasure(f, spot, m){
 }
 // "How to" pages behind each ⓘ
 const HOWTO = {
+  call: ['📞 Calling family', `<p>Call anyone in the family for free over the internet, with just your voice or with video.</p><ol>
+    <li>On the main screen, tap <b>📞 Call Family</b>.</li>
+    <li>Find the person and tap <b>📞 Voice</b> (just talking) or <b>🎥 Video</b> (see each other).</li>
+    <li>The first time, the phone asks to use the <b>microphone</b> (and the <b>camera</b> for video). Tap <b>Allow</b>.</li>
+    <li>Their phone gets a pop-up that says <b>"📞 (your name) is calling you"</b>. When they tap it and press the green <b>Answer</b> button, you're talking.</li>
+    <li>During the call: <b>🎙️ Mute</b> turns your microphone off and on. <b>🎥 Camera</b> turns your camera on or off. <b>🔄 Flip</b> switches to the camera on the back. The red button <b>hangs up</b>.</li></ol>
+    <p><b>To GET calls:</b> tap the 🔔 <b>bell</b> on the main screen once and tap <b>Allow</b>. Only people who did this show up on the call list.</p>
+    <p><b>On iPhone</b>, Gintz Bros must be on your Home Screen (Share → Add to Home Screen) for calls to ring.</p>
+    <p>If nobody answers in about 45 seconds, they get a <b>"Missed call"</b> note. If you can't hear the other person, tap <b>🔊 Tap to hear</b>.</p>
+    <p>Calls go straight between the two phones. It uses your internet or data like a video chat does, so Wi-Fi is best.</p>`],
   map: ['❓ How this map works', `<p>This is the family's adventure map. Here's what everything does:</p><ul>
     <li><b>Moving around:</b> drag with one finger to slide the map. Pinch two fingers apart to zoom in, together to zoom out.</li>
     <li><b>The box at the top</b> shows exactly where you are (your GPS numbers) and how high up you are. Tap ✕ to hide it.</li>
@@ -2352,7 +2486,7 @@ const HOWTO = {
   ohv: ['🏍️ OHV trails', `<p>Shows roads and trails that are <b>open to dirt bikes and off-road vehicles</b>, drawn right on top of the old map. It uses the free government maps from the <b>Forest Service</b> (their Motor Vehicle Use Maps) and the <b>BLM</b> (desert routes), plus <b>OpenStreetMap</b> for state riding areas and other trails.</p><ol>
     <li>Tap <b>🧭 Explore</b>, then <b>🏍️ Show OHV trails</b>.</li>
     <li>Zoom in close. The trails only draw when you're zoomed in to about a town-size area.</li>
-    <li><b>Solid red lines</b> are riding trails from OpenStreetMap, including state riding areas like <b>Hungry Valley</b> and other SVRAs. <b>Dotted red lines</b> are trails not marked for vehicles (check signs). <b>Dashed brown lines</b> are dirt roads. Faint dotted lines are hiking or horse trails. Tap a line to see its name and who can ride it. These show when you're zoomed in close.</li>
+    <li><b>Solid red lines</b> are riding trails from OpenStreetMap, including state riding areas like <b>Hungry Valley</b> and other SVRAs. <b>Dotted red lines</b> are trails not marked for vehicles (check signs). <b>Dashed brown lines</b> are dirt roads. <b>Faint dotted brown lines</b> are hiking or horse trails (probably no motors). Tap a line to see its name and who can ride it. <b>Thin black dotted or dashed lines</b> that don't open anything when you tap them are printed on the map itself: footpaths, jeep roads and boundaries, not checked for riding. These show when you're zoomed in close.</li>
     <li>Other colored lines are routes the Forest Service and BLM say are open. On Forest Service land the color tells you who can use it: some are open to <b>all vehicles</b>, some are <b>under 50 inches wide</b> (quads and side-by-sides), some are <b>motorcycles only</b>.</li>
     <li>Tap <b>🏍️ Hide OHV trails</b> to turn them off. Your phone remembers if you left them on.</li></ol>
     <p><b>Find riding areas:</b> in <b>🔎 Find</b>, type <i>OHV</i> to find State Vehicular Recreation Areas (SVRAs) and off-highway parks near where you're looking.</p>
@@ -2568,6 +2702,85 @@ const RA_WORLD = [
   ['Karakoram Highway, Pakistan', 36.32, 74.65, 'Highest paved border crossing in the world']
 ];
 const RA_FAR = { 30: 40, 60: 80, 120: 160, 240: 300 };
+// Backup list: well-known spots the app always has, so the dice ALWAYS land somewhere,
+// even when the map server is slow or there's no service. [name, lat, lng, kind, road, note]
+// road: 'paved' = fine for any car or street bike, 'dirt' = graded dirt (easy dirt bike / 4x4), 'rough' = OHV / hard riding
+// OHV riding areas come only from here (searching the whole map for them by name took minutes).
+const RA_BACKUP = [
+  ['Hungry Valley SVRA (Gorman)', 34.74, -118.85, 'ohv', 'rough', 'State riding area with trails for all levels'],
+  ['Rowher Flat OHV Area (Angeles NF)', 34.56, -118.44, 'ohv', 'rough', 'Forest riding area above Santa Clarita'],
+  ['Ballinger Canyon OHV (Los Padres NF)', 34.89, -119.45, 'ohv', 'rough', 'Forest trails near Maricopa'],
+  ['Jawbone Canyon OHV Area', 35.30, -118.10, 'ohv', 'rough', 'Open desert riding off Hwy 14'],
+  ['Dove Springs OHV Area', 35.43, -118.00, 'ohv', 'rough', 'Hill climbs and desert trails'],
+  ['El Mirage OHV Area', 34.64, -117.63, 'ohv', 'rough', 'Dry lake bed and desert trails'],
+  ['Stoddard Valley OHV Area', 34.66, -117.05, 'ohv', 'rough', 'Big open desert near Barstow'],
+  ['Johnson Valley OHV Area', 34.45, -116.55, 'ohv', 'rough', 'Huge desert riding area, home of King of the Hammers'],
+  ['Rasor OHV Area', 35.12, -116.25, 'ohv', 'rough', 'Sand and desert trails off I-15'],
+  ['Dumont Dunes OHV Area', 35.68, -116.22, 'ohv', 'rough', 'Giant sand dunes north of Baker'],
+  ['Ocotillo Wells SVRA', 33.15, -116.13, 'ohv', 'rough', 'Desert state riding area near Borrego'],
+  ['Superstition Mountain OHV Area', 32.92, -115.85, 'ohv', 'rough', 'Sand hills west of El Centro'],
+  ['Imperial Sand Dunes (Glamis)', 32.98, -115.13, 'ohv', 'rough', 'Famous big dunes'],
+  ['Oceano Dunes SVRA', 35.05, -120.63, 'ohv', 'rough', 'Ride on the beach and dunes'],
+  ['Hollister Hills SVRA', 36.75, -121.40, 'ohv', 'rough', 'Hilly state riding area'],
+  ['Carnegie SVRA', 37.63, -121.56, 'ohv', 'rough', 'State riding area near Tracy'],
+  ['Prairie City SVRA', 38.60, -121.16, 'ohv', 'rough', 'State riding area near Sacramento'],
+  ['Sand Mountain (Nevada)', 39.31, -118.40, 'ohv', 'rough', 'Big singing sand dune off Hwy 50'],
+  ['Calico Ghost Town', 34.95, -116.87, 'ghost', 'paved', 'Old silver mining town near Barstow'],
+  ['Randsburg', 35.37, -117.66, 'ghost', 'paved', 'Living ghost town with a general store'],
+  ['Bodie State Historic Park', 38.21, -119.01, 'ghost', 'paved', 'The best-kept ghost town in California (last few miles are good gravel)'],
+  ['Ballarat Ghost Town', 36.05, -117.22, 'ghost', 'dirt', 'Old desert town by Panamint Valley'],
+  ['Cerro Gordo Ghost Town', 36.54, -117.80, 'ghost', 'rough', 'Old silver mine town up a steep dirt road'],
+  ['Rhyolite Ghost Town (Nevada)', 36.90, -116.83, 'ghost', 'paved', 'Ruins near Death Valley'],
+  ['Oatman (Arizona)', 35.03, -114.38, 'ghost', 'paved', 'Old Route 66 mining town with wild burros'],
+  ['Burro Schmidt Tunnel', 35.32, -117.85, 'mine', 'dirt', 'A tunnel one man dug by hand for 38 years'],
+  ['Llano del Rio ruins', 34.51, -117.83, 'ruins', 'paved', 'Ruins of a 1914 desert colony'],
+  ['Tecopa Hot Springs', 35.85, -116.23, 'hot', 'paved', 'Desert hot springs near Death Valley'],
+  ['Travertine Hot Springs', 38.25, -119.20, 'hot', 'paved', 'Hot pools with Sierra views near Bridgeport'],
+  ['Darwin Falls', 36.28, -117.61, 'falls', 'dirt', 'A surprise waterfall in the desert (short walk)'],
+  ['Lake Isabella', 35.65, -118.48, 'lake', 'paved', 'Big lake in the Kern River valley'],
+  ['Pyramid Lake (Hwy 5)', 34.65, -118.77, 'lake', 'paved', 'Lake just off the Grapevine'],
+  ['Mount Pinos', 34.81, -119.14, 'peak', 'paved', 'Highest point near Frazier Park'],
+  ["Dante's View (Death Valley)", 36.22, -116.73, 'view', 'paved', 'Look straight down into Death Valley'],
+  ['Griffith Observatory', 34.12, -118.30, 'view', 'paved', 'The whole city and the Hollywood sign'],
+  ['Vasquez Rocks', 34.49, -118.32, 'arch', 'paved', 'Famous tilted rocks seen in old movies'],
+  ['Red Rock Canyon State Park', 35.37, -117.99, 'arch', 'paved', 'Colorful cliffs off Hwy 14'],
+  ['Route 66 Mother Road Museum (Barstow)', 34.90, -117.02, 'museum', 'paved', 'Old Route 66 in the Harvey House'],
+  ['Tioga Pass', 37.91, -119.26, 'pass', 'paved', 'High Sierra road into Yosemite (closed in winter)'],
+  ['Dawson Saddle (Angeles Crest Hwy)', 34.37, -117.80, 'pass', 'paved', 'Curvy mountain road high above LA']
+];
+// which roads each way of traveling can handle
+const RA_ROADS = { hike: ['paved', 'dirt', 'rough'], edirt: ['paved', 'dirt', 'rough'], hdirt: ['dirt', 'rough'], car2: ['paved'], car4: ['paved', 'dirt', 'rough'], slocal: ['paved'] };
+function raBackupPicks(cats, from, r){
+  const roads = RA_ROADS[raAns.type] || ['paved'];
+  let all = RA_BACKUP.map(([name, lat, lng, c, road, why]) => ({ name, lat, lng, road, why, tags: { _backup: c }, d: meters(from, { lat, lng }) }))
+    .filter(p => roads.includes(p.road));
+  if (!all.some(p => !raSeen.includes(p.name))) raSeen = [];       // seen them all? start the list over
+  all = all.filter(p => !raSeen.includes(p.name));
+  const mine = all.filter(p => cats.includes(p.tags._backup));
+  const near = mine.filter(p => p.d <= r);
+  if (near.length) return near;
+  // nothing that close: the nearest few of the right kind, or else the nearest few that fit how you travel
+  return (mine.length ? mine : all).sort((a, b) => a.d - b.d).slice(0, 3);
+}
+// Where are you right now? Fresh phone GPS first, then the last fix, then the middle of the map
+async function raWhere(){
+  try {
+    const p = await new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(ok, no, { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 }) : no());
+    return { lat: p.coords.latitude, lng: p.coords.longitude, why: 'where you are now' };
+  } catch(e){ return radioSpot(); }
+}
+// A big die that tumbles and changes faces while we search, so you can see it's still working
+const RA_PIPS = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
+function raDieStart(){
+  const d = $('radie'); if (!d) return;
+  d.innerHTML = '<i></i>'.repeat(9);
+  const iv = setInterval(() => {
+    const el = $('radie'); if (!el) return clearInterval(iv);   // die is gone (answer shown): stop
+    const face = RA_PIPS[Math.floor(Math.random() * 6)];
+    [...el.children].forEach((p, i) => p.classList.toggle('on', face.includes(i)));
+  }, 180);
+}
+const raSay = t => { const el = $('rastep'); if (el) el.textContent = t; };
 let raAns = {}, raLayer = null, raSeen = [];
 function raOpen(){
   closePanels(); raAns = {};
@@ -2612,9 +2825,10 @@ async function raSpin(){
   const t = RA_TYPES[raAns.type], b = $('rabody');
   let cats = t.cats.filter(c => raAns.vibe === 'any' || RA_CATS[c][2] === raAns.vibe);
   if (!cats.length) cats = t.cats;
-  b.innerHTML = `<p class="raq">🎲 Rolling the dice…</p><p>Looking for ${cats.map(c => RA_CATS[c][1]).join(', ')}</p>`;
+  b.innerHTML = `<p class="raq">🎲 Rolling the dice…</p><div class="radie" id="radie"></div><p id="rastep">📍 Finding where you are…</p><p><small>Looking for ${cats.map(c => RA_CATS[c][1]).join(', ')}</small></p>`;
+  raDieStart();
   let from;
-  try { from = await radioSpot(); } catch(e){ b.innerHTML = '<p>I need your location (or open the map first) to pick somewhere near you.</p>' + raBack(1); return; }
+  try { from = await raWhere(); } catch(e){ b.innerHTML = '<p>I need your location (or open the map first) to pick somewhere near you.</p>' + raBack(1); return; }
   // how far the adventure itself reaches: rough speed x time moving, there and back (about 6 moving hours a day on multi-day trips)
   const SPEED = { hike: 3, edirt: 20, hdirt: 10, car2: 50, car4: 15, slocal: 60 };
   const moving = raAns.hours <= 8 ? raAns.hours * .8 : raAns.hours / 24 * 6;
@@ -2622,28 +2836,39 @@ async function raSpin(){
   const drive = raAns.start === 'trail' ? RA_FAR[raAns.far] : 0;          // km to the starting point
   const r = Math.round(Math.min(drive + reach, 400) * 1000);
   const min = (raAns.start === 'trail' ? drive * .35 : reach * .3) * 1000;
-  const parts = cats.flatMap(c => RA_CATS[c][0].split(';').map(q => `${q}(around:${r},${from.lat},${from.lng});`)).join('');
-  let els = [];
-  try { els = (await overpass(`[out:json][timeout:40];(${parts});out center 400;`)).elements || []; }
-  catch(e){ b.innerHTML = '<p>The map server is busy (or there\'s no service). Try again in a minute.</p><button class="rabtn" onclick="raSpin()">🎲 Try again</button>' + raBack(3); return; }
+  // OHV areas come from the backup list (searching the map by name took minutes); the rest from the map, 20 seconds at most
+  const mapCats = cats.filter(c => c !== 'ohv');
+  const parts = mapCats.flatMap(c => RA_CATS[c][0].split(';').map(q => `${q}(around:${Math.min(r, 250000)},${from.lat},${from.lng});`)).join('');
+  let els = [], slow = false;
+  raSay(`🗺️ Searching the map around ${from.why}…`);
+  const still = setTimeout(() => raSay('⏳ Still looking… the map is slow. If it takes too long, I\'ll pick from my own list.'), 8000);
+  if (parts) {
+    try { els = (await overpass(`[out:json][timeout:20];(${parts});out center 200;`, 20000)).elements || []; }
+    catch(e){ slow = true; }
+  }
+  clearTimeout(still);
+  raSay('🎯 Picking one…');
   const TEST = { peak: t => t.natural === 'peak', view: t => t.tourism === 'viewpoint', falls: t => t.waterway === 'waterfall', spring: t => t.natural === 'spring',
     hot: t => t.natural === 'hot_spring', lake: t => t.natural === 'water', arch: t => /arch|rock|cave_entrance/.test(t.natural || ''),
     ghost: t => t['abandoned:place'] || t.historic === 'ghost_town' || t.place === 'ghost_town', mine: t => /mine/.test(t.historic || '') || t.man_made === 'adit',
     ruins: t => /ruins|archaeological_site|fort/.test(t.historic || ''), wreck: t => /wreck/.test(t.historic || ''), museum: t => t.tourism === 'museum',
     ohv: t => /Vehicular Recreation|OHV|Off.?Highway|Off-Road/i.test(t.name || ''), pass: t => t.mountain_pass === 'yes' || t.natural === 'saddle' };
-  const kindOf = tags => { const c = cats.find(c => TEST[c](tags)); return c ? RA_CATS[c][1] : '📍 Spot'; };
+  const kindOf = tags => { if (tags._backup) return RA_CATS[tags._backup][1]; const c = cats.find(c => TEST[c](tags)); return c ? RA_CATS[c][1] : '📍 Spot'; };
   let picks = els.map(e => ({ name: (e.tags || {}).name, tags: e.tags || {}, lat: e.lat || (e.center || {}).lat, lng: e.lon || (e.center || {}).lon }))
     .filter(p => p.name && p.lat && !raSeen.includes(p.name)).map(p => ({ ...p, d: meters(from, p) }));
+  // riding areas always come from the backup list; if the map gave nothing, the backup list fills in
+  if (cats.includes('ohv')) picks = picks.concat(raBackupPicks(['ohv'], from, r).filter(p => p.d <= r));
+  if (!picks.length) picks = raBackupPicks(cats, from, r);
   const far = picks.filter(p => p.d >= min); if (far.length >= 3) picks = far;
   const budget = raAns.hours <= 8 ? raAns.hours : raAns.hours / 24 * 10;   // awake hours to spend
   if (raAns.start === 'trail' && raAns.fit) {
     const fits = picks.filter(p => 2 * raDriveGuess(p.d) <= budget * .5);   // keep at least half the time for the fun part
     picks = fits.length ? fits : picks.sort((a, b) => a.d - b.d).slice(0, 5);
   }
-  if (!picks.length) { b.innerHTML = '<p>Nothing like that turned up in range. Try going farther or "Surprise me."</p>' + raBack(2); return; }
+  if (!picks.length) picks = raBackupPicks(cats, from, r);   // never come up empty
   const p = picks[Math.floor(Math.random() * picks.length)]; raSeen.push(p.name);
   const plan = raAns.start === 'trail' ? null : `${raDur(raAns.hours)} from home, there and back`;
-  raShowPick({ name: p.name, kind: kindOf(p.tags), plan, from, d: p.d, budget, why: `${howFar(p.d)} away as the crow flies` + (p.tags.ele ? ` · ${Math.round(p.tags.ele * 3.281).toLocaleString()} ft high` : '') + (p.tags.description ? ` · ${p.tags.description}` : ''), lat: p.lat, lng: p.lng });
+  raShowPick({ name: p.name, kind: kindOf(p.tags), plan, from, d: p.d, budget, why: `${howFar(p.d)} away as the crow flies` + (p.tags.ele ? ` · ${Math.round(p.tags.ele * 3.281).toLocaleString()} ft high` : '') + (p.tags.description ? ` · ${p.tags.description}` : '') + (p.why ? ` · ${p.why}` : '') + (p.d > r ? ' · (Nothing closer fit, so this is the nearest good one.)' : '') + (slow && p.tags._backup ? ' · (The map was slow, so this came from the app\'s own list.)' : ''), lat: p.lat, lng: p.lng });
 }
 // driving: real time from the free OSRM road router when we can get it, otherwise a rough guess
 const raDriveGuess = m => Math.max(m / 1000, 5) * 1.35 / 70 + .15;      // hours, winding roads at ~45 mph
@@ -3093,7 +3318,9 @@ async function viewCharacter(c){
   if (c.mimeType.startsWith('image/')) { const u = await charPic(c); if (u) $('cvpic').innerHTML = `<img src="${u}" alt="" style="width:100%;border-radius:12px">`; }
   $('charview').classList.add('on');
 }
-function characterSheet(c){ return `CHARACTER: ${c.cname}\n${c.description || '(no description yet)'}`; }
+// One look for the whole cast: comic-book characters, never real-life photos. Used in every picture prompt.
+const CAST_STYLE = 'Comic-book character art: a detailed, hand-painted cartoon look with bold outlines, like the Gintz Bros cast pictures. NOT photorealistic, NOT a real photo, NOT lifelike 3D. Keep every character looking like a comic-book character.';
+function characterSheet(c){ return `CHARACTER: ${c.cname}\n${c.description || '(no description yet)'}\n\nPICTURE STYLE (if you draw them): ${CAST_STYLE}`; }
 async function copyCharacter(){
   try { await navigator.clipboard.writeText(characterSheet(viewing)); $('cvcopy').textContent = '✅ Copied! Paste it into your AI app'; }
   catch(e){ alert(characterSheet(viewing)); }
@@ -3161,7 +3388,10 @@ function renderCastChips(){
     box.appendChild(b);
   });
 }
-function openIdea(pre){
+let ideaPage = null;   // which story page (0 T Dub, 1 True, 2 Other) the new tale is for
+function openIdea(pre, page){
+  ideaPage = page == null ? null : page;
+  $('ideahead').textContent = '💡 NEW ' + (ideaPage == null ? 'TALE IDEA' : ['T DUB', 'TRUE', 'OTHER'][ideaPage] + ' TALE');
   picked = new Set(pre ? [pre] : []);
   if (castList.length) renderCastChips(); else loadCast().then(renderCastChips).catch(() => renderCastChips());
   ['ititle', 'istory', 'ichars', 'imoment'].forEach(id => $(id).value = '');
@@ -3175,6 +3405,7 @@ async function makeFolder(name, parent){
   return c.id;
 }
 let lastCover = '', lastCast = [], storyPrompt = '', wTitle = '', wPage = 0;
+function wPageGuess(title){ return ideaPage != null ? ideaPage : (/t[\s-]*dub/i.test(title + ' ' + lastCast.join(' ')) ? 0 : 2); }
 function wstep(n){ document.querySelectorAll('.wstep').forEach(el => el.classList.toggle('on', el.id === 'ws' + n)); $('wizard').querySelector('.card').scrollTop = 0; }
 function closeWizard(){ $('wizard').classList.remove('on'); if (current === 'Tales') loadList().catch(() => {}); }
 function pickPage(i){ wPage = i; document.querySelectorAll('#wpage .chip').forEach(c => c.classList.toggle('on', +c.dataset.i === i)); }
@@ -3183,9 +3414,52 @@ async function copyText(text, btnId, label){
   catch(e){ alert(text); }
   setTimeout(() => $(btnId).textContent = label, 2500);
 }
+let lastScenes = [], lastParts = [], lastBody = '';
+// How much the person's voice app reads at once. ElevenLabs website: 2,500 letters on free plans,
+// 5,000 on paid plans; its v4 voice takes far more. The phone remembers the choice.
+const PLANS = [['Free plan', 2400], ['Paid plan', 4900], ['Eleven v4 (all at once)', 95000]];
+function partSize(){ return PLANS[+(store.get('voicePlan') || 0)][1]; }
+function pickPlan(i){ store.set('voicePlan', String(i)); lastParts = splitStory(lastBody, partSize()); showScenes(); }
+function splitStory(text, max){
+  const bits = text.split(/\n\s*\n/).flatMap(p => p.length <= max ? [p.trim()] : (p.match(/[^.!?]+[.!?]+["')\]]*\s*|[^.!?]+$/g) || [p]).map(x => x.trim()));
+  const out = []; let cur = '';
+  for (const b of bits) {
+    if (!b) continue;
+    if (cur && (cur + '\n\n' + b).length > max) { out.push(cur); cur = ''; }
+    if (b.length > max) { for (let i = 0; i < b.length; i += max) out.push(b.slice(i, i + max)); continue; }
+    cur = cur ? cur + '\n\n' + b : b;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+function showScenes(){
+  $('wsaved').textContent = '"' + wTitle + '"'; $('wsaved2').textContent = wTitle; $('wscenename').textContent = wTitle + ' Scene';
+  const pl = +(store.get('voicePlan') || 0);
+  $('wplan').innerHTML = PLANS.map((x, i) => `<button class="chip${i === pl ? ' on' : ''}" onclick="pickPlan(${i})">${x[0]}</button>`).join('');
+  $('wparts').innerHTML = lastParts.map((x, i) => `<button class="small go" id="wpt${i}" onclick="copyText(lastParts[${i}], 'wpt${i}', '🎧 Copy Part ${i + 1} of ${lastParts.length}')">🎧 Copy Part ${i + 1} of ${lastParts.length}</button>`).join('');
+  $('wpartname').textContent = wTitle;
+  $('wscenes').innerHTML = lastScenes.length
+    ? lastScenes.map((x, i) => `<button class="small go" id="wsc${i}" onclick="copyText(lastScenes[${i}], 'wsc${i}', '🎬 Copy Scene ${i + 1}')">🎬 Copy Scene ${i + 1}</button>`).join('')
+    : '<p style="font-size:15px;opacity:.8">The AI didn\'t send a scene list with this story. Ask it: "Now write the 4 scene picture prompts", then paste them into the AI picture app.</p>';
+}
 async function saveFinished(){
-  const body = $('wstory').value.trim();
+  let body = $('wstory').value.trim();
   if (!body) { alert('Paste your finished story first.'); return; }
+  // The AI puts "TITLE: ..." on top and "===== SCENE PICTURES =====" after the story.
+  // Use its title for the story's name, keep the scene list for step 4, and save only the story itself.
+  const tm = /^\s*\**\s*title\s*:\s*\**\s*(.+?)\s*\**\s*$/im.exec(body.split('\n').slice(0, 3).join('\n'));
+  if (tm) { const t = tm[1].replace(/["*#]/g, '').replace(/[\/\\]/g, '-').trim(); if (t) wTitle = t; body = body.replace(tm[0], '').trim(); }
+  lastScenes = [];
+  const cut = body.search(/=+\s*scene pictures\s*=+/i);
+  if (cut >= 0) {
+    const sc = body.slice(cut).replace(/^=+\s*scene pictures\s*=+/i, '');
+    body = body.slice(0, cut).trim();
+    lastScenes = sc.split(/\n(?=\s*\**\s*scene\s*\d)/i).map(x => x.trim()).filter(x => /scene\s*\d/i.test(x)).slice(0, 4);
+  }
+  // Voice apps only read so much at once (ElevenLabs' free plan: 2,500 letters at a time), so cut the
+  // story into pieces of up to 2,400 letters, at paragraph or sentence ends, for "Copy Part" buttons.
+  lastBody = body; lastParts = splitStory(body, partSize());
+  showScenes();
   try {
     const folder = await taleFolder(wPage, true);
     const meta = new Blob([JSON.stringify({ name: wTitle, parents: [folder], mimeType: 'application/vnd.google-apps.document', description: 'CAST: ' + lastCast.join(', ') })], { type: 'application/json' });
@@ -3209,7 +3483,8 @@ async function askHelp(what, title){
 // and announced on the Ideas page so everyone sees it.
 async function postIdea(){
   stopMic();
-  const title = $('ititle').value.trim().replace(/[\/\\]/g, '-') || 'Untitled tale';
+  const named = !!$('ititle').value.trim();
+  const title = $('ititle').value.trim().replace(/[\/\\]/g, '-') || 'New tale';
   const story = $('istory').value.trim(), chars = $('ichars').value.trim();
   const pics = Array.from($('ipics').files);
   if (!story) { alert('Tell us your story first.'); return; }
@@ -3225,8 +3500,8 @@ async function postIdea(){
     const cast = castList.filter(c => picked.has(c.id));
     const looks = cast.map(c => `- ${c.cname}: ${(c.description || '').replace(/\s+/g, ' ').trim() || 'see attached picture'}`).join('\n');
     const moment = $('imoment').value.trim().replace(/\s+/g, ' ');
-    lastCover = `Make a cover picture for our family story "${title}".\n\n`
-      + `STYLE: Match the attached character pictures exactly: the same detailed, painted cartoon style, lighting and level of detail.\n\n`
+    lastCover = `Make a cover picture for our family story "%%TITLE%%".\n\n`
+      + `STYLE: ${CAST_STYLE} Match the attached character pictures exactly: the same style, lighting and level of detail.\n\n`
       + (cast.length ? `CHARACTERS (${cast.length}): ${cast.map(c => c.cname).join(', ')}. Each one must look exactly like their attached picture: same face, hair, beard, build, clothes, hats and gear. Don't change, age, restyle or swap any of them.\n${looks}\n\n` : '')
       + (chars ? `OTHER CHARACTERS IN THE STORY: ${chars.replace(/\s+/g, ' ')}\n\n` : '')
       + `THE SCENE: ` + (moment ? `${moment}. ` : `Pick a scene from the story that sets up the adventure. `)
@@ -3250,13 +3525,23 @@ async function postIdea(){
     await sendIdea();
     $('wchars').textContent = lastCast.length ? lastCast.join(', ') + (pics.length ? ' + your new characters' : '') : (pics.length ? 'your new characters' : 'the characters in it');
     wTitle = title;
-    storyPrompt = `Write a family story called "${title}". It will be read out loud as an audio story, so write it as smooth narration, about 5 to 10 minutes long.\n\n`
-      + `THE IDEA: ${story.replace(/\s+/g, ' ')}\n\n`
+    const kind = ['an Old T Dub tale', 'a TRUE story (it really happened: keep the real events, just tell them well)', 'a family tale'][wPageGuess(title)];
+    const castLines = cast.map(c => `- ${c.cname}: ${(c.description || '').replace(/\s+/g, ' ')}`).join('\n');
+    storyPrompt = `Write ${kind} for our family` + (named ? ` called "${title}"` : '') + `. It will be READ OUT LOUD by a voice app as an audio story, with pictures shown while it plays.\n\n`
+      + `THE IDEA (told out loud, so it may ramble; pull the real story out of it): ${story.replace(/\s+/g, ' ')}\n\n`
       + (moment ? `A SCENE TO INCLUDE: ${moment}\n\n` : '')
-      + (cast.length ? `CHARACTERS (stay true to each one's traits, how they talk and act):\n${cast.map(c => `- ${c.cname}: ${(c.description || '').replace(/\s+/g, ' ')}`).join('\n')}\n\n` : '')
+      + (cast.length ? `CHARACTERS (stay true to each one's looks, traits, and how they talk and act):\n${castLines}\n\n` : '')
       + (chars ? `NEW CHARACTERS: ${chars.replace(/\s+/g, ' ')}\n\n` : '')
-      + `Keep it friendly and fun for the whole family. Don't add main characters that aren't listed.`;
-    wPage = /t[\s-]*dub/i.test(title + ' ' + lastCast.join(' ')) ? 0 : 2; pickPage(wPage);
+      + `START with one line that says: TITLE: ` + (named ? `${title}` : `(a short, catchy title that names the main character and tells what the story is about, like "Old T Dub and the Runaway Mule")`) + `\n\n`
+      + `HOW TO WRITE IT:\n`
+      + `- Let it be as long as the story needs to be told well (no time limit), with a clear beginning, middle and end.\n`
+      + `- Write it ONLY as smooth spoken narration, ready to paste straight into a voice app: no headings, no bullet points, no emojis, no symbols, no notes like (pause) or [music].\n`
+      + `- Short, clear sentences that are easy to follow by ear. Say who is talking every time ("T Dub said"). Write numbers as words.\n`
+      + `- Keep it friendly and fun for the whole family. Don't add main characters that aren't listed.\n\n`
+      + `AFTER THE STORY, write a line that says exactly: ===== SCENE PICTURES =====\n`
+      + `Then pick the 4 best moments, in story order (one near the start, two in the middle, one near the end), and write a picture prompt for each, numbered Scene 1 to Scene 4. Each prompt must name which characters are in it and describe what they look like, what they're doing, where they are, and the time of day. Every prompt must say: ${CAST_STYLE} Tall, phone-screen shaped picture. No words in the picture. Don't show the ending or the big surprise in Scene 1 to 3.\n\n`
+      + `Keep the story and the scene list separate, so the story can be copied into the voice app by itself.`;
+    wPage = ideaPage != null ? ideaPage : (/t[\s-]*dub/i.test(title + ' ' + lastCast.join(' ')) ? 0 : 2); pickPage(wPage);
     $('wstory').value = '';
     wstep(2); $('wizard').classList.add('on');
   } catch(e){ alert('Could not save the idea: ' + e.message); }
@@ -3322,6 +3607,376 @@ async function upload(files, title, kind){
     }
     await loadList();
   } catch(e){ setMsg('Upload failed: ' + e.message, pane); }
+}
+
+// ---- Family calling (voice or video, phone to phone over the internet) ----
+// The helper at PUSH rings the other person's phone with a pop-up and passes the
+// "how to connect" notes between the two phones. The talking itself goes straight phone to phone.
+var call = { on: false };   // var (not const) so the update check near the top can look at it safely
+const callEl = id => $(id);
+function callShow(btns){ ['cbhear','cbmute','cbcam','cbflip','cbdecl','cbans','cbhang'].forEach(b => $(b).hidden = !btns.includes(b)); }
+function callStatus(t){ $('cst').textContent = t; }
+
+async function openCallPage(){
+  $('callpage').classList.add('on');
+  const l = $('clist');
+  l.innerHTML = '<div class="cnote">Looking for family…</div>';
+  try {
+    const t = await getToken();
+    const r = await fetch(PUSH + '/people', { headers: { Authorization: 'Bearer ' + t } });
+    if (!r.ok) throw new Error(r.status === 403 ? 'this Gmail is not on the family list' : 'the helper said ' + r.status);
+    const { people } = await r.json();
+    const mine = window.Notification && Notification.permission === 'granted' && store.get('alertsSaved');
+    let h = '';
+    if (!people.length) h += '<div class="cnote">Nobody can get calls yet. 😕<br><br>A person shows up here after they tap the 🔔 <b>bell</b> on the main screen of their phone and say <b>Allow</b>.</div>';
+    call.people = people;
+    people.forEach((p, i) => {
+      h += `<div class="cperson"><div class="nm">${callEsc(p.name)}</div><div class="row">
+        <button class="cvoice" onclick="callPerson(${i},false)">📞 Voice</button>
+        <button class="cvideo" onclick="callPerson(${i},true)">🎥 Video</button></div></div>`;
+    });
+    if (!mine) h += '<div class="cnote" style="color:#ffd27a">⚠️ So family can call <b>you</b> too, go back to the main screen and tap the 🔔 bell.</div>';
+    h += '<div class="cnote" style="opacity:.7">Only people who turned on the 🔔 bell are on this list. Tap ⓘ at the top for help.</div>';
+    l.innerHTML = h;
+  } catch(e){ l.innerHTML = `<div class="cnote">Couldn't load the family list (${callEsc(e.message)}). Check your internet and try again.</div>`; }
+}
+function callPerson(i, video){ const p = (call.people || [])[i]; if (p) startCall(p.email, p.name.split(' ')[0], video); }
+function callEsc(s){ return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+// ring sound made by the phone itself (no sound file needed)
+function ringStart(incoming){
+  ringStop();
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    call.ac = ac;
+    if (ac.resume) ac.resume().catch(() => {});
+    const beep = () => {
+      const t = ac.currentTime;
+      [[0, .4], [.6, 1.0]].forEach(([a, b]) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.frequency.value = incoming ? 660 : 440; o.connect(g); g.connect(ac.destination);
+        g.gain.setValueAtTime(0, t + a); g.gain.linearRampToValueAtTime(incoming ? .25 : .12, t + a + .03);
+        g.gain.setValueAtTime(incoming ? .25 : .12, t + b - .03); g.gain.linearRampToValueAtTime(0, t + b);
+        o.start(t + a); o.stop(t + b);
+      });
+    };
+    beep(); call.ring = setInterval(beep, 3000);
+  } catch(e){}
+  if (incoming && navigator.vibrate) { try { navigator.vibrate([600, 300, 600, 300, 600]); call.vib = setInterval(() => navigator.vibrate([600, 300, 600]), 3000); } catch(e){} }
+}
+function ringStop(){
+  clearInterval(call.ring); clearInterval(call.vib); call.ring = call.vib = null;
+  try { navigator.vibrate && navigator.vibrate(0); } catch(e){}
+  try { call.ac && call.ac.close(); } catch(e){} call.ac = null;
+}
+
+async function getMedia(video, facing){
+  return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true },
+    video: video ? { facingMode: facing || 'user', width: { ideal: 640 }, height: { ideal: 480 } } : false });
+}
+function mediaHelp(e){
+  if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError'))
+    return 'The phone said no to the microphone or camera.\n\nOn iPhone: Settings → Gintz Bros (or Safari) → turn on Microphone and Camera.\nOn Android: press and hold the app icon → App info → Permissions.';
+  return 'Couldn\'t use the microphone or camera: ' + (e && e.message || e);
+}
+
+function openScreen(name, video){
+  Object.assign(call, { on: true, name, video, pc: null, ws: null, q: [], muted: false, camOn: !!video, facing: 'user', connected: false });
+  $('cwho').textContent = name;
+  $('callscr').className = 'on';
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').then(l => call.lock = l).catch(() => {}); } catch(e){}
+}
+function showLocal(){
+  const s = call.stream; if (!s) return;
+  $('cvlocal').srcObject = s;
+  $('callscr').classList.toggle('lvid', call.camOn && s.getVideoTracks().length > 0);
+  $('callscr').classList.toggle('back', call.facing === 'environment');
+  $('cbmute').classList.toggle('off', call.muted); $('cbmute').querySelector('span').textContent = call.muted ? 'Unmute' : 'Mute';
+  $('cbcam').classList.toggle('off', !call.camOn); $('cbcam').querySelector('span').textContent = call.camOn ? 'Camera off' : 'Camera on';
+}
+function wsSend(o){ try { call.ws && call.ws.readyState === 1 && call.ws.send(JSON.stringify(o)); } catch(e){} }
+function openRoom(room, ticket){
+  return new Promise((ok, bad) => {
+    const ws = new WebSocket(PUSH.replace(/^http/, 'ws') + '/ws?room=' + encodeURIComponent(room) + '&ticket=' + encodeURIComponent(ticket));
+    call.ws = ws;
+    ws.onopen = () => ok(ws);
+    ws.onerror = () => bad(new Error('could not reach the call helper'));
+    ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch(x){ return; } onRoomNote(m); };
+    ws.onclose = () => { if (call.on && call.ws === ws && !call.connected && call.answered) callEnd('Call ended.'); };
+  });
+}
+function makePc(ice){
+  const pc = new RTCPeerConnection({ iceServers: ice });
+  call.pc = pc;
+  pc.onicecandidate = e => { if (e.candidate) wsSend({ type: 'ice', c: e.candidate }); };
+  pc.ontrack = e => {
+    const v = $('cvremote');
+    if (!v.srcObject) v.srcObject = new MediaStream();
+    v.srcObject.addTrack(e.track);
+    v.play().then(() => $('cbhear').hidden = true).catch(() => { $('cbhear').hidden = false; });
+  };
+  pc.onconnectionstatechange = () => {
+    const s = pc.connectionState;
+    if (s === 'connected' && !call.connected) {
+      call.connected = true; ringStop(); call.started = Date.now();
+      clearInterval(call.clock); call.clock = setInterval(() => {
+        const t = Math.floor((Date.now() - call.started) / 1000);
+        callStatus('Talking · ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'));
+      }, 1000);
+    }
+    if (s === 'failed') callEnd('Couldn\'t connect the call. 😕\n\nOne of you may be on a network that blocks calls. Try again on Wi-Fi.');
+    if (s === 'disconnected') callStatus('Bad connection… trying to reconnect');
+  };
+  return pc;
+}
+// both phones always set up a voice line AND a camera line, so the camera can be turned on or off any time
+async function putTracks(){
+  const ts = call.pc.getTransceivers();
+  const a = ts.find(t => (t.receiver.track || {}).kind === 'audio'), v = ts.find(t => (t.receiver.track || {}).kind === 'video');
+  if (a) { a.direction = 'sendrecv'; await a.sender.replaceTrack(call.stream.getAudioTracks()[0] || null); }
+  if (v) { v.direction = 'sendrecv'; await v.sender.replaceTrack(call.camOn ? (call.stream.getVideoTracks()[0] || null) : null); }
+}
+async function addQueued(){ for (const c of call.q.splice(0)) { try { await call.pc.addIceCandidate(c); } catch(e){} } }
+
+async function onRoomNote(m){
+  if (!call.on) return;
+  if (m.type === 'joined' && call.caller && !call.pc) {      // they answered: start connecting
+    call.answered = true; clearTimeout(call.noAnswer);
+    callStatus('Connecting…'); ringStop();
+    const pc = makePc(call.ice);
+    pc.addTransceiver('audio', { direction: 'sendrecv' }); pc.addTransceiver('video', { direction: 'sendrecv' });
+    await putTracks();
+    await pc.setLocalDescription(await pc.createOffer());
+    wsSend({ type: 'offer', sdp: pc.localDescription.sdp, cam: call.camOn });
+  }
+  if (m.type === 'hello' && !call.caller && m.others === 0) callEnd(`${call.name} already hung up.`);
+  if (m.type === 'offer' && !call.caller) {
+    const pc = call.pc || makePc(call.ice);
+    await pc.setRemoteDescription({ type: 'offer', sdp: m.sdp });
+    await putTracks();
+    await pc.setLocalDescription(await pc.createAnswer());
+    wsSend({ type: 'answer', sdp: pc.localDescription.sdp, cam: call.camOn });
+    $('callscr').classList.toggle('rvid', !!m.cam);
+    addQueued();
+  }
+  if (m.type === 'answer' && call.caller && call.pc) {
+    await call.pc.setRemoteDescription({ type: 'answer', sdp: m.sdp });
+    $('callscr').classList.toggle('rvid', !!m.cam);
+    addQueued();
+  }
+  if (m.type === 'ice') {
+    if (call.pc && call.pc.remoteDescription) { try { await call.pc.addIceCandidate(m.c); } catch(e){} } else call.q.push(m.c);
+  }
+  if (m.type === 'cam') $('callscr').classList.toggle('rvid', !!m.on);
+  if (m.type === 'decline') callEnd(`${call.name} can't talk right now.`);
+  if (m.type === 'bye' || m.type === 'left') callEnd(call.connected ? `${call.name} hung up.` : 'Call ended.');
+}
+
+async function startCall(email, first, video){
+  if (call.on) return;
+  if (!navigator.mediaDevices || !window.RTCPeerConnection) { alert('This phone or browser can\'t make calls. Try updating it.'); return; }
+  openScreen(first, video); call.caller = true; call.to = email;
+  callStatus('Getting ready…'); callShow(['cbhang']);
+  try { call.stream = await getMedia(video); } catch(e){ callEnd(); alert(mediaHelp(e)); return; }
+  showLocal();
+  try {
+    const t = await getToken();
+    const r = await fetch(PUSH + '/call', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ to: email, video }) });
+    if (r.status === 409) { callEnd(`${first} can't get calls yet.\n\nAsk ${first} to open Gintz Bros and tap the 🔔 bell on the main screen.`); return; }
+    if (!r.ok) throw new Error('the helper said ' + r.status);
+    const j = await r.json(); call.room = j.room; call.ice = j.ice;
+    await openRoom(j.room, j.ticket);
+    if (!call.on) return;
+    callStatus('Ringing…'); ringStart(false);
+    callShow(['cbmute', 'cbcam', 'cbhang'].concat(video ? ['cbflip'] : [])); showLocal();
+    call.noAnswer = setTimeout(() => { if (call.on && !call.answered) { missedCall(); callEnd(`${first} didn't answer.`); } }, 45000);
+  } catch(e){ callEnd('Couldn\'t make the call: ' + e.message); }
+}
+function missedCall(){
+  if (!call.caller || call.answered || !call.to) return;
+  const to = call.to, room = call.room;
+  getToken().then(t => fetch(PUSH + '/end', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ to, room }) })).catch(() => {});
+}
+
+// Someone is calling this phone
+function incomingCall(room, from, video, when){
+  if (!room || call.on) return;
+  if (call.lastRoom === room) return;
+  call.lastRoom = room;
+  if (when && Date.now() - when > 50000) { alert(`📞 You missed a call from ${from}.\n\nTap 📞 Call on the main screen to call back.`); return; }
+  openScreen(from, video); call.caller = false; call.room = room;
+  callStatus(video ? 'Video call' : 'Voice call');
+  callShow(['cbdecl', 'cbans']);
+  ringStart(true);
+  call.noAnswer = setTimeout(() => { if (call.on && !call.answered) callEnd('Missed call.'); }, 50000);
+}
+async function joinRoom(){
+  const t = await getToken();
+  const r = await fetch(PUSH + '/join', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ room: call.room }) });
+  if (!r.ok) throw new Error('the helper said ' + r.status);
+  const j = await r.json(); call.ice = j.ice;
+  await openRoom(call.room, j.ticket);
+}
+async function callAnswer(){
+  ringStop(); clearTimeout(call.noAnswer); call.answered = true;
+  callStatus('Connecting…'); callShow(['cbhang']);
+  try { call.stream = await getMedia(call.video); }
+  catch(e){ if (call.video) { try { call.stream = await getMedia(false); call.camOn = false; } catch(e2){ callEnd(); alert(mediaHelp(e2)); return; } } else { callEnd(); alert(mediaHelp(e)); return; } }
+  showLocal();
+  callShow(['cbmute', 'cbcam', 'cbhang'].concat(call.video ? ['cbflip'] : []));
+  closeCallAlerts();
+  try { await joinRoom(); } catch(e){ callEnd('Couldn\'t answer: ' + e.message); }
+}
+async function callDecline(){
+  ringStop(); closeCallAlerts();
+  const room = call.room; callEnd();
+  try { call.on = true; call.room = room; await joinRoom(); wsSend({ type: 'decline' }); } catch(e){}
+  setTimeout(() => { try { call.ws && call.ws.close(); } catch(e){} call.on = false; call.ws = null; }, 800);
+}
+function callHangUp(){
+  if (call.caller && !call.answered) missedCall();
+  wsSend({ type: 'bye' }); callEnd();
+}
+function callEnd(msg){
+  ringStop(); clearTimeout(call.noAnswer); clearInterval(call.clock);
+  try { call.pc && call.pc.close(); } catch(e){}
+  try { call.ws && call.ws.close(); } catch(e){}
+  try { call.stream && call.stream.getTracks().forEach(t => t.stop()); } catch(e){}
+  try { call.lock && call.lock.release(); } catch(e){}
+  $('cvremote').srcObject = null; $('cvlocal').srcObject = null;
+  $('callscr').className = '';
+  const keep = { lastRoom: call.lastRoom, people: call.people };
+  Object.keys(call).forEach(k => delete call[k]);
+  Object.assign(call, keep, { on: false });
+  if (msg) setTimeout(() => alert(msg), 50);
+}
+function callMute(){
+  if (!call.stream) return;
+  call.muted = !call.muted;
+  call.stream.getAudioTracks().forEach(t => t.enabled = !call.muted);
+  showLocal();
+}
+async function callCam(){
+  if (!call.stream) return;
+  try {
+    if (!call.camOn) {
+      if (!call.stream.getVideoTracks().length) {
+        const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: call.facing, width: { ideal: 640 }, height: { ideal: 480 } } });
+        call.stream.addTrack(s.getVideoTracks()[0]);
+      }
+      call.stream.getVideoTracks().forEach(t => t.enabled = true);
+      call.camOn = true; $('cbflip').hidden = false;
+    } else {
+      call.camOn = false; $('cbflip').hidden = true;
+      call.stream.getVideoTracks().forEach(t => { t.stop(); call.stream.removeTrack(t); });
+    }
+    if (call.pc) await putTracks();
+    wsSend({ type: 'cam', on: call.camOn });
+    showLocal();
+  } catch(e){ alert(mediaHelp(e)); }
+}
+async function callFlip(){
+  if (!call.stream || !call.camOn) return;
+  call.facing = call.facing === 'user' ? 'environment' : 'user';
+  try {
+    call.stream.getVideoTracks().forEach(t => { t.stop(); call.stream.removeTrack(t); });
+    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: call.facing, width: { ideal: 640 }, height: { ideal: 480 } } });
+    call.stream.addTrack(s.getVideoTracks()[0]);
+    if (call.pc) await putTracks();
+    showLocal();
+  } catch(e){ alert(mediaHelp(e)); }
+}
+function callHear(){ $('cvremote').play().then(() => $('cbhear').hidden = true).catch(() => {}); }
+function closeCallAlerts(){
+  try { navigator.serviceWorker.ready.then(r => r.getNotifications({ tag: 'gb-call' })).then(ns => ns.forEach(n => n.close())).catch(() => {}); } catch(e){}
+}
+// a call that comes in while the app is open
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => {
+  const d = e.data || {};
+  if (d.gbcall) incomingCall(d.gbcall.room, d.gbcall.from, d.gbcall.video, d.gbcall.t);
+  if (d.gbmissed && call.on && !call.caller && call.room === d.gbmissed && !call.answered) callEnd(`📞 You missed a call from ${call.name}.`);
+});
+// a call answered by tapping the pop-up (the app opens with ?call=...)
+(function openFromCallAlert(){
+  const p = new URLSearchParams(location.search), room = p.get('call');
+  if (!room) return;
+  history.replaceState(null, '', location.pathname);
+  setTimeout(() => incomingCall(room, p.get('from') || 'Family', p.get('video') === '1', +p.get('t') || 0), 700);
+})();
+
+// ---- "Everything this app can do" (opened from the gold ring on the main screen) ----
+// This page BUILDS ITSELF from the app's own buttons every time it opens: the main screen buttons,
+// the 🧭 Explore menu on the map, the Tales tabs, and every ⓘ how-to page. So when something is
+// added, removed or renamed there, this list changes with it, with nothing extra to update.
+// GUIDE_WORDS only adds a friendlier one-line description for buttons that don't carry their own.
+const GUIDE_WORDS = {
+  'garage': 'Chat, pictures, videos and files about projects, bikes and cars.',
+  'adventure': 'Chat, pictures and files about trips, plus the 🗺️ treasure map and the 📻 radio.',
+  'tales': 'Family stories you can listen to, with pictures, and a helper to make your own.',
+  'gintz girls': 'The girls\' own chat, pictures and files.',
+  'call family': 'Free voice or video calls to anyone in the family.',
+  'chat': 'Talk about the tales. New tale ideas show up here too.',
+  'cast': 'The family characters that show up in the stories.',
+  't dub': 'Old T Dub stories. Tap one to listen, with pictures. Tap 💡 Make a new tale to start one: just talk, and the AI writes it.',
+  'true': 'Stories about things that really happened. Tap 💡 Make a new tale to tell one.',
+  'other': 'All the other tales. Tap 💡 Make a new tale to start one.'
+};
+const guideKey = t => t.replace(/[^\p{L}\p{N} ]/gu, '').trim().toLowerCase();
+function guideItem(t, d, how, go){
+  const btns = (go ? `<button class="small go" onclick="${go}">Go there →</button>` : '') + (how ? `<button class="small" onclick="openHow('${how}')">ⓘ How to</button>` : '');
+  return `<div class="gitem"><b>${t}</b>${d ? `<p>${d}</p>` : ''}${btns ? `<div class="grow">${btns}</div>` : ''}</div>`;
+}
+function openGuide(){
+  const used = new Set(); let h = '';
+  const howOf = el => { const m = /openHow\('([^']+)'\)/.exec((el && el.getAttribute('onclick')) || ''); if (m) used.add(m[1]); return m ? m[1] : ''; };
+  // 1. main screen: every big button on it
+  h += '<h4>🏠 Main screen</h4>';
+  document.querySelectorAll('#menu > button').forEach((b, i) => {
+    const t = [...b.childNodes].filter(n => n.nodeType === 3 || !n.classList.contains('badge')).map(n => n.textContent).join('').trim();
+    const k = guideKey(t), how = k === 'call family' ? 'call' : '';
+    if (how) used.add(how);
+    h += guideItem(t, GUIDE_WORDS[k] || '', how, `guideGo(${i})`);
+  });
+  h += guideItem('🔔 The bell (top right)', 'Tap it once and tap Allow to get pop-ups for new messages and calls. In a chat, type @ and a name (like @Scott) to only notify that person.', '', '');
+  h += guideItem('🟡 The gold ring (top left)', 'This page, and Suggestions: tell the family how to make the app better. You can switch Google accounts there too.', '', '');
+  // 2. what every section has (its tabs)
+  h += '<h4>💬 Inside Garage, Adventure &amp; Gintz Girls</h4>';
+  document.querySelectorAll('#gwrap .tabs .tab').forEach(b => {
+    const t = (b.getAttribute('aria-label') || b.textContent).trim(), k = guideKey(t);
+    const d = { 'chat': 'Talk with the family. Tap 🎤 to talk instead of typing.', 'pictures and videos': 'Add and look at photos and videos.',
+      'files': 'Upload files, or tap ✍️ Write to type up something new.', 'map': 'Adventure only: the old-time treasure map (see below).',
+      'radio': 'Adventure only: the old-time radio (see below).' }[k] || '';
+    h += guideItem(b.textContent.trim().replace(/\s+/g, ' '), d, '', '');
+  });
+  // 3. the map and its 🧭 Explore menu
+  h += '<h4>🗺️ Adventure → Map</h4>';
+  h += guideItem('🗺️ The treasure map', 'Shows where you are, a compass, and your GPS numbers. ✕ Check In (the red wax seal) saves "I was here" with a picture and note.', howOf({ getAttribute: () => "openHow('map')" }), 'guideSec(\'Adventure\',3)');
+  h += '<div class="cnote" style="padding:2px">Tap <b>🧭 Explore</b> on the map for these:</div>';
+  document.querySelectorAll('.exrow').forEach(r => {
+    const b = r.querySelector('button'); if (!b) return;
+    const sm = b.querySelector('small'), d = sm ? sm.textContent.trim() : '';
+    const t = [...b.childNodes].filter(n => n !== sm).map(n => n.textContent).join('').trim();
+    const how = howOf(r.querySelector('.info')) || howOf(b);
+    if (how === 'map') return;
+    h += guideItem(t, d, how, '');
+  });
+  // 4. Tales tabs
+  h += '<h4>📚 Tales</h4>';
+  document.querySelectorAll('#twrap .tabs .tab').forEach((b, i) => {
+    const t = b.textContent.trim();
+    h += guideItem(t, GUIDE_WORDS[guideKey(t)] || '', '', `guideSec('Tales',${i},'tpager')`);
+  });
+  // 5. any other how-to page not covered above
+  const rest = Object.keys(HOWTO).filter(k => !used.has(k));
+  if (rest.length) { h += '<h4>ⓘ More help</h4>'; rest.forEach(k => h += guideItem(HOWTO[k][0], '', k, '')); }
+  h += '<div class="cnote" style="opacity:.75">Nothing you tap can break anything. If you get lost, close the app and open it again.</div>';
+  $('glist').innerHTML = h; $('guide').classList.add('on'); $('glist').scrollTop = 0;
+}
+function guideClose(){ $('guide').classList.remove('on'); closeBoard(); }
+function guideGo(i){ guideClose(); const b = document.querySelectorAll('#menu > button')[i]; if (b) b.click(); }
+function guideSec(sec, pane, pager){
+  guideClose(); openSection(sec);
+  if (pane) setTimeout(() => goPane(pane, pager || 'pager'), 700);
 }
 </script>
 </body>
