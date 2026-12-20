@@ -47,6 +47,9 @@ nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px
 .btn:active{transform:translateY(4px);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 1px 0 #0a0a0a,0 3px 6px rgba(0,0,0,.5)}
 nav{gap:14px !important}
+/* main screen buttons: lower and a little slimmer, so more of the picture shows */
+nav{bottom:calc(env(safe-area-inset-bottom) + 6px) !important;gap:8px !important}
+nav .btn{padding:11px 0 12px}
 .boardbtn{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:16px;width:34px;height:34px;padding:0;border-radius:50% !important;z-index:2;
  background:transparent !important;border:4px solid #f0b429 !important;
  animation:orbpulse 4s ease-in-out infinite}
@@ -1093,7 +1096,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-21e';
+const APP_VERSION = '2026-12-21f';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
