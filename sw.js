@@ -35,6 +35,22 @@ async function mediaPiece(id, url, request){
   }});
 }
 
+// Pop-up notifications sent by the family helper
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data.json(); } catch(x){ d = { title: 'Gintz Bros', body: e.data ? e.data.text() : 'New message' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Gintz Bros', {
+    body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'gb-' + (d.section || 'msg'),
+    renotify: true, data: { section: d.section || '' } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const sec = (e.notification.data || {}).section;
+  const url = './' + (sec ? '?open=' + encodeURIComponent(sec) : '');
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) { if ('focus' in c) { c.navigate(url).catch(() => {}); return c.focus(); } }
+    return self.clients.openWindow(url);
+  }));
+});
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.mode === 'navigate' && url.origin === self.location.origin) {

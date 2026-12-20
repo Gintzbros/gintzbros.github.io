@@ -61,6 +61,11 @@ nav{gap:14px !important}
 .btn.girls.lit{animation:none;border-color:#e6c2ff;color:#f2d9ff;
  box-shadow:inset 0 0 0 2px #c77dff,inset 0 0 12px rgba(190,110,255,.7),0 1px 0 #2a0f3d,0 0 0 2px #b44cff,0 0 16px 5px rgba(180,76,255,.9),0 0 36px 12px rgba(157,0,255,.5)}
 .wide{grid-column:1/3}
+/* Bell at top right: tap once to get pop-up alerts for new messages */
+.bellbtn{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:2;width:42px;height:42px;border-radius:50%;
+ border:1px solid #000;background:linear-gradient(to bottom,#4a4744,#1a1918);font-size:20px;line-height:40px;padding:0;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 3px 0 #0a0a0a,0 5px 10px rgba(0,0,0,.5)}
+.bellbtn.on{opacity:.55}
 /* Red number bubble for new chat messages, like text messages */
 .badge{position:absolute;top:-8px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff3b30;color:#fff;
  font:700 13px/22px -apple-system,Arial,sans-serif;letter-spacing:0;text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.6),0 0 0 2px #1a1918;display:none;animation:none}
@@ -177,6 +182,7 @@ nav{gap:14px !important}
 <h1>GINTZ BROS</h1>
 
 <div id="signin"><button class="btn" onclick="signIn()">Sign in with Google</button></div>
+<button class="bellbtn" id="bellbtn" style="display:none" aria-label="Turn on notifications" onclick="turnOnAlerts()">🔔</button>
 <button class="btn boardbtn" id="boardbtn" style="display:none" title="Suggestions for the app" aria-label="Suggestions for the app" onclick="press(this,()=>openBoard())"></button>
 <nav id="menu" style="display:none">
   <button class="btn" onclick="press(this,()=>openSection('Garage'))">Garage<span class="badge" data-sec="Garage"></span></button>
@@ -439,7 +445,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zt';
+const APP_VERSION = '2026-12-19zu';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
@@ -512,9 +518,10 @@ function gsiReady(){
   });
   if (store.get('signedIn')) showMenu(); else showSignIn();
 }
-function showSignIn(){ $('signin').style.display='block'; $('menu').style.display='none'; $('boardbtn').style.display='none'; }
+function showSignIn(){ $('signin').style.display='block'; $('menu').style.display='none'; $('boardbtn').style.display='none'; $('bellbtn').style.display='none'; }
 function showMenu(){
   $('signin').style.display='none'; $('menu').style.display='grid'; $('boardbtn').style.display='block';
+  if ('PushManager' in window || /iPhone|iPad/.test(navigator.userAgent)) { $('bellbtn').style.display = 'block'; refreshBell(); }
   if (!store.get('noticeSeen')) $('notice').classList.add('on');
 }
 function closeNotice(){ $('notice').classList.remove('on'); store.set('noticeSeen','1'); }
@@ -956,6 +963,50 @@ async function getBoard(){
   if (!folderIds._top) throw new Error('Could not find the Gintz Bros folder.');
   return getChatDoc(folderIds._top, BOARD);
 }
+// ---- Pop-up notifications (via the free Cloudflare helper at PUSH) ----
+const PUSH = 'https://gintzbros-push.gintzbros.workers.dev';
+const b64key = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+async function refreshBell(){
+  const on = window.Notification && Notification.permission === 'granted';
+  $('bellbtn').classList.toggle('on', !!on);
+  // already on: quietly re-register this phone so the helper always has it
+  if (on && token && Date.now() < tokenExp) saveAlertPhone().catch(() => {});
+}
+async function saveAlertPhone(){
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) {
+    const { key } = await (await fetch(PUSH + '/key')).json();
+    sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64key(key) });
+  }
+  const t = await getToken();
+  const r = await fetch(PUSH + '/subscribe', { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify({ sub }) });
+  if (!r.ok) throw new Error('helper said ' + r.status);
+}
+async function turnOnAlerts(){
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  if (/iPhone|iPad/.test(navigator.userAgent) && !standalone) { alert('To get notifications on an iPhone or iPad, first add Gintz Bros to your Home Screen (Share → Add to Home Screen), then open it from there and tap the bell.'); return; }
+  if (!('PushManager' in window) || !window.Notification) { alert('This phone or browser can\'t do notifications. On iPhone, update to iOS 16.4 or newer.'); return; }
+  if (Notification.permission === 'granted') { alert('🔔 Notifications are on. You\'ll get a pop-up when someone posts.\n\nTip: type @ and a name (like @Scott) to only notify that person.'); saveAlertPhone().catch(() => {}); return; }
+  const p = await Notification.requestPermission();
+  if (p !== 'granted') { alert('Notifications are off. You can turn them on later in your phone\'s Settings.'); return; }
+  try { await saveAlertPhone(); $('bellbtn').classList.add('on'); alert('🔔 You\'re all set! You\'ll get a pop-up when someone posts.\n\nTip: type @ and a name (like @Scott) to only notify that person.'); }
+  catch(e){ alert('Could not turn on notifications: ' + e.message); }
+}
+function tellFamily(section, text){
+  if (!token) return;
+  fetch(PUSH + '/notify', { method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ section, text }) }).catch(() => {});
+}
+// Tapping a notification opens the app right to that section
+(function openFromAlert(){
+  const sec = new URLSearchParams(location.search).get('open');
+  if (!sec || !['Garage', 'Adventure', 'Tales', 'Gintz Girls'].includes(sec)) return;
+  history.replaceState(null, '', location.pathname);
+  const go = () => { if (store.get('signedIn')) openSection(sec); };
+  setTimeout(go, 600);
+})();
+
 // ---- Red number bubbles: new chat messages in each section since you last opened it ----
 const SECTIONS = ['Garage', 'Adventure', 'Tales', 'Gintz Girls'];
 function seenTime(name){
@@ -1031,6 +1082,7 @@ async function postComment(docId, inputId){
     await api(`/files/${docId}/comments?fields=id`, { method: 'POST',
       headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: text }) });
     $(inputId).value = '';
+    if (inputId !== 'msg' && current) tellFamily(current, text);
     return true;
   } catch(e){ alert('Could not send: ' + e.message); return false; }
   finally { $(inputId).disabled = false; }
@@ -1220,6 +1272,7 @@ async function askHelp(what, title){
     const id = await getChatDoc(await sectionId('Tales'), '_Ideas');
     await api(`/files/${id}/comments?fields=id`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ content: `🙋 HELP WANTED: I need help with ${what}` + (title ? ` for "${title}"` : '') + `. Can someone give me a hand?` }) });
+    tellFamily('Tales', `🙋 Help wanted: ${what}` + (title ? ` for "${title}"` : ''));
     alert('Help request posted on the Tales Ideas page. Someone in the family will jump in!');
     if (current === 'Tales') loadSectionChat(true).catch(() => {});
   } catch(e){ alert('Could not post the help request: ' + e.message); }
