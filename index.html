@@ -83,6 +83,21 @@ nav{gap:14px !important}
  font:700 16px -apple-system,Arial,sans-serif;color:#f3e7c9;padding:13px 22px;border-radius:30px;border:2px solid #5a3a1a;
  background:linear-gradient(#8a3b22,#5e2414);box-shadow:0 4px 0 #2a0f06,0 6px 14px rgba(0,0,0,.5)}
 .checkin:active{transform:translateX(-50%) translateY(3px);box-shadow:0 1px 0 #2a0f06}
+.whobtn{position:absolute;top:92px;left:10px;z-index:600;font:15px 'IM Fell English',Georgia,serif;color:#3b220e;padding:8px 10px;
+ background:rgba(236,218,178,.95);border:2px solid #5a3a1a;border-radius:6px;box-shadow:0 2px 6px rgba(60,30,0,.4)}
+.whopanel{display:none;position:absolute;top:134px;left:10px;z-index:650;width:min(78%,300px);max-height:55%;overflow:auto;
+ background:#f1e2bd;border:2px solid #5a3a1a;border-radius:6px;box-shadow:0 4px 14px rgba(60,30,0,.5);font-family:'IM Fell English',Georgia,serif;color:#3b220e}
+.whopanel.on{display:block}
+.whopanel h4{margin:0;padding:8px 12px;font-size:17px;border-bottom:1px solid #b89a63}
+.whorow{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-bottom:1px dashed #c4a870;background:none;font:16px 'IM Fell English',Georgia,serif;color:#3b220e}
+.whorow small{display:block;font-size:13px;font-style:italic;opacity:.8}
+.hist{font:22px/22px serif;text-align:center;filter:drop-shadow(0 0 3px #f4e4c1)}
+.histrow{display:flex;gap:8px;align-items:flex-start}
+.histrow img{width:54px;height:54px;object-fit:cover;border:1px solid #5a3a1a;flex:0 0 auto}
+.spot{font:700 24px/24px Georgia,serif;color:#1f4e79;text-align:center;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
+.spot span{display:block;font:italic 12px/1 'IM Fell English',Georgia,serif;color:#1f3a5a;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;margin:-2px auto 0}
+.found{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid #b3001b;animation:found 1.2s ease-out infinite}
+@keyframes found{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .xmark{font:700 26px/26px 'IM Fell English',Georgia,serif;color:#8b1a1a;text-align:center;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
 .xmark span{display:block;font:italic 12px/1 'IM Fell English',Georgia,serif;color:#3b220e;white-space:nowrap;margin-top:-2px}
 .xmark.latest{color:#b3001b;font-size:32px}
@@ -270,6 +285,20 @@ nav{gap:14px !important}
         </svg>
         <div class="dragons">Here be adventures</div>
         <button class="checkin" onclick="openCheckin()">📍 Check in here</button>
+        <button class="whobtn" onclick="toggleWho()">👥 Who's where</button>
+        <div class="whopanel" id="whopanel"></div>
+        <button class="whobtn" style="top:136px" onclick="toggleFind()">🔎 Find</button>
+        <button class="whobtn" style="top:180px" onclick="toggleHistory()">📜 History here</button>
+        <div class="whopanel" id="histpanel" style="top:222px"></div>
+        <div class="whopanel" id="findpanel" style="top:178px">
+          <h4>Find on the map</h4>
+          <div style="padding:8px 10px;display:flex;gap:6px">
+            <input id="findq" type="text" placeholder="e.g. Husky Monument, plane wrecks" style="flex:1;min-width:0;padding:9px;border:1px solid #5a3a1a;border-radius:4px;background:#fbf3dc;color:#3b220e;font:16px 'IM Fell English',Georgia,serif" onkeydown="if(event.key==='Enter')runFind()">
+            <button class="whorow" style="width:auto;border:1px solid #5a3a1a;border-radius:4px;padding:6px 10px" onclick="runFind()">Go</button>
+          </div>
+          <div style="padding:0 12px 8px;font-size:13px;font-style:italic">Try a place name, or things like <b>plane wrecks, mines, ghost towns, hot springs, caves, petroglyphs, monuments, campgrounds</b> to search the area you're looking at.</div>
+          <div id="findres"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -474,6 +503,12 @@ nav{gap:14px !important}
   <div class="card">
     <h3>📍 CHECK IN</h3>
     <p id="ciwhere" style="opacity:.85">Finding where you are…</p>
+    <p class="lbl">Somewhere else? Type a place or coordinates</p>
+    <div style="display:flex;gap:6px">
+      <input id="ciplace" type="text" placeholder="e.g. Glamis, CA  or  32.99, -115.07" style="flex:1;min-width:0;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font-size:16px">
+      <button class="small" style="width:auto;margin:0;padding:0 14px" onclick="findPlace()">🔎 Find</button>
+    </div>
+    <button class="small" onclick="useMyLocation()">📍 Use where I am instead</button>
     <p class="lbl">Add a picture (optional)</p>
     <input id="ciphoto" type="file" accept="image/*" style="width:100%;color:#e8dcc0">
     <p class="lbl">Add a note (optional)</p>
@@ -510,7 +545,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20b';
+const APP_VERSION = '2026-12-20f';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1079,8 +1114,8 @@ async function showMap(){
 }
 async function loadCheckins(fit){
   const folder = await checkinFolder();
-  const r = await (await api(`/files?q=${q(`'${folder}' in parents and trashed=false`)}&orderBy=createdTime desc&pageSize=500&fields=files(id,name,mimeType,createdTime,description,appProperties,owners(displayName),thumbnailLink)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
-  ciLayer.clearLayers();
+  const r = await (await api(`/files?q=${q(`'${folder}' in parents and trashed=false`)}&orderBy=createdTime desc&pageSize=500&fields=files(id,name,mimeType,createdTime,description,appProperties,owners(displayName),thumbnailLink,ownedByMe)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+  ciLayer.clearLayers(); latestBy = [];
   const seen = new Set(), pts = [];
   (r.files || []).forEach(f => {
     const a = f.appProperties || {}, lat = +a.lat, lng = +a.lng;
@@ -1092,25 +1127,212 @@ async function loadCheckins(fit){
       html: `<div class="xmark${latest ? ' latest' : ''}">✕<span>${first}</span></div>` });
     const m = L.marker([lat, lng], { icon, zIndexOffset: latest ? 1000 : 0 }).addTo(ciLayer);
     const pop = document.createElement('div');
-    pop.innerHTML = `<b>${who}</b><br><i>${when}</i>` + (f.description ? `<br>${f.description.replace(/[<>&]/g, '')}` : '');
+    pop.innerHTML = `<b>${who}</b><br><i>${when}</i>` + (a.place ? `<br>${a.place.replace(/[<>&]/g, '')}` : '')
+      + (f.description ? `<br>${f.description.replace(/[<>&]/g, '')}` : '')
+      + `<br><small style="font-family:monospace">${lat.toFixed(5)}, ${lng.toFixed(5)}</small>`;
     if (/^image\//.test(f.mimeType) && f.thumbnailLink) {
       const img = document.createElement('img'); img.src = f.thumbnailLink.replace(/=s\d+$/, '=s400'); img.onclick = () => openFile(f);
       pop.appendChild(img);
     }
+    // your own check-ins can be deleted
+    if (f.ownedByMe) {
+      const del = document.createElement('a'); del.href = '#'; del.textContent = '🗑 Delete this check-in';
+      del.style.cssText = 'display:block;margin-top:8px;color:#8b1a1a;font-weight:bold';
+      del.onclick = async e => {
+        e.preventDefault();
+        if (!confirm('Delete this check-in?')) return;
+        try { await api(`/files/${f.id}?supportsAllDrives=true`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) });
+          tmap.closePopup(); await loadCheckins(false); }
+        catch(err){ alert('Could not delete: ' + err.message); }
+      };
+      pop.appendChild(del);
+    }
     m.bindPopup(pop);
+    if (latest) latestBy.push({ who, when, place: a.place || '', lat, lng, m });
     pts.push([lat, lng]);
   });
   if (fit && pts.length) tmap.fitBounds(pts, { padding: [60, 60], maxZoom: 9 });
 }
-function openCheckin(){
-  ciPos = null; $('cisave').disabled = true; $('ciphoto').value = ''; $('cinote').value = '';
-  $('ciwhere').textContent = 'Finding where you are…';
+const fmt = p => `${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`;
+function setSpot(pos, label){
+  ciPos = pos; $('cisave').disabled = false;
+  $('ciwhere').innerHTML = `${label}<br><span style="font-family:monospace">${fmt(pos)}</span>`;
+}
+// "Who's where": everyone's latest check-in; tap a name to fly there and highlight it
+let latestBy = [], foundMark = null;
+function toggleWho(){
+  ['findpanel', 'histpanel'].forEach(id => $(id).classList.remove('on'));
+  const p = $('whopanel');
+  if (p.classList.toggle('on')) {
+    p.innerHTML = '<h4>Last check-ins</h4>' + (latestBy.length ? '' : '<div class="whorow">No check-ins yet.</div>');
+    latestBy.forEach(x => {
+      const b = document.createElement('button'); b.className = 'whorow';
+      b.innerHTML = `<b>${x.who.replace(/[<>&]/g, '')}</b><small>${(x.place || fmt(x)).replace(/[<>&]/g, '')} · ${x.when}</small>`;
+      b.onclick = () => showPerson(x);
+      p.appendChild(b);
+    });
+  }
+}
+function showPerson(x){
+  $('whopanel').classList.remove('on');
+  tmap.flyTo([x.lat, x.lng], Math.max(tmap.getZoom(), 10), { duration: 1.5 });
+  if (foundMark) tmap.removeLayer(foundMark);
+  foundMark = L.marker([x.lat, x.lng], { interactive: false, zIndexOffset: 2000,
+    icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="found"></div>' }) }).addTo(tmap);
+  setTimeout(() => x.m.openPopup(), 1600);
+  setTimeout(() => { if (foundMark) { tmap.removeLayer(foundMark); foundMark = null; } }, 9000);
+}
+// ---- Find places on the map: names (OpenStreetMap search) or kinds of things in the area you're looking at ----
+const THINGS = [
+  [/plane|aircraft|crash/i, '["historic"="aircraft_wreck"]', 'Plane wreck'],
+  [/wreck|ship/i, '["historic"="wreck"]', 'Wreck'],
+  [/mine|adit|shaft/i, '["historic"="mine"]', 'Mine'],
+  [/ghost/i, '["historic"="ghost_town"]', 'Ghost town'],
+  [/hot ?spring/i, '["natural"="hot_spring"]', 'Hot spring'],
+  [/spring/i, '["natural"="spring"]', 'Spring'],
+  [/cave/i, '["natural"="cave_entrance"]', 'Cave'],
+  [/petroglyph|rock art|archaeolog|ruin/i, '["historic"~"archaeological_site|ruins"]', 'Ruins / rock art'],
+  [/monument|memorial|marker/i, '["historic"~"monument|memorial"]', 'Monument'],
+  [/camp/i, '["tourism"="camp_site"]', 'Campground'],
+  [/peak|summit|mountain/i, '["natural"="peak"]["name"]', 'Peak'],
+  [/viewpoint|view/i, '["tourism"="viewpoint"]', 'Viewpoint'],
+  [/cabin|hut|shelter/i, '["amenity"="shelter"]', 'Shelter'],
+];
+let findLayer = null;
+function toggleFind(){ $('whopanel').classList.remove('on'); $('histpanel').classList.remove('on'); if ($('findpanel').classList.toggle('on')) $('findq').focus(); }
+function spotIcon(name){ return L.divIcon({ className: '', iconSize: [120, 40], iconAnchor: [60, 12],
+  html: `<div class="spot">◎<span>${(name || '').replace(/[<>&]/g, '')}</span></div>` }); }
+async function runFind(){
+  const t = $('findq').value.trim(); if (!t) return;
+  const res = $('findres'); res.innerHTML = '<div class="whorow">Searching…</div>';
+  if (!findLayer) findLayer = L.layerGroup().addTo(tmap);
+  findLayer.clearLayers();
+  let hits = [];
+  try {
+    const thing = THINGS.find(x => x[0].test(t));
+    if (thing) {
+      // search the part of the map you're looking at (zoom out to search a bigger area)
+      const b = tmap.getBounds(), box = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(v => v.toFixed(4)).join(',');
+      const ql = `[out:json][timeout:25];(node${thing[1]}(${box});way${thing[1]}(${box}););out center 60;`;
+      const r = await (await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(ql) })).json();
+      hits = (r.elements || []).map(e => ({ name: (e.tags && (e.tags.name || e.tags.description)) || thing[2],
+        lat: e.lat || (e.center && e.center.lat), lng: e.lon || (e.center && e.center.lon), kind: thing[2] })).filter(h => h.lat);
+    } else {
+      const b = tmap.getBounds();
+      const r = await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=10&q=' + encodeURIComponent(t)
+        + `&viewbox=${b.getWest()},${b.getNorth()},${b.getEast()},${b.getSouth()}`)).json();
+      hits = r.map(x => ({ name: x.display_name.split(',').slice(0, 2).join(','), lat: +x.lat, lng: +x.lon, kind: x.type }));
+    }
+  } catch(e){ res.innerHTML = '<div class="whorow">Couldn\'t search right now. Try again in a minute.</div>'; return; }
+  if (!hits.length) { res.innerHTML = '<div class="whorow">Nothing found here. Try zooming out to search a bigger area, or a different word.</div>'; return; }
+  res.innerHTML = '';
+  hits.forEach(h => {
+    const m = L.marker([h.lat, h.lng], { icon: spotIcon(h.name) }).addTo(findLayer);
+    const pop = document.createElement('div');
+    pop.innerHTML = `<b>${h.name.replace(/[<>&]/g, '')}</b>` + (h.kind && h.kind !== h.name ? `<br><i>${String(h.kind).replace(/_/g, ' ')}</i>` : '')
+      + `<br><small style="font-family:monospace">${fmt(h)}</small>`;
+    const go = document.createElement('a'); go.href = '#'; go.textContent = '📍 Check in at this spot';
+    go.style.cssText = 'display:block;margin-top:8px;color:#1f4e79;font-weight:bold';
+    go.onclick = e => { e.preventDefault(); openCheckin(true); ciPlace = h.name.slice(0, 60); setSpot({ lat: h.lat, lng: h.lng }, '📌 ' + h.name); };
+    pop.appendChild(go); m.bindPopup(pop);
+    const row = document.createElement('button'); row.className = 'whorow';
+    row.innerHTML = `<b>${h.name.replace(/[<>&]/g, '')}</b><small>${fmt(h)}</small>`;
+    row.onclick = () => { $('findpanel').classList.remove('on'); tmap.flyTo([h.lat, h.lng], Math.max(tmap.getZoom(), 12), { duration: 1.2 }); setTimeout(() => m.openPopup(), 1300); };
+    res.appendChild(row);
+  });
+  const clr = document.createElement('button'); clr.className = 'whorow'; clr.innerHTML = '<i>✕ Clear search pins</i>';
+  clr.onclick = () => { findLayer.clearLayers(); res.innerHTML = ''; $('findq').value = ''; };
+  res.appendChild(clr);
+  if (hits.length > 1) tmap.fitBounds(hits.map(h => [h.lat, h.lng]), { padding: [50, 50], maxZoom: 12 });
+  else tmap.flyTo([hits[0].lat, hits[0].lng], 12);
+}
+// ---- History here: Wikipedia articles about places near the middle of the map ----
+let histLayer = null;
+function toggleHistory(){
+  ['whopanel', 'findpanel'].forEach(id => $(id).classList.remove('on'));
+  const p = $('histpanel');
+  if (p.classList.toggle('on')) loadHistory();
+}
+async function loadHistory(){
+  const p = $('histpanel');
+  if (tmap.getZoom() < 7) { p.innerHTML = '<h4>History here</h4><div class="whorow">Zoom in closer to an area first, then tap 📜 again.</div>'; return; }
+  p.innerHTML = '<h4>History here</h4><div class="whorow">Digging through the history books…</div>';
+  const c = tmap.getCenter();
+  let pages = [];
+  try {
+    const url = 'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch'
+      + `&ggscoord=${c.lat}|${c.lng}&ggsradius=10000&ggslimit=20&prop=extracts|coordinates|pageimages|info&inprop=url`
+      + '&exintro=1&explaintext=1&exsentences=3&exlimit=20&piprop=thumbnail&pithumbsize=200';
+    const r = await (await fetch(url)).json();
+    pages = Object.values((r.query && r.query.pages) || {}).filter(x => x.coordinates)
+      .sort((a, b) => (a.index || 0) - (b.index || 0));
+  } catch(e){ p.innerHTML = '<h4>History here</h4><div class="whorow">Couldn\'t look that up right now.</div>'; return; }
+  if (!histLayer) histLayer = L.layerGroup().addTo(tmap);
+  histLayer.clearLayers();
+  p.innerHTML = '<h4>History here</h4>';
+  if (!pages.length) { p.innerHTML += '<div class="whorow">No history found right around here. Move the map and try again.</div>'; return; }
+  pages.forEach(pg => {
+    const lat = pg.coordinates[0].lat, lng = pg.coordinates[0].lon;
+    const safe = t => String(t || '').replace(/[<>&]/g, '');
+    const html = `<b>${safe(pg.title)}</b>` + (pg.thumbnail ? `<img src="${pg.thumbnail.source}">` : '')
+      + `<br>${safe(pg.extract)}<br><a href="${pg.fullurl}" target="_blank" style="color:#1f4e79">Read more on Wikipedia</a>`;
+    const m = L.marker([lat, lng], { icon: L.divIcon({ className: '', iconSize: [24, 24], iconAnchor: [12, 12], html: '<div class="hist">📜</div>' }) })
+      .bindPopup(html, { maxWidth: 240 }).addTo(histLayer);
+    const row = document.createElement('button'); row.className = 'whorow';
+    row.innerHTML = `<div class="histrow">${pg.thumbnail ? `<img src="${pg.thumbnail.source}">` : ''}<div><b>${safe(pg.title)}</b><small>${safe((pg.extract || '').slice(0, 110))}…</small></div></div>`;
+    row.onclick = () => { p.classList.remove('on'); tmap.flyTo([lat, lng], Math.max(tmap.getZoom(), 12), { duration: 1.2 }); setTimeout(() => m.openPopup(), 1300); };
+    p.appendChild(row);
+  });
+  const clr = document.createElement('button'); clr.className = 'whorow'; clr.innerHTML = '<i>✕ Clear history pins</i>';
+  clr.onclick = () => { histLayer.clearLayers(); p.classList.remove('on'); };
+  p.appendChild(clr);
+}
+function openCheckin(atSpot){
+  ciPos = null; $('cisave').disabled = true; $('ciphoto').value = ''; $('cinote').value = ''; $('ciplace').value = '';
   $('cibox').classList.add('on');
-  if (!navigator.geolocation) { $('ciwhere').textContent = 'This phone can\'t share its location.'; return; }
+  if (!atSpot) useMyLocation();
+}
+// Typed coordinates (32.99, -115.07  or  32°59'N 115°04'W) or a place name looked up on OpenStreetMap
+function parseCoords(t){
+  const dec = t.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);
+  if (dec) return { lat: +dec[1], lng: +dec[2] };
+  const dms = [...t.matchAll(/(\d+(?:\.\d+)?)\s*°\s*(?:(\d+(?:\.\d+)?)\s*['′]\s*)?(?:(\d+(?:\.\d+)?)\s*["″]\s*)?([NSEW])/gi)];
+  if (dms.length === 2) {
+    const v = m => ((+m[1]) + (+m[2] || 0) / 60 + (+m[3] || 0) / 3600) * (/[SW]/i.test(m[4]) ? -1 : 1);
+    const lat = dms.find(m => /[NS]/i.test(m[4])), lng = dms.find(m => /[EW]/i.test(m[4]));
+    if (lat && lng) return { lat: v(lat), lng: v(lng) };
+  }
+  return null;
+}
+async function findPlace(){
+  const t = $('ciplace').value.trim(); if (!t) return;
+  const c = parseCoords(t);
+  if (c) {
+    if (Math.abs(c.lat) > 90 || Math.abs(c.lng) > 180) { alert('Those coordinates don\'t look right.'); return; }
+    ciPlace = ''; setSpot(c, '📌 Using your coordinates'); return;
+  }
+  $('ciwhere').textContent = 'Looking up “' + t + '”…';
+  try {
+    const r = await (await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(t))).json();
+    if (!r.length) { $('ciwhere').textContent = 'Couldn\'t find “' + t + '”. Try adding the city or state.'; return; }
+    ciPlace = r[0].display_name.split(',').slice(0, 3).join(',');
+    setSpot({ lat: +r[0].lat, lng: +r[0].lon }, '📌 ' + ciPlace);
+  } catch(e){ $('ciwhere').textContent = 'Couldn\'t look that up right now. Try coordinates instead.'; }
+}
+let ciPlace = '';
+function useMyLocation(){
+  ciPos = null; ciPlace = ''; $('cisave').disabled = true;
+  $('ciwhere').textContent = 'Finding where you are…';
+  if (!navigator.geolocation) { $('ciwhere').textContent = 'This phone can\'t share its location. Type a place or coordinates instead.'; return; }
   navigator.geolocation.getCurrentPosition(p => {
-    ciPos = { lat: p.coords.latitude, lng: p.coords.longitude };
-    $('ciwhere').textContent = `📍 Got it! (within about ${Math.round(p.coords.accuracy)} m)`;
-    $('cisave').disabled = false;
+    const pos = { lat: p.coords.latitude, lng: p.coords.longitude };
+    setSpot(pos, `📍 Got you! (within about ${Math.round(p.coords.accuracy)} m)`);
+    // look up the town name so "Who's where" can say e.g. "Ridgecrest, California"
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=10&lat=${pos.lat}&lon=${pos.lng}`).then(r => r.json()).then(j => {
+      const ad = j.address || {}, town = ad.city || ad.town || ad.village || ad.hamlet || ad.county || '';
+      const place = [town, ad.state || ad.country].filter(Boolean).join(', ');
+      if (place && ciPos === pos) { ciPlace = place; setSpot(pos, '📍 ' + place); }
+    }).catch(() => {});
   }, e => {
     $('ciwhere').textContent = e.code === 1
       ? 'Location is turned off for this app. On iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using.'
@@ -1137,7 +1359,7 @@ async function saveCheckin(){
     const note = $('cinote').value.trim(), photo = $('ciphoto').files[0];
     const stamp = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
     const meta = { parents: [folder], description: note,
-      appProperties: { lat: ciPos.lat.toFixed(5), lng: ciPos.lng.toFixed(5), who: me.slice(0, 60) } };
+      appProperties: { lat: ciPos.lat.toFixed(5), lng: ciPos.lng.toFixed(5), who: me.slice(0, 60), place: ciPlace.slice(0, 60) } };
     let body;
     if (photo) { meta.name = `Check-in - ${me} - ${stamp}.jpg`; meta.mimeType = 'image/jpeg'; body = await shrink(photo); }
     else { meta.name = `_Check-in - ${me} - ${stamp}.txt`; meta.mimeType = 'text/plain'; body = new Blob([note || 'Checked in'], { type: 'text/plain' }); }
