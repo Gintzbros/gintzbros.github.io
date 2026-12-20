@@ -88,6 +88,8 @@ nav{gap:14px !important}
 .coords{position:absolute;left:8px;right:8px;top:74px;z-index:600;
  font:19px/1.3 'IM Fell English',Georgia,serif;color:#3b220e;background:rgba(236,218,178,.92);border:1px solid #5a3a1a;border-radius:4px;padding:5px 7px;box-shadow:0 2px 5px rgba(60,30,0,.35)}
 .coords small{font-size:16px;font-style:italic}
+.coords .bigc{display:block;font:bold min(30px,7.4vw)/1.15 Georgia,serif;letter-spacing:-.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tcoords .bigc{font-size:min(24px,6vw)}
 .coords .cx{float:right;margin:-3px -3px 0 6px;padding:0 5px;font-size:20px;cursor:pointer}
 #tcoords:not(:empty){margin-top:4px;padding-top:4px;border-top:1px dashed #8a6a3a}
 .coordsbtn{display:none;position:absolute;right:8px;top:74px;z-index:600;font:17px 'IM Fell English',Georgia,serif;color:#3b220e;
@@ -667,7 +669,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20ze';
+const APP_VERSION = '2026-12-20zf';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1309,7 +1311,7 @@ function startTracking(center){
       icon: L.divIcon({ className: '', iconSize: [46, 60], iconAnchor: [23, 23], html: YOU_HTML }) }).addTo(tmap);
     else youMark.setLatLng([lastFix.lat, lastFix.lng]);
     const alt = p.coords.altitude != null ? ` · ${Math.round(p.coords.altitude * 3.28)} ft up` : '';
-    $('coords').innerHTML = `📍 ${fmt(lastFix)}<br><small>within ${Math.round(p.coords.accuracy * 3.28)} ft${alt}${navigator.onLine ? '' : ' · no service, GPS only'}</small>`;
+    $('coords').innerHTML = `<span class="bigc">📍 ${fmt(lastFix)}</span><small>within ${Math.round(p.coords.accuracy * 3.28)} ft${alt}${navigator.onLine ? '' : ' · no service, GPS only'}</small>`;
     showTarget(); checkNear();
     if (first && center) tmap.setView([lastFix.lat, lastFix.lng], Math.max(tmap.getZoom(), 13));
     first = false;
@@ -1327,7 +1329,7 @@ function showTarget(){
   const el = $('tcoords'), t = cacheTarget;
   if (!t) { el.innerHTML = ''; return; }
   const far = lastFix ? ` · ${howFar(meters(lastFix, t))} away` : '';
-  el.innerHTML = `🪙 ${t.name}: ${fmt(t)}<br><small>${far.slice(3) || 'turn on location to see how far'}</small> <a href="#" onclick="cacheTarget=null;showTarget();return false" style="color:#7a1f12">✕</a>`;
+  el.innerHTML = `<small>🪙 ${t.name}</small><span class="bigc">${fmt(t)}</span><small>${far.slice(3) || 'turn on location to see how far'}</small> <a href="#" onclick="cacheTarget=null;showTarget();return false" style="color:#7a1f12">✕</a>`;
 }
 function stopTracking(){ if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; } }
 async function startCompass(){
