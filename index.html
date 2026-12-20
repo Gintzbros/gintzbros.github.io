@@ -232,15 +232,20 @@ nav{gap:14px !important}
 .ctop .st{font-size:22px;margin-top:12px;opacity:.95}
 .ctop .face{margin-top:18px;display:flex;justify-content:center}
 /* old candlestick telephone: shakes while ringing, earpiece lifts off the hook when the call connects */
-.candle{width:150px;height:193px;overflow:visible}
-.candle.csm{width:26px;height:33px;vertical-align:-9px;margin-right:4px}
-.candle .cear{transform-box:view-box;transform-origin:48px 60px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.candle{width:190px;height:291px;overflow:visible}
+.candle.csm{width:22px;height:34px;vertical-align:-10px;margin-right:6px}
+.candle .cear{transform-box:view-box;transform-origin:30px 46px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
 .candle .ccord2{display:none}
-#callscr.lift .candle .cear{transform:translate(-14px,-44px) rotate(-35deg)}
+#callscr.lift .candle .cear{transform:translate(-12px,-24px) rotate(22deg)}
 #callscr.lift .candle .ccord{display:none}
 #callscr.lift .candle .ccord2{display:inline}
-#callscr.ring .candle{animation:cshake .45s ease-in-out infinite;transform-origin:50% 95%}
-@keyframes cshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+/* ringing: the two bells jingle and the phone shakes a little on the wall */
+.candle .wbell{transform-box:fill-box;transform-origin:50% 100%}
+#callscr.ring .candle .wbell{animation:wbell .12s linear infinite alternate}
+#callscr.ring .candle .wbell2{animation-delay:.06s}
+@keyframes wbell{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+#callscr.ring .candle{animation:cshake .9s ease-in-out infinite;transform-origin:50% 0}
+@keyframes cshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
 #callscr.rvid .ctop .face{display:none}
 .cbtns{position:relative;z-index:1;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:0 16px calc(env(safe-area-inset-bottom) + 34px)}
 .cbtns button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;font-size:16px;font-weight:700;text-shadow:0 1px 4px #000}
@@ -437,7 +442,7 @@ nav{gap:14px !important}
   <button class="btn" onclick="press(this,()=>openSection('Adventure'))">Adventure<span class="badge" data-sec="Adventure"></span></button>
   <button class="btn" onclick="press(this,()=>openSection('Tales'))">Tales<span class="badge" data-sec="Tales"></span></button>
   <button class="btn girls" onclick="press(this,()=>openSection('Gintz Girls'))">Gintz Girls<span class="badge" data-sec="Gintz Girls"></span></button>
-  <button class="btn callbtn" onclick="press(this,()=>openCallPage())"><svg class="candle csm" viewBox="0 0 140 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <defs> <linearGradient id="cbr2" x1="0" x2="1"><stop offset="0" stop-color="#6b4a12"/><stop offset=".35" stop-color="#f2d27a"/><stop offset=".6" stop-color="#c9962e"/><stop offset="1" stop-color="#5a3c0c"/></linearGradient> <linearGradient id="cbk2" x1="0" x2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset=".4" stop-color="#4a4a4a"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient> <radialGradient id="cmo2"><stop offset="0" stop-color="#000"/><stop offset=".7" stop-color="#222"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient> </defs> <path class="ccord" d="M60 170 C 24 176, 14 150, 26 132 S 46 112, 46 104" fill="none" stroke="#7a5a3a" stroke-width="2.5"/> <path class="ccord2" d="M60 170 C 24 176, 10 140, 24 110 S 50 70, 58 52" fill="none" stroke="#7a5a3a" stroke-width="2.5"/> <ellipse cx="80" cy="170" rx="36" ry="7" fill="#000" opacity=".6"/> <path d="M46 168 C 54 150, 106 150, 114 168 Z" fill="url(#cbk2)"/> <ellipse cx="80" cy="155" rx="12" ry="3.5" fill="url(#cbr2)"/> <rect x="75" y="50" width="10" height="106" rx="3" fill="url(#cbk2)"/> <rect x="73" y="100" width="14" height="5" rx="2" fill="url(#cbr2)"/> <path d="M75 66 L54 66 Q48 66 48 60" fill="none" stroke="url(#cbr2)" stroke-width="4" stroke-linecap="round"/> <rect x="73" y="40" width="14" height="12" rx="3" fill="url(#cbr2)"/> <circle cx="80" cy="28" r="17" fill="url(#cbk2)"/> <circle cx="80" cy="28" r="13" fill="url(#cmo2)" stroke="url(#cbr2)" stroke-width="3"/> <g fill="#000"><circle cx="80" cy="28" r="1.6"/><circle cx="75" cy="25" r="1.3"/><circle cx="85" cy="25" r="1.3"/><circle cx="75" cy="31" r="1.3"/><circle cx="85" cy="31" r="1.3"/></g> <g class="cear"> <path d="M38 58 L58 58 L54 72 L42 72 Z" fill="url(#cbk2)"/> <ellipse cx="48" cy="58" rx="12" ry="4" fill="#111" stroke="url(#cbr2)" stroke-width="2"/> <rect x="42.5" y="70" width="11" height="4" rx="1.5" fill="url(#cbr2)"/> <rect x="43.5" y="73" width="9" height="28" rx="4" fill="url(#cbk2)"/> <rect x="42.5" y="100" width="11" height="5" rx="2" fill="url(#cbr2)"/> </g> </svg> Call Family</button>
+  <button class="btn callbtn" onclick="press(this,()=>openCallPage())"><svg class="candle csm" viewBox="0 0 150 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <defs> <linearGradient id="woaks" x1="0" x2="1"><stop offset="0" stop-color="#7a4516"/><stop offset=".3" stop-color="#c47a2c"/><stop offset=".6" stop-color="#a9611f"/><stop offset="1" stop-color="#6a3a12"/></linearGradient> <linearGradient id="woak2s" x1="0" x2="1"><stop offset="0" stop-color="#5a3010"/><stop offset=".5" stop-color="#8e4f1a"/><stop offset="1" stop-color="#4e2a0c"/></linearGradient> <radialGradient id="wniks" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d9d9d4"/><stop offset=".8" stop-color="#8d8d86"/><stop offset="1" stop-color="#5c5c56"/></radialGradient> <linearGradient id="wblks" x1="0" x2="1"><stop offset="0" stop-color="#050505"/><stop offset=".4" stop-color="#3d3d3d"/><stop offset="1" stop-color="#050505"/></linearGradient> <linearGradient id="wbrs" x1="0" x2="1"><stop offset="0" stop-color="#6b4a12"/><stop offset=".4" stop-color="#f0cf78"/><stop offset="1" stop-color="#6b4a12"/></linearGradient> </defs> <path d="M40 20 Q40 6 54 6 L96 6 Q110 6 110 20 L110 222 L40 222 Z" fill="url(#woak2s)"/> <rect x="44" y="30" width="62" height="150" rx="3" fill="url(#woaks)" stroke="#4a2608" stroke-width="1.5"/> <g stroke="#7a4214" stroke-width=".7" opacity=".55" fill="none"> <path d="M50 34 Q53 100 49 176"/><path d="M58 34 Q61 70 57 176"/><path d="M93 34 Q90 110 95 176"/><path d="M100 34 Q98 90 101 176"/> </g> <rect x="58" y="86" width="34" height="62" rx="2" fill="none" stroke="#4a2608" stroke-width="2"/> <rect x="61" y="89" width="28" height="56" rx="1.5" fill="#b56d26" opacity=".35"/> <g class="wbell"><rect x="57" y="62" width="8" height="4" rx="1" fill="url(#wniks)"/><circle cx="61" cy="52" r="11" fill="url(#wniks)" stroke="#55554f" stroke-width=".8"/><circle cx="61" cy="52" r="2" fill="#77776f"/></g> <g class="wbell wbell2"><rect x="85" y="62" width="8" height="4" rx="1" fill="url(#wniks)"/><circle cx="89" cy="52" r="11" fill="url(#wniks)" stroke="#55554f" stroke-width=".8"/><circle cx="89" cy="52" r="2" fill="#77776f"/></g> <rect x="69" y="98" width="12" height="26" rx="2" fill="url(#wblks)"/> <path d="M75 112 L52 114" stroke="#111" stroke-width="7" stroke-linecap="round"/> <circle cx="46" cy="114" r="13" fill="url(#wniks)" stroke="#55554f" stroke-width="1"/> <circle cx="46" cy="114" r="8" fill="url(#wblks)"/> <circle cx="46" cy="114" r="3" fill="#000"/> <path d="M32 180 L118 180 L114 190 L36 190 Z" fill="url(#woaks)" stroke="#4a2608" stroke-width="1.2"/> <path d="M48 190 L102 190 L96 204 L54 204 Z" fill="url(#woak2s)"/> <g class="wcrank"> <circle cx="108" cy="112" r="4" fill="url(#wniks)"/> <rect x="108" y="110" width="16" height="4" rx="1.5" fill="url(#wbrs)"/> <rect x="122" y="104" width="6" height="16" rx="2.5" fill="url(#wblks)"/> </g> <path d="M44 52 L34 52 Q30 52 30 47" fill="none" stroke="#b9b9b2" stroke-width="3" stroke-linecap="round"/> <path class="ccord" d="M44 160 C 10 160, 6 70, 26 46" fill="none" stroke="#6a5a48" stroke-width="2"/> <path class="ccord2" d="M44 160 C 6 166, -4 60, 14 24" fill="none" stroke="#6a5a48" stroke-width="2"/> <g class="cear"> <rect x="26" y="44" width="8" height="5" rx="1.5" fill="url(#wniks)"/> <path d="M26.5 49 L33.5 49 L35 76 L25 76 Z" fill="url(#wblks)"/> <path d="M25 76 L35 76 Q42 80 41 88 L19 88 Q18 80 25 76 Z" fill="url(#wblks)"/> <ellipse cx="30" cy="88" rx="11" ry="3" fill="#111" stroke="#3a3a3a"/> </g> </svg> Call Family</button>
 </nav>
 
 <div class="page" id="page"><canvas id="zap"></canvas>
@@ -947,30 +952,43 @@ nav{gap:14px !important}
   <div class="ctop">
     <div class="who" id="cwho"></div>
     <div class="st" id="cst"></div>
-    <div class="face"><svg class="candle" viewBox="0 0 140 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <div class="face"><svg class="candle" viewBox="0 0 150 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
-    <linearGradient id="cbr" x1="0" x2="1"><stop offset="0" stop-color="#6b4a12"/><stop offset=".35" stop-color="#f2d27a"/><stop offset=".6" stop-color="#c9962e"/><stop offset="1" stop-color="#5a3c0c"/></linearGradient>
-    <linearGradient id="cbk" x1="0" x2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset=".4" stop-color="#4a4a4a"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
-    <radialGradient id="cmo"><stop offset="0" stop-color="#000"/><stop offset=".7" stop-color="#222"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient>
+    <linearGradient id="woak" x1="0" x2="1"><stop offset="0" stop-color="#7a4516"/><stop offset=".3" stop-color="#c47a2c"/><stop offset=".6" stop-color="#a9611f"/><stop offset="1" stop-color="#6a3a12"/></linearGradient>
+    <linearGradient id="woak2" x1="0" x2="1"><stop offset="0" stop-color="#5a3010"/><stop offset=".5" stop-color="#8e4f1a"/><stop offset="1" stop-color="#4e2a0c"/></linearGradient>
+    <radialGradient id="wnik" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d9d9d4"/><stop offset=".8" stop-color="#8d8d86"/><stop offset="1" stop-color="#5c5c56"/></radialGradient>
+    <linearGradient id="wblk" x1="0" x2="1"><stop offset="0" stop-color="#050505"/><stop offset=".4" stop-color="#3d3d3d"/><stop offset="1" stop-color="#050505"/></linearGradient>
+    <linearGradient id="wbr" x1="0" x2="1"><stop offset="0" stop-color="#6b4a12"/><stop offset=".4" stop-color="#f0cf78"/><stop offset="1" stop-color="#6b4a12"/></linearGradient>
   </defs>
-  <path class="ccord" d="M60 170 C 24 176, 14 150, 26 132 S 46 112, 46 104" fill="none" stroke="#7a5a3a" stroke-width="2.5"/>
-  <path class="ccord2" d="M60 170 C 24 176, 10 140, 24 110 S 50 70, 58 52" fill="none" stroke="#7a5a3a" stroke-width="2.5"/>
-  <ellipse cx="80" cy="170" rx="36" ry="7" fill="#000" opacity=".6"/>
-  <path d="M46 168 C 54 150, 106 150, 114 168 Z" fill="url(#cbk)"/>
-  <ellipse cx="80" cy="155" rx="12" ry="3.5" fill="url(#cbr)"/>
-  <rect x="75" y="50" width="10" height="106" rx="3" fill="url(#cbk)"/>
-  <rect x="73" y="100" width="14" height="5" rx="2" fill="url(#cbr)"/>
-  <path d="M75 66 L54 66 Q48 66 48 60" fill="none" stroke="url(#cbr)" stroke-width="4" stroke-linecap="round"/>
-  <rect x="73" y="40" width="14" height="12" rx="3" fill="url(#cbr)"/>
-  <circle cx="80" cy="28" r="17" fill="url(#cbk)"/>
-  <circle cx="80" cy="28" r="13" fill="url(#cmo)" stroke="url(#cbr)" stroke-width="3"/>
-  <g fill="#000"><circle cx="80" cy="28" r="1.6"/><circle cx="75" cy="25" r="1.3"/><circle cx="85" cy="25" r="1.3"/><circle cx="75" cy="31" r="1.3"/><circle cx="85" cy="31" r="1.3"/></g>
+  <path d="M40 20 Q40 6 54 6 L96 6 Q110 6 110 20 L110 222 L40 222 Z" fill="url(#woak2)"/>
+  <rect x="44" y="30" width="62" height="150" rx="3" fill="url(#woak)" stroke="#4a2608" stroke-width="1.5"/>
+  <g stroke="#7a4214" stroke-width=".7" opacity=".55" fill="none">
+    <path d="M50 34 Q53 100 49 176"/><path d="M58 34 Q61 70 57 176"/><path d="M93 34 Q90 110 95 176"/><path d="M100 34 Q98 90 101 176"/>
+  </g>
+  <rect x="58" y="86" width="34" height="62" rx="2" fill="none" stroke="#4a2608" stroke-width="2"/>
+  <rect x="61" y="89" width="28" height="56" rx="1.5" fill="#b56d26" opacity=".35"/>
+  <g class="wbell"><rect x="57" y="62" width="8" height="4" rx="1" fill="url(#wnik)"/><circle cx="61" cy="52" r="11" fill="url(#wnik)" stroke="#55554f" stroke-width=".8"/><circle cx="61" cy="52" r="2" fill="#77776f"/></g>
+  <g class="wbell wbell2"><rect x="85" y="62" width="8" height="4" rx="1" fill="url(#wnik)"/><circle cx="89" cy="52" r="11" fill="url(#wnik)" stroke="#55554f" stroke-width=".8"/><circle cx="89" cy="52" r="2" fill="#77776f"/></g>
+  <rect x="69" y="98" width="12" height="26" rx="2" fill="url(#wblk)"/>
+  <path d="M75 112 L52 114" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="46" cy="114" r="13" fill="url(#wnik)" stroke="#55554f" stroke-width="1"/>
+  <circle cx="46" cy="114" r="8" fill="url(#wblk)"/>
+  <circle cx="46" cy="114" r="3" fill="#000"/>
+  <path d="M32 180 L118 180 L114 190 L36 190 Z" fill="url(#woak)" stroke="#4a2608" stroke-width="1.2"/>
+  <path d="M48 190 L102 190 L96 204 L54 204 Z" fill="url(#woak2)"/>
+  <g class="wcrank">
+    <circle cx="108" cy="112" r="4" fill="url(#wnik)"/>
+    <rect x="108" y="110" width="16" height="4" rx="1.5" fill="url(#wbr)"/>
+    <rect x="122" y="104" width="6" height="16" rx="2.5" fill="url(#wblk)"/>
+  </g>
+  <path d="M44 52 L34 52 Q30 52 30 47" fill="none" stroke="#b9b9b2" stroke-width="3" stroke-linecap="round"/>
+  <path class="ccord" d="M44 160 C 10 160, 6 70, 26 46" fill="none" stroke="#6a5a48" stroke-width="2"/>
+  <path class="ccord2" d="M44 160 C 6 166, -4 60, 14 24" fill="none" stroke="#6a5a48" stroke-width="2"/>
   <g class="cear">
-    <path d="M38 58 L58 58 L54 72 L42 72 Z" fill="url(#cbk)"/>
-    <ellipse cx="48" cy="58" rx="12" ry="4" fill="#111" stroke="url(#cbr)" stroke-width="2"/>
-    <rect x="42.5" y="70" width="11" height="4" rx="1.5" fill="url(#cbr)"/>
-    <rect x="43.5" y="73" width="9" height="28" rx="4" fill="url(#cbk)"/>
-    <rect x="42.5" y="100" width="11" height="5" rx="2" fill="url(#cbr)"/>
+    <rect x="26" y="44" width="8" height="5" rx="1.5" fill="url(#wnik)"/>
+    <path d="M26.5 49 L33.5 49 L35 76 L25 76 Z" fill="url(#wblk)"/>
+    <path d="M25 76 L35 76 Q42 80 41 88 L19 88 Q18 80 25 76 Z" fill="url(#wblk)"/>
+    <ellipse cx="30" cy="88" rx="11" ry="3" fill="#111" stroke="#3a3a3a"/>
   </g>
 </svg></div>
   </div>
@@ -1017,7 +1035,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20zw';
+const APP_VERSION = '2026-12-20zx';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
