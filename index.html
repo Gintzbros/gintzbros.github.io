@@ -256,6 +256,7 @@ nav{gap:14px !important}
     <button class="small" onclick="closeBoard()">‹ Back</button>
     <h2>SUGGESTIONS</h2>
   </div>
+  <div style="padding:8px 14px 0;font-size:13px;color:#e8dcc0">Signed in as <b id="whoami">…</b> · <a href="#" onclick="switchAccount();return false" style="color:#ffd27a">Switch account</a></div>
   <div class="chat" id="chat"></div>
   <div class="compose">
     <textarea id="msg" placeholder="How could we make the app better?"></textarea>
@@ -445,7 +446,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zw';
+const APP_VERSION = '2026-12-19zx';
 async function checkForUpdate(){
   try {
     const r = await fetch('index.html?check=' + Date.now(), { cache: 'no-store' });
@@ -526,6 +527,14 @@ function showMenu(){
 }
 function closeNotice(){ $('notice').classList.remove('on'); store.set('noticeSeen','1'); }
 function signIn(){ getToken(true).catch(()=>{}); }
+// Sign in with a different Google account (e.g. your own Gmail instead of the shared one)
+function switchAccount(){
+  if (!confirm('Switch to a different Google account? You\'ll pick the account next.')) return;
+  token = null; tokenExp = 0; store.set('tok', 'null'); store.set('alertsSaved', '');
+  ['seen:Garage','seen:Adventure','seen:Tales','seen:Gintz Girls'].forEach(k => store.set(k, new Date().toISOString()));
+  pending = { resolve: () => location.reload(), reject: () => {} };
+  tokenClient.requestAccessToken({ prompt: 'select_account' });
+}
 function shareToken(){ try { token && navigator.serviceWorker && navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage({ tok: token }); } catch(e){} }
 if (navigator.serviceWorker) navigator.serviceWorker.ready.then(shareToken).catch(() => {});
 function drivePreview(id){
@@ -1102,7 +1111,8 @@ async function loadSectionChat(scroll){
   return showComments(id, 'schat', scroll, `No messages in ${name} yet. Start the conversation!`);
 }
 async function openBoard(){
-  $('board').classList.add('on'); $('chat').innerHTML = '<div class="msg">Loading…</div>';
+  $('board').classList.add('on');
+  api('/about?fields=user(emailAddress)').then(r => r.json()).then(j => $('whoami').textContent = j.user.emailAddress).catch(() => {}); $('chat').innerHTML = '<div class="msg">Loading…</div>';
   try { await loadBoard(true); } catch(e){ $('chat').innerHTML = `<div class="msg">${e.message}</div>`; }
   clearInterval(boardTimer);
   boardTimer = setInterval(() => loadBoard(false).catch(() => {}), 20000);
