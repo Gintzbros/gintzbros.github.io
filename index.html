@@ -1093,7 +1093,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-21d';
+const APP_VERSION = '2026-12-21e';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1120,6 +1120,20 @@ document.addEventListener('pointerdown', e => { if (onCover(e)) coverPaused = tr
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => {
   if (coverPaused) { coverPaused = false; coverHeldAt = Date.now(); }
 }));
+// Shuffle bag: hands out the pictures in a random order, each one once per round, never the same one
+// twice in a row (not even when a new round starts), then shuffles again for the next round.
+function shuffleBag(){
+  let bag = [], last = null;
+  return list => {
+    bag = bag.filter(p => list.includes(p));
+    if (!bag.length) {
+      bag = list.slice();
+      for (let i = bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+      if (bag.length > 1 && bag[0] === last) [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]];
+    }
+    return last = bag.shift() || null;
+  };
+}
 // Cover slideshow: hero.jpg plus any pictures in the repo's "covers" folder
 let coverPics = ['hero.jpg'], coverReady = new Set(['hero.jpg']);
 (async function covers(){
@@ -1134,18 +1148,17 @@ let coverPics = ['hero.jpg'], coverReady = new Set(['hero.jpg']);
   // Only fade to a picture once it has fully loaded, so there's never a dark gap
   const ready = coverReady;
   pics.forEach(p => { const i = new Image(); i.onload = () => ready.add(p); i.src = p; });
-  let idx = 0, front = $('h1'), back = $('h2');
+  let shown = 'hero.jpg', front = $('h1'), back = $('h2');
+  const nextPic = shuffleBag();
   setInterval(() => {
     if (coverPaused || Date.now() - coverHeldAt < 3000) return;
-    let next = idx;
-    for (let k = 1; k <= pics.length; k++) {
-      const j = (idx + k) % pics.length;
-      if (ready.has(pics[j])) { next = j; break; }
-    }
-    if (next === idx) return;
-    idx = next;
-    back.style.backgroundImage = `url("${pics[idx]}")`;
-    back.style.backgroundPosition = pics[idx] === 'hero.jpg' ? '72% 30%' : 'center 30%';
+    const list = pics.filter(p => ready.has(p) && p !== shown);
+    if (!list.length) return;
+    let pic = nextPic(list);
+    if (!pic || pic === shown) return;
+    shown = pic;
+    back.style.backgroundImage = `url("${pic}")`;
+    back.style.backgroundPosition = pic === 'hero.jpg' ? '72% 30%' : 'center 30%';
     back.classList.add('show'); front.classList.remove('show');
     [front, back] = [back, front];
   }, 7000);
@@ -1578,7 +1591,8 @@ const COVER_TAGS = {
   'hero.jpg': 'tdub', 'beach-tw200.jpg': 'tdub tw200', 'belair-wagon.jpg': 'tdub nomad belair',
   'bigfoot-rescue.jpg': 'tdub nomad bigfoot', 'boars-nest.jpg': 'boarsnest', 'desert-rain.jpg': 'tdub nomad',
   'desert-ufo.jpg': 'tdub nomad ufo', 'sand-worms.jpg': 'tdub nomad sandworms', 'spirit-of-76.jpg': 'tdub nomad',
-  'yellow-baja-bug.jpg': 'bajabug', 'nomad-red-belair.jpg': 'nomad belair'
+  'yellow-baja-bug.jpg': 'bajabug', 'nomad-red-belair.jpg': 'nomad belair',
+  'white-chevy-jump.jpg': 'chevy truck', 'bodie-dodge-truck.jpg': 'bodie dodge truck ghosttown', 'silver-chevy-desert.jpg': 'chevy truck desert'
 };
 const squash = t => decodeURIComponent(t).toLowerCase().replace(/[^a-z0-9]/g, '');
 const picTags = p => { const f = decodeURIComponent(p.split('/').pop()); return squash(f.replace(/\.[^.]+$/, '')) + ' ' + (COVER_TAGS[f] || ''); };
@@ -1593,22 +1607,23 @@ function storyPics(f){
   // For now every story shows ALL the cover pictures (more to look at while listening),
   // starting with the ones that match the story, then the rest in mixed-up order.
   const rest = all.filter(p => !hits.includes(p)).sort(() => Math.random() - .5);
-  return hits.concat(rest);
+  return all;   // all the cartoon pictures; the slideshow shuffles them
 }
 let slidePics = [];
 function playerSlides(f){
   clearInterval(slideTimer);
   const pics = slidePics = storyPics(f);
   // (cast pictures are left out on purpose: the story slideshow only uses the home screen's cartoon pictures)
-  let idx = Math.floor(Math.random() * pics.length), front = $('as1'), back = $('as2');
+  const nextPic = shuffleBag();
+  let cur = nextPic(pics), front = $('as1'), back = $('as2');
   const pos = p => p === 'hero.jpg' ? '72% 30%' : 'center 30%';
-  front.style.backgroundImage = `url("${pics[idx]}")`; front.style.backgroundPosition = pos(pics[idx]);
+  front.style.backgroundImage = `url("${cur}")`; front.style.backgroundPosition = pos(cur);
   slideTimer = setInterval(() => {
     if (!$('viewer').classList.contains('on') || !front.isConnected) { clearInterval(slideTimer); return; }
     const pics = slidePics;
     if (pics.length < 2) return;
-    idx = (idx + 1) % pics.length;
-    back.style.backgroundImage = `url("${pics[idx]}")`; back.style.backgroundPosition = pos(pics[idx]);
+    cur = nextPic(pics);
+    back.style.backgroundImage = `url("${cur}")`; back.style.backgroundPosition = pos(cur);
     back.classList.add('show'); front.classList.remove('show');
     [front, back] = [back, front];
   }, 7000);
