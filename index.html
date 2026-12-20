@@ -230,7 +230,17 @@ nav{gap:14px !important}
 .ctop{position:relative;z-index:1;margin-top:calc(env(safe-area-inset-top) + 70px);text-align:center;padding:0 20px;text-shadow:0 2px 8px #000}
 .ctop .who{font:800 42px/1.1 Impact,sans-serif;letter-spacing:2px}
 .ctop .st{font-size:22px;margin-top:12px;opacity:.95}
-.ctop .face{font-size:90px;margin-top:24px}
+.ctop .face{margin-top:18px;display:flex;justify-content:center}
+/* old candlestick telephone: shakes while ringing, earpiece lifts off the hook when the call connects */
+.candle{width:150px;height:193px;overflow:visible}
+.candle.csm{width:26px;height:33px;vertical-align:-9px;margin-right:4px}
+.candle .cear{transform-box:view-box;transform-origin:48px 60px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.candle .ccord2{display:none}
+#callscr.lift .candle .cear{transform:translate(-14px,-44px) rotate(-35deg)}
+#callscr.lift .candle .ccord{display:none}
+#callscr.lift .candle .ccord2{display:inline}
+#callscr.ring .candle{animation:cshake .45s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes cshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
 #callscr.rvid .ctop .face{display:none}
 .cbtns{position:relative;z-index:1;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:0 16px calc(env(safe-area-inset-bottom) + 34px)}
 .cbtns button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;font-size:16px;font-weight:700;text-shadow:0 1px 4px #000}
@@ -427,7 +437,7 @@ nav{gap:14px !important}
   <button class="btn" onclick="press(this,()=>openSection('Adventure'))">Adventure<span class="badge" data-sec="Adventure"></span></button>
   <button class="btn" onclick="press(this,()=>openSection('Tales'))">Tales<span class="badge" data-sec="Tales"></span></button>
   <button class="btn girls" onclick="press(this,()=>openSection('Gintz Girls'))">Gintz Girls<span class="badge" data-sec="Gintz Girls"></span></button>
-  <button class="btn callbtn" onclick="press(this,()=>openCallPage())">📞 Call Family</button>
+  <button class="btn callbtn" onclick="press(this,()=>openCallPage())"><svg class="candle csm" viewBox="0 0 140 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <defs> <linearGradient id="cbr2" x1="0" x2="1"><stop offset="0" stop-color="#6b4a12"/><stop offset=".35" stop-color="#f2d27a"/><stop offset=".6" stop-color="#c9962e"/><stop offset="1" stop-color="#5a3c0c"/></linearGradient> <linearGradient id="cbk2" x1="0" x2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset=".4" stop-color="#4a4a4a"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient> <radialGradient id="cmo2"><stop offset="0" stop-color="#000"/><stop offset=".7" stop-color="#222"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient> </defs> <path class="ccord" d="M60 170 C 24 176, 14 150, 26 132 S 46 112, 46 104" fill="none" stroke="#7a5a3a" stroke-width="2.5"/> <path class="ccord2" d="M60 170 C 24 176, 10 140, 24 110 S 50 70, 58 52" fill="none" stroke="#7a5a3a" stroke-width="2.5"/> <ellipse cx="80" cy="170" rx="36" ry="7" fill="#000" opacity=".6"/> <path d="M46 168 C 54 150, 106 150, 114 168 Z" fill="url(#cbk2)"/> <ellipse cx="80" cy="155" rx="12" ry="3.5" fill="url(#cbr2)"/> <rect x="75" y="50" width="10" height="106" rx="3" fill="url(#cbk2)"/> <rect x="73" y="100" width="14" height="5" rx="2" fill="url(#cbr2)"/> <path d="M75 66 L54 66 Q48 66 48 60" fill="none" stroke="url(#cbr2)" stroke-width="4" stroke-linecap="round"/> <rect x="73" y="40" width="14" height="12" rx="3" fill="url(#cbr2)"/> <circle cx="80" cy="28" r="17" fill="url(#cbk2)"/> <circle cx="80" cy="28" r="13" fill="url(#cmo2)" stroke="url(#cbr2)" stroke-width="3"/> <g fill="#000"><circle cx="80" cy="28" r="1.6"/><circle cx="75" cy="25" r="1.3"/><circle cx="85" cy="25" r="1.3"/><circle cx="75" cy="31" r="1.3"/><circle cx="85" cy="31" r="1.3"/></g> <g class="cear"> <path d="M38 58 L58 58 L54 72 L42 72 Z" fill="url(#cbk2)"/> <ellipse cx="48" cy="58" rx="12" ry="4" fill="#111" stroke="url(#cbr2)" stroke-width="2"/> <rect x="42.5" y="70" width="11" height="4" rx="1.5" fill="url(#cbr2)"/> <rect x="43.5" y="73" width="9" height="28" rx="4" fill="url(#cbk2)"/> <rect x="42.5" y="100" width="11" height="5" rx="2" fill="url(#cbr2)"/> </g> </svg> Call Family</button>
 </nav>
 
 <div class="page" id="page"><canvas id="zap"></canvas>
@@ -937,7 +947,32 @@ nav{gap:14px !important}
   <div class="ctop">
     <div class="who" id="cwho"></div>
     <div class="st" id="cst"></div>
-    <div class="face">📞</div>
+    <div class="face"><svg class="candle" viewBox="0 0 140 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="cbr" x1="0" x2="1"><stop offset="0" stop-color="#6b4a12"/><stop offset=".35" stop-color="#f2d27a"/><stop offset=".6" stop-color="#c9962e"/><stop offset="1" stop-color="#5a3c0c"/></linearGradient>
+    <linearGradient id="cbk" x1="0" x2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset=".4" stop-color="#4a4a4a"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
+    <radialGradient id="cmo"><stop offset="0" stop-color="#000"/><stop offset=".7" stop-color="#222"/><stop offset="1" stop-color="#3a3a3a"/></radialGradient>
+  </defs>
+  <path class="ccord" d="M60 170 C 24 176, 14 150, 26 132 S 46 112, 46 104" fill="none" stroke="#7a5a3a" stroke-width="2.5"/>
+  <path class="ccord2" d="M60 170 C 24 176, 10 140, 24 110 S 50 70, 58 52" fill="none" stroke="#7a5a3a" stroke-width="2.5"/>
+  <ellipse cx="80" cy="170" rx="36" ry="7" fill="#000" opacity=".6"/>
+  <path d="M46 168 C 54 150, 106 150, 114 168 Z" fill="url(#cbk)"/>
+  <ellipse cx="80" cy="155" rx="12" ry="3.5" fill="url(#cbr)"/>
+  <rect x="75" y="50" width="10" height="106" rx="3" fill="url(#cbk)"/>
+  <rect x="73" y="100" width="14" height="5" rx="2" fill="url(#cbr)"/>
+  <path d="M75 66 L54 66 Q48 66 48 60" fill="none" stroke="url(#cbr)" stroke-width="4" stroke-linecap="round"/>
+  <rect x="73" y="40" width="14" height="12" rx="3" fill="url(#cbr)"/>
+  <circle cx="80" cy="28" r="17" fill="url(#cbk)"/>
+  <circle cx="80" cy="28" r="13" fill="url(#cmo)" stroke="url(#cbr)" stroke-width="3"/>
+  <g fill="#000"><circle cx="80" cy="28" r="1.6"/><circle cx="75" cy="25" r="1.3"/><circle cx="85" cy="25" r="1.3"/><circle cx="75" cy="31" r="1.3"/><circle cx="85" cy="31" r="1.3"/></g>
+  <g class="cear">
+    <path d="M38 58 L58 58 L54 72 L42 72 Z" fill="url(#cbk)"/>
+    <ellipse cx="48" cy="58" rx="12" ry="4" fill="#111" stroke="url(#cbr)" stroke-width="2"/>
+    <rect x="42.5" y="70" width="11" height="4" rx="1.5" fill="url(#cbr)"/>
+    <rect x="43.5" y="73" width="9" height="28" rx="4" fill="url(#cbk)"/>
+    <rect x="42.5" y="100" width="11" height="5" rx="2" fill="url(#cbr)"/>
+  </g>
+</svg></div>
   </div>
   <div class="cbtns">
     <button id="cbhear" hidden onclick="callHear()"><i>🔊</i>Tap to hear</button>
@@ -982,7 +1017,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20zv';
+const APP_VERSION = '2026-12-20zw';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -3645,7 +3680,7 @@ function callEsc(s){ return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', 
 
 // ring sound made by the phone itself (no sound file needed)
 function ringStart(incoming){
-  ringStop();
+  ringStop(); $('callscr').classList.add('ring');
   try {
     const ac = new (window.AudioContext || window.webkitAudioContext)();
     call.ac = ac;
@@ -3665,6 +3700,7 @@ function ringStart(incoming){
   if (incoming && navigator.vibrate) { try { navigator.vibrate([600, 300, 600, 300, 600]); call.vib = setInterval(() => navigator.vibrate([600, 300, 600]), 3000); } catch(e){} }
 }
 function ringStop(){
+  $('callscr').classList.remove('ring');
   clearInterval(call.ring); clearInterval(call.vib); call.ring = call.vib = null;
   try { navigator.vibrate && navigator.vibrate(0); } catch(e){}
   try { call.ac && call.ac.close(); } catch(e){} call.ac = null;
@@ -3718,7 +3754,7 @@ function makePc(ice){
   pc.onconnectionstatechange = () => {
     const s = pc.connectionState;
     if (s === 'connected' && !call.connected) {
-      call.connected = true; ringStop(); call.started = Date.now();
+      call.connected = true; ringStop(); call.started = Date.now(); $('callscr').classList.add('lift');
       clearInterval(call.clock); call.clock = setInterval(() => {
         const t = Math.floor((Date.now() - call.started) / 1000);
         callStatus('Talking · ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'));
@@ -3818,7 +3854,7 @@ async function joinRoom(){
   await openRoom(call.room, j.ticket);
 }
 async function callAnswer(){
-  ringStop(); clearTimeout(call.noAnswer); call.answered = true;
+  ringStop(); $('callscr').classList.add('lift'); clearTimeout(call.noAnswer); call.answered = true;
   callStatus('Connecting…'); callShow(['cbhang']);
   try { call.stream = await getMedia(call.video); }
   catch(e){ if (call.video) { try { call.stream = await getMedia(false); call.camOn = false; } catch(e2){ callEnd(); alert(mediaHelp(e2)); return; } } else { callEnd(); alert(mediaHelp(e)); return; } }
