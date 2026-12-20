@@ -1093,7 +1093,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-21c';
+const APP_VERSION = '2026-12-21d';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1590,13 +1590,16 @@ function storyPics(f){
   all.forEach(p => squash(decodeURIComponent(p.split('/').pop()).replace(/\.[^.]+$/, '')).match(/tdub|nomad|bajabug|bigfoot|ufo|boarsnest/g)?.forEach(w => words.add(w)));
   const wanted = [...words].filter(w => w.length > 2 && story.includes(w));
   const hits = all.filter(p => wanted.some(w => picTags(p).includes(w)));
-  return hits.length ? hits : all;
+  // For now every story shows ALL the cover pictures (more to look at while listening),
+  // starting with the ones that match the story, then the rest in mixed-up order.
+  const rest = all.filter(p => !hits.includes(p)).sort(() => Math.random() - .5);
+  return hits.concat(rest);
 }
 let slidePics = [];
 function playerSlides(f){
   clearInterval(slideTimer);
   const pics = slidePics = storyPics(f);
-  castPics(f).catch(() => {});
+  // (cast pictures are left out on purpose: the story slideshow only uses the home screen's cartoon pictures)
   let idx = Math.floor(Math.random() * pics.length), front = $('as1'), back = $('as2');
   const pos = p => p === 'hero.jpg' ? '72% 30%' : 'center 30%';
   front.style.backgroundImage = `url("${pics[idx]}")`; front.style.backgroundPosition = pos(pics[idx]);
@@ -1631,8 +1634,8 @@ async function castPics(f){
   for (const c of castList.filter(c => names.has(c.cname) && /^image\//.test(c.mimeType || ''))) {
     try { const u = URL.createObjectURL(await (await api(`/files/${c.id}?alt=media`)).blob()); blobUrls.push(u); own.push(u); } catch(e){}
   }
-  const pics = [...fromCovers, ...own];
-  if (pics.length && $('viewer').classList.contains('on')) slidePics = pics;
+  // add the cast members' own pictures to the full slideshow (instead of replacing it)
+  if (own.length && $('viewer').classList.contains('on')) slidePics = slidePics.concat(own.filter(u => !slidePics.includes(u)));
 }
 // Finds a picture with the same name as the story (e.g. "Old T Dub E5.jpg" for "Old T Dub E5 Part B.mp3")
 // and shows it as the cover, with a blurred copy filling the background
