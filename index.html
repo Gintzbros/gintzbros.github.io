@@ -285,12 +285,17 @@ nav{gap:14px !important}
         </svg>
         <div class="dragons">Here be adventures</div>
         <button class="checkin" onclick="openCheckin()">📍 Check in here</button>
-        <button class="whobtn" onclick="toggleWho()">👥 Who's where</button>
+        <button class="whobtn" onclick="toggleExplore()">🧭 Explore</button>
+        <div class="whopanel" id="explpanel">
+          <h4>Explore</h4>
+          <button class="whorow" onclick="toggleWho()">👥 Who's where<small>Everyone's last check-in</small></button>
+          <button class="whorow" onclick="toggleFind()">🔎 Find<small>A place, or things like plane wrecks, mines, hot springs</small></button>
+          <button class="whorow" onclick="toggleHistory()">📜 History here<small>What happened around here long ago</small></button>
+        </div>
         <div class="whopanel" id="whopanel"></div>
-        <button class="whobtn" style="top:136px" onclick="toggleFind()">🔎 Find</button>
-        <button class="whobtn" style="top:180px" onclick="toggleHistory()">📜 History here</button>
-        <div class="whopanel" id="histpanel" style="top:222px"></div>
-        <div class="whopanel" id="findpanel" style="top:178px">
+
+        <div class="whopanel" id="histpanel"></div>
+        <div class="whopanel" id="findpanel">
           <h4>Find on the map</h4>
           <div style="padding:8px 10px;display:flex;gap:6px">
             <input id="findq" type="text" placeholder="e.g. Husky Monument, plane wrecks" style="flex:1;min-width:0;padding:9px;border:1px solid #5a3a1a;border-radius:4px;background:#fbf3dc;color:#3b220e;font:16px 'IM Fell English',Georgia,serif" onkeydown="if(event.key==='Enter')runFind()">
@@ -545,7 +550,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20f';
+const APP_VERSION = '2026-12-20g';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1160,8 +1165,15 @@ function setSpot(pos, label){
 }
 // "Who's where": everyone's latest check-in; tap a name to fly there and highlight it
 let latestBy = [], foundMark = null;
+const PANELS = ['explpanel', 'whopanel', 'findpanel', 'histpanel'];
+function onlyPanel(id){ PANELS.forEach(x => { if (x !== id) $(x).classList.remove('on'); }); return $(id).classList.toggle('on'); }
+function toggleExplore(){
+  // the Explore button opens the menu, or closes whatever is open
+  if (PANELS.some(x => x !== 'explpanel' && $(x).classList.contains('on'))) { PANELS.forEach(x => $(x).classList.remove('on')); return; }
+  onlyPanel('explpanel');
+}
 function toggleWho(){
-  ['findpanel', 'histpanel'].forEach(id => $(id).classList.remove('on'));
+  onlyPanel('whopanel');
   const p = $('whopanel');
   if (p.classList.toggle('on')) {
     p.innerHTML = '<h4>Last check-ins</h4>' + (latestBy.length ? '' : '<div class="whorow">No check-ins yet.</div>');
@@ -1199,7 +1211,7 @@ const THINGS = [
   [/cabin|hut|shelter/i, '["amenity"="shelter"]', 'Shelter'],
 ];
 let findLayer = null;
-function toggleFind(){ $('whopanel').classList.remove('on'); $('histpanel').classList.remove('on'); if ($('findpanel').classList.toggle('on')) $('findq').focus(); }
+function toggleFind(){ if (onlyPanel('findpanel')) $('findq').focus(); }
 function spotIcon(name){ return L.divIcon({ className: '', iconSize: [120, 40], iconAnchor: [60, 12],
   html: `<div class="spot">◎<span>${(name || '').replace(/[<>&]/g, '')}</span></div>` }); }
 async function runFind(){
@@ -1248,39 +1260,70 @@ async function runFind(){
 }
 // ---- History here: Wikipedia articles about places near the middle of the map ----
 let histLayer = null;
-function toggleHistory(){
-  ['whopanel', 'findpanel'].forEach(id => $(id).classList.remove('on'));
-  const p = $('histpanel');
-  if (p.classList.toggle('on')) loadHistory();
-}
+let histAge = 100;
+function toggleHistory(){ if (onlyPanel('histpanel')) loadHistory(); }
+// Things near the middle of the map that started or happened at least N years ago (from Wikidata + Wikipedia),
+// plus historic landmarks even when their date isn't known
 async function loadHistory(){
   const p = $('histpanel');
-  if (tmap.getZoom() < 7) { p.innerHTML = '<h4>History here</h4><div class="whorow">Zoom in closer to an area first, then tap 📜 again.</div>'; return; }
-  p.innerHTML = '<h4>History here</h4><div class="whorow">Digging through the history books…</div>';
-  const c = tmap.getCenter();
-  let pages = [];
+  const head = '<h4>History here</h4><div style="display:flex;gap:4px;padding:6px 8px;border-bottom:1px solid #b89a63">'
+    + [50, 100, 500, 1000].map(y => `<button class="whorow" style="flex:1;text-align:center;padding:6px 2px;border:1px solid #5a3a1a;border-radius:4px;${y === histAge ? 'background:#d9c08a;font-weight:bold' : ''}" onclick="histAge=${y};loadHistory()">${y}+ yrs</button>`).join('')
+    + '</div>';
+  if (tmap.getZoom() < 7) { p.innerHTML = head + '<div class="whorow">Zoom in closer to an area first, then try again.</div>'; return; }
+  p.innerHTML = head + '<div class="whorow">Digging through the history books…</div>';
+  const c = tmap.getCenter(), cut = new Date().getFullYear() - histAge;
+  // dated things old enough, plus historic landmarks with no date (for 50/100 yrs) and ancient sites with no date
+  const sp = `SELECT ?item ?itemLabel ?itemDescription ?coord ?date ?heritage ?arch ?article WHERE {
+    SERVICE wikibase:around { ?item wdt:P625 ?coord. bd:serviceParam wikibase:center "Point(${c.lng} ${c.lat})"^^geo:wktLiteral; wikibase:radius "30". }
+    OPTIONAL { ?item wdt:P571|wdt:P585|wdt:P580|wdt:P1619|wdt:P575|wdt:P729|wdt:P1249 ?date. }
+    OPTIONAL { ?item wdt:P1435 ?heritage. }
+    OPTIONAL { ?item wdt:P31 wd:Q839954. BIND(true AS ?arch) }
+    FILTER( (BOUND(?date) && YEAR(?date) <= ${cut}) || (!BOUND(?date) && ((BOUND(?heritage) && ${histAge <= 100}) || BOUND(?arch))) )
+    FILTER NOT EXISTS { ?item wdt:P31 wd:Q14350 }
+    FILTER NOT EXISTS { ?item wdt:P31 wd:Q1616075 }
+    OPTIONAL { ?article schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>. }
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+  } ORDER BY DESC(BOUND(?date)) ?date LIMIT 150`;
+  let items = [];
   try {
-    const url = 'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch'
-      + `&ggscoord=${c.lat}|${c.lng}&ggsradius=10000&ggslimit=20&prop=extracts|coordinates|pageimages|info&inprop=url`
-      + '&exintro=1&explaintext=1&exsentences=3&exlimit=20&piprop=thumbnail&pithumbsize=200';
-    const r = await (await fetch(url)).json();
-    pages = Object.values((r.query && r.query.pages) || {}).filter(x => x.coordinates)
-      .sort((a, b) => (a.index || 0) - (b.index || 0));
-  } catch(e){ p.innerHTML = '<h4>History here</h4><div class="whorow">Couldn\'t look that up right now.</div>'; return; }
+    const r = await (await fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(sp), { headers: { Accept: 'application/sparql-results+json' } })).json();
+    const byId = {};
+    r.results.bindings.forEach(x => {
+      const id = x.item.value, m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(x.coord.value); if (!m) return;
+      const yr = x.date ? parseInt(x.date.value.replace(/^\+/, ''), 10) * (x.date.value.startsWith('-') ? 1 : 1) : null;
+      const cur = byId[id];
+      if (!cur) byId[id] = { name: x.itemLabel.value, desc: x.itemDescription ? x.itemDescription.value : '', lat: +m[2], lng: +m[1],
+        year: yr, landmark: !!x.heritage, arch: !!x.arch, url: x.article ? x.article.value : '' };
+      else { if (yr !== null && (cur.year === null || yr < cur.year)) cur.year = yr; if (x.heritage) cur.landmark = true; }
+    });
+    items = Object.values(byId).filter(x => !/^Q\d+$/.test(x.name));
+    items.sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999));
+    items = items.slice(0, 40);
+    // add a few sentences from Wikipedia when there's an article
+    const withArt = items.filter(x => x.url);
+    for (let i = 0; i < withArt.length; i += 20) {
+      const chunk = withArt.slice(i, i + 20), titles = chunk.map(x => decodeURIComponent(x.url.split('/wiki/')[1]).replace(/_/g, ' '));
+      const w = await (await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=extracts|pageimages&exintro=1&explaintext=1&exsentences=3&exlimit=20&piprop=thumbnail&pithumbsize=200&titles=' + encodeURIComponent(titles.join('|')))).json();
+      const pages = Object.values((w.query && w.query.pages) || {});
+      const norm = {}; ((w.query && w.query.normalized) || []).concat((w.query && w.query.redirects) || []).forEach(n => norm[n.from] = n.to);
+      chunk.forEach((x, k) => { const t = norm[titles[k]] || titles[k]; const pg = pages.find(q => q.title === (norm[t] || t));
+        if (pg) { x.extract = pg.extract; x.thumb = pg.thumbnail && pg.thumbnail.source; } });
+    }
+  } catch(e){ p.innerHTML = head + '<div class="whorow">Couldn\'t look that up right now. Try again in a minute.</div>'; return; }
   if (!histLayer) histLayer = L.layerGroup().addTo(tmap);
   histLayer.clearLayers();
-  p.innerHTML = '<h4>History here</h4>';
-  if (!pages.length) { p.innerHTML += '<div class="whorow">No history found right around here. Move the map and try again.</div>'; return; }
-  pages.forEach(pg => {
-    const lat = pg.coordinates[0].lat, lng = pg.coordinates[0].lon;
-    const safe = t => String(t || '').replace(/[<>&]/g, '');
-    const html = `<b>${safe(pg.title)}</b>` + (pg.thumbnail ? `<img src="${pg.thumbnail.source}">` : '')
-      + `<br>${safe(pg.extract)}<br><a href="${pg.fullurl}" target="_blank" style="color:#1f4e79">Read more on Wikipedia</a>`;
-    const m = L.marker([lat, lng], { icon: L.divIcon({ className: '', iconSize: [24, 24], iconAnchor: [12, 12], html: '<div class="hist">📜</div>' }) })
+  p.innerHTML = head;
+  if (!items.length) { p.innerHTML += `<div class="whorow">Nothing ${histAge}+ years old found around here. Try a smaller number, or move the map.</div>`; return; }
+  const safe = t => String(t || '').replace(/[<>&]/g, '');
+  const when = x => x.year !== null ? (x.year < 0 ? `${-x.year} BC` : `${x.year}`) + ` · about ${new Date().getFullYear() - x.year} years ago` : (x.arch ? 'Archaeological site' : 'Historic landmark');
+  items.forEach(x => {
+    const html = `<b>${safe(x.name)}</b><br><i>${when(x)}</i>` + (x.thumb ? `<img src="${x.thumb}">` : '')
+      + `<br>${safe(x.extract || x.desc)}` + (x.url ? `<br><a href="${x.url}" target="_blank" style="color:#1f4e79">Read more on Wikipedia</a>` : '');
+    const m = L.marker([x.lat, x.lng], { icon: L.divIcon({ className: '', iconSize: [24, 24], iconAnchor: [12, 12], html: '<div class="hist">📜</div>' }) })
       .bindPopup(html, { maxWidth: 240 }).addTo(histLayer);
     const row = document.createElement('button'); row.className = 'whorow';
-    row.innerHTML = `<div class="histrow">${pg.thumbnail ? `<img src="${pg.thumbnail.source}">` : ''}<div><b>${safe(pg.title)}</b><small>${safe((pg.extract || '').slice(0, 110))}…</small></div></div>`;
-    row.onclick = () => { p.classList.remove('on'); tmap.flyTo([lat, lng], Math.max(tmap.getZoom(), 12), { duration: 1.2 }); setTimeout(() => m.openPopup(), 1300); };
+    row.innerHTML = `<div class="histrow">${x.thumb ? `<img src="${x.thumb}">` : ''}<div><b>${safe(x.name)}</b><small>${when(x)}${x.desc ? ' · ' + safe(x.desc) : ''}</small></div></div>`;
+    row.onclick = () => { p.classList.remove('on'); tmap.flyTo([x.lat, x.lng], Math.max(tmap.getZoom(), 12), { duration: 1.2 }); setTimeout(() => m.openPopup(), 1300); };
     p.appendChild(row);
   });
   const clr = document.createElement('button'); clr.className = 'whorow'; clr.innerHTML = '<i>✕ Clear history pins</i>';
