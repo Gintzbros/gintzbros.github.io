@@ -61,6 +61,37 @@ nav{gap:14px !important}
 .btn.girls.lit{animation:none;border-color:#e6c2ff;color:#f2d9ff;
  box-shadow:inset 0 0 0 2px #c77dff,inset 0 0 12px rgba(190,110,255,.7),0 1px 0 #2a0f3d,0 0 0 2px #b44cff,0 0 16px 5px rgba(180,76,255,.9),0 0 36px 12px rgba(157,0,255,.5)}
 .wide{grid-column:1/3}
+/* ---- Adventure check-in map: old treasure-map look ---- */
+.advonly{display:none}
+.adv .advonly{display:flex}
+.adv .tab.advonly{display:block}
+.treasure{position:relative;flex:1;min-height:0;overflow:hidden;background:#d8c39a;border-top:1px solid rgba(255,193,46,.2)}
+#tmap{position:absolute;inset:0;background:#d8c39a;touch-action:none;font-family:'IM Fell English',Georgia,serif}
+#tmap .leaflet-tile-pane{filter:sepia(.9) saturate(.55) contrast(1.12) brightness(.93) hue-rotate(-8deg)}
+.parch{position:absolute;inset:0;pointer-events:none;z-index:450;mix-blend-mode:multiply;
+ background:
+  radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(70,40,10,.55) 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .2 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
+  linear-gradient(rgba(222,196,150,.35),rgba(196,160,105,.35))}
+.cartouche{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:500;pointer-events:none;text-align:center;
+ font:22px/1 'IM Fell English',Georgia,serif;color:#3b220e;padding:6px 18px 8px;background:rgba(236,218,178,.85);
+ border:2px double #5a3a1a;border-radius:4px;box-shadow:0 2px 8px rgba(60,30,0,.35)}
+.cartouche small{font-size:13px;font-style:italic;letter-spacing:2px}
+.compass{position:absolute;right:10px;bottom:84px;width:70px;height:70px;z-index:500;pointer-events:none;opacity:.85}
+.dragons{position:absolute;left:12px;bottom:90px;z-index:500;pointer-events:none;font:italic 15px 'IM Fell English',Georgia,serif;color:#5a3a1a;opacity:.8;transform:rotate(-8deg)}
+.checkin{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);z-index:600;
+ font:700 16px -apple-system,Arial,sans-serif;color:#f3e7c9;padding:13px 22px;border-radius:30px;border:2px solid #5a3a1a;
+ background:linear-gradient(#8a3b22,#5e2414);box-shadow:0 4px 0 #2a0f06,0 6px 14px rgba(0,0,0,.5)}
+.checkin:active{transform:translateX(-50%) translateY(3px);box-shadow:0 1px 0 #2a0f06}
+.xmark{font:700 26px/26px 'IM Fell English',Georgia,serif;color:#8b1a1a;text-align:center;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
+.xmark span{display:block;font:italic 12px/1 'IM Fell English',Georgia,serif;color:#3b220e;white-space:nowrap;margin-top:-2px}
+.xmark.latest{color:#b3001b;font-size:32px}
+#tmap .leaflet-popup-content-wrapper{background:#f1e2bd;color:#3b220e;border:2px solid #5a3a1a;border-radius:6px;font-family:'IM Fell English',Georgia,serif}
+#tmap .leaflet-popup-tip{background:#f1e2bd}
+#tmap .leaflet-popup-content{margin:10px 12px;font-size:15px;line-height:1.35}
+#tmap .leaflet-popup-content img{width:180px;max-height:180px;object-fit:cover;border:1px solid #5a3a1a;margin-top:6px;display:block}
+#tmap .leaflet-control-attribution{font-size:9px;background:rgba(236,218,178,.7)}
+#tmap .leaflet-bar a{background:#ecdab2;color:#3b220e;border-color:#5a3a1a}
 /* Bell at top right: tap once to get pop-up alerts for new messages */
 .bellbtn{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:2;width:42px;height:42px;border-radius:50%;
  border:1px solid #000;background:linear-gradient(to bottom,#4a4744,#1a1918);font-size:20px;line-height:40px;padding:0;
@@ -176,6 +207,8 @@ nav{gap:14px !important}
 #zap{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s ease-out}
 #zap.on{opacity:1;transition:none}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
 </head>
 <body>
 <div class="hero show" id="h1"></div><div class="hero" id="h2"></div><div class="shade"></div>
@@ -201,6 +234,7 @@ nav{gap:14px !important}
     <button class="tab on" onclick="goPane(0,'pager')">💬 Chat</button>
     <button class="tab" onclick="goPane(1,'pager')">📷 Pics &amp; Vids</button>
     <button class="tab" onclick="goPane(2,'pager')">📄 Files</button>
+    <button class="tab advonly" onclick="goPane(3,'pager')">🗺️ Map</button>
   </div>
   <div class="pager" id="pager">
     <div class="pane">
@@ -220,6 +254,23 @@ nav{gap:14px !important}
         <button class="small go" onclick="openWriter()">✍️ Write</button>
       </div>
       <div class="list" id="lfiles"></div>
+    </div>
+    <div class="pane advonly">
+      <div class="treasure">
+        <div id="tmap"></div>
+        <div class="parch"></div>
+        <div class="cartouche">Gintz Bros<br><small>Adventures</small></div>
+        <svg class="compass" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" fill="none" stroke="#5a3a1a" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#5a3a1a" stroke-width=".7" stroke-dasharray="2 3"/>
+          <polygon points="50,6 56,50 50,94 44,50" fill="#7a2e1a" stroke="#3b220e" stroke-width=".8"/>
+          <polygon points="6,50 50,44 94,50 50,56" fill="#c9a66b" stroke="#3b220e" stroke-width=".8"/>
+          <polygon points="50,6 56,50 50,50" fill="#3b220e"/><polygon points="94,50 50,56 50,50" fill="#5a3a1a"/>
+          <text x="50" y="5" text-anchor="middle" font-size="9" fill="#3b220e" font-family="serif" font-weight="bold">N</text>
+        </svg>
+        <div class="dragons">Here be adventures</div>
+        <button class="checkin" onclick="openCheckin()">📍 Check in here</button>
+      </div>
     </div>
   </div>
   </div>
@@ -376,7 +427,7 @@ nav{gap:14px !important}
     <button class="small" id="mic-ichars" onclick="toggleMic('ichars')">🎤 Talk instead of typing</button>
     <p class="lbl">Where should the cover take place? (optional)</p>
     <p style="opacity:.75;font-size:14px;margin:0 0 4px">Don't worry, the cover won't give away the mystery or the ending.</p>
-    <textarea id="imoment" placeholder="e.g. T Dub and Baldy hiding behind a rock out in the desert at night" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:10vh;resize:none"></textarea>
+    <textarea id="imoment" placeholder="e.g. T Dub and Nomad hiding behind a rock out in the desert at night" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:10vh;resize:none"></textarea>
     <button class="small" id="mic-imoment" onclick="toggleMic('imoment')">🎤 Talk instead of typing</button>
     <p class="lbl">Select your characters to add to your new tale</p>
     <p style="opacity:.75;font-size:14px;margin:0 0 4px">Tap a name to add them. Tap again to take them out.</p>
@@ -419,6 +470,19 @@ nav{gap:14px !important}
   <div id="vbody" style="flex:1;display:flex;min-height:0"></div>
 </div>
 
+<div class="modal" id="cibox">
+  <div class="card">
+    <h3>📍 CHECK IN</h3>
+    <p id="ciwhere" style="opacity:.85">Finding where you are…</p>
+    <p class="lbl">Add a picture (optional)</p>
+    <input id="ciphoto" type="file" accept="image/*" style="width:100%;color:#e8dcc0">
+    <p class="lbl">Add a note (optional)</p>
+    <textarea id="cinote" maxlength="300" placeholder="e.g. Made it to the top! 🏔️" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:12vh;resize:none"></textarea>
+    <button class="small go" id="cisave" onclick="saveCheckin()" disabled>Check in</button>
+    <button class="small" onclick="$('cibox').classList.remove('on')">Cancel</button>
+  </div>
+</div>
+
 <div class="modal" id="notice">
   <div class="card">
     <h3>WELCOME</h3>
@@ -446,7 +510,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-19zz';
+const APP_VERSION = '2026-12-20b';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -634,6 +698,7 @@ async function openSection(name){
   const tales = name === 'Tales';
   $('gwrap').style.display = tales ? 'none' : 'flex'; $('twrap').style.display = tales ? 'flex' : 'none';
   $('page').classList.toggle('purple', name === 'Gintz Girls');
+  $('gwrap').classList.toggle('adv', name === 'Adventure');
   markSeen(name);
   $('page').classList.add('on'); $('pager').scrollLeft = 0; $('tpager').scrollLeft = 0;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === t.parentNode.firstElementChild));
@@ -987,6 +1052,115 @@ async function getBoard(){
   if (!folderIds._top) throw new Error('Could not find the Gintz Bros folder.');
   return getChatDoc(folderIds._top, BOARD);
 }
+// ---- Adventure map: family check-ins anywhere in the world ----
+// Each check-in is a file in Adventure > "_Check-ins" (hidden from the Files list): the photo (or a tiny note file if there's no photo),
+// with the spot saved on the file (lat/lng) and the note in its description.
+let tmap = null, ciPos = null, ciLayer = null;
+function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+async function checkinFolder(){
+  if (folderIds._ci) return folderIds._ci;
+  const adv = await sectionId('Adventure');
+  return folderIds._ci = (await findFolder('_Check-ins', adv)) || await makeFolder('_Check-ins', adv);
+}
+async function showMap(){
+  if (!window.L) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js');
+  if (!tmap) {
+    tmap = L.map('tmap', { zoomControl: true, worldCopyJump: true, minZoom: 2 }).setView([30, -40], 2);
+    const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+    // far away: the hand-shaded mountains map; close up: a detailed topo map, both aged to sepia
+    L.tileLayer(esri + 'World_Physical_Map/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 8, maxZoom: 7,
+      attribution: 'Tiles © Esri — US National Park Service' }).addTo(tmap);
+    L.tileLayer(esri + 'World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { minZoom: 8, maxZoom: 18,
+      attribution: 'Tiles © Esri' }).addTo(tmap);
+    ciLayer = L.layerGroup().addTo(tmap);
+  }
+  setTimeout(() => tmap.invalidateSize(), 50);
+  await loadCheckins(true);
+}
+async function loadCheckins(fit){
+  const folder = await checkinFolder();
+  const r = await (await api(`/files?q=${q(`'${folder}' in parents and trashed=false`)}&orderBy=createdTime desc&pageSize=500&fields=files(id,name,mimeType,createdTime,description,appProperties,owners(displayName),thumbnailLink)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+  ciLayer.clearLayers();
+  const seen = new Set(), pts = [];
+  (r.files || []).forEach(f => {
+    const a = f.appProperties || {}, lat = +a.lat, lng = +a.lng;
+    if (!isFinite(lat) || !isFinite(lng) || (!lat && !lng)) return;
+    const who = a.who || (f.owners && f.owners[0] && f.owners[0].displayName) || 'Someone';
+    const first = who.split(' ')[0], latest = !seen.has(who); seen.add(who);
+    const when = new Date(f.createdTime).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    const icon = L.divIcon({ className: '', iconSize: [80, 40], iconAnchor: [40, 14],
+      html: `<div class="xmark${latest ? ' latest' : ''}">✕<span>${first}</span></div>` });
+    const m = L.marker([lat, lng], { icon, zIndexOffset: latest ? 1000 : 0 }).addTo(ciLayer);
+    const pop = document.createElement('div');
+    pop.innerHTML = `<b>${who}</b><br><i>${when}</i>` + (f.description ? `<br>${f.description.replace(/[<>&]/g, '')}` : '');
+    if (/^image\//.test(f.mimeType) && f.thumbnailLink) {
+      const img = document.createElement('img'); img.src = f.thumbnailLink.replace(/=s\d+$/, '=s400'); img.onclick = () => openFile(f);
+      pop.appendChild(img);
+    }
+    m.bindPopup(pop);
+    pts.push([lat, lng]);
+  });
+  if (fit && pts.length) tmap.fitBounds(pts, { padding: [60, 60], maxZoom: 9 });
+}
+function openCheckin(){
+  ciPos = null; $('cisave').disabled = true; $('ciphoto').value = ''; $('cinote').value = '';
+  $('ciwhere').textContent = 'Finding where you are…';
+  $('cibox').classList.add('on');
+  if (!navigator.geolocation) { $('ciwhere').textContent = 'This phone can\'t share its location.'; return; }
+  navigator.geolocation.getCurrentPosition(p => {
+    ciPos = { lat: p.coords.latitude, lng: p.coords.longitude };
+    $('ciwhere').textContent = `📍 Got it! (within about ${Math.round(p.coords.accuracy)} m)`;
+    $('cisave').disabled = false;
+  }, e => {
+    $('ciwhere').textContent = e.code === 1
+      ? 'Location is turned off for this app. On iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using.'
+      : 'Could not find your location. Try again outside or with better signal.';
+  }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 60000 });
+}
+// shrink big phone photos so check-ins upload fast
+function shrink(file){
+  return new Promise(ok => {
+    const img = new Image(); img.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => ok(b || file), 'image/jpeg', .85); URL.revokeObjectURL(img.src);
+    }; img.onerror = () => ok(file); img.src = URL.createObjectURL(file);
+  });
+}
+async function saveCheckin(){
+  if (!ciPos) return;
+  const btn = $('cisave'); btn.disabled = true; btn.textContent = 'Checking in…';
+  try {
+    const folder = await checkinFolder();
+    const me = (await (await api('/about?fields=user(displayName)')).json()).user.displayName || 'Someone';
+    const note = $('cinote').value.trim(), photo = $('ciphoto').files[0];
+    const stamp = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    const meta = { parents: [folder], description: note,
+      appProperties: { lat: ciPos.lat.toFixed(5), lng: ciPos.lng.toFixed(5), who: me.slice(0, 60) } };
+    let body;
+    if (photo) { meta.name = `Check-in - ${me} - ${stamp}.jpg`; meta.mimeType = 'image/jpeg'; body = await shrink(photo); }
+    else { meta.name = `_Check-in - ${me} - ${stamp}.txt`; meta.mimeType = 'text/plain'; body = new Blob([note || 'Checked in'], { type: 'text/plain' }); }
+    const form = new FormData();
+    form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
+    form.append('file', body);
+    await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id', { method: 'POST', body: form });
+    $('cibox').classList.remove('on');
+    tellFamily('Adventure', '📍 checked in on the map' + (note ? ': ' + note : ''));
+    await loadCheckins(false);
+    tmap.setView([ciPos.lat, ciPos.lng], Math.max(tmap.getZoom(), 9));
+  } catch(e){ alert('Could not check in: ' + e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Check in'; }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  let onMap = false;
+  $('pager').addEventListener('scroll', () => {
+    const now = current === 'Adventure' && paneIndex('pager') === 3;
+    if (now && !onMap) showMap().catch(e => alert('Map: ' + e.message));
+    onMap = now;
+  }, { passive: true });
+});
+
 // ---- Pop-up notifications (via the free Cloudflare helper at PUSH) ----
 const PUSH = 'https://gintzbros-push.gintzbros.workers.dev';
 const b64key = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
