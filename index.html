@@ -77,25 +77,36 @@ nav{gap:14px !important}
  font:22px/1 'IM Fell English',Georgia,serif;color:#3b220e;padding:6px 18px 8px;background:rgba(236,218,178,.85);
  border:2px double #5a3a1a;border-radius:4px;box-shadow:0 2px 8px rgba(60,30,0,.35)}
 .cartouche small{font-size:13px;font-style:italic;letter-spacing:2px}
-.compwrap{position:absolute;right:8px;bottom:80px;width:80px;z-index:600;text-align:center;cursor:pointer}
-.compass{width:74px;height:74px;opacity:.9;filter:drop-shadow(0 1px 2px rgba(60,30,0,.4))}
-.facing{position:absolute;left:3px;top:0;width:74px;height:74px;display:none;transition:transform .2s linear;filter:drop-shadow(0 1px 1px rgba(60,30,0,.5))}
+.compwrap{position:absolute;right:6px;bottom:96px;width:112px;z-index:600;text-align:center;cursor:pointer}
+.compass{width:84px;height:84px;opacity:.9;filter:drop-shadow(0 1px 2px rgba(60,30,0,.4))}
+.facing{position:absolute;left:14px;top:0;width:84px;height:84px;display:none;transition:transform .2s linear;filter:drop-shadow(0 1px 1px rgba(60,30,0,.5))}
 .facing.on{display:block}
 .youarrow{width:46px;height:46px;transition:transform .2s linear;filter:drop-shadow(0 1px 2px rgba(60,30,0,.5))}
 .youwrap{text-align:center}
-.youwrap span{display:block;margin-top:-4px;font:italic 13px/1 'IM Fell English',Georgia,serif;color:#3b220e;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
-.comptip{font:italic 11px/1.1 'IM Fell English',Georgia,serif;color:#3b220e;background:rgba(236,218,178,.8);border-radius:3px;padding:1px 3px}
-.coords{position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:600;max-width:42%;
- font:13px/1.25 'IM Fell English',Georgia,serif;color:#3b220e;background:rgba(236,218,178,.92);border:1px solid #5a3a1a;border-radius:4px;padding:5px 7px;box-shadow:0 2px 5px rgba(60,30,0,.35)}
-.coords small{font-size:11px;font-style:italic}
-.coords .cx{float:right;margin:-3px -3px 0 6px;padding:0 3px;font-size:14px;cursor:pointer}
+.youwrap span{display:block;margin-top:-4px;font:italic 16px/1 'IM Fell English',Georgia,serif;color:#3b220e;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
+.comptip{font:italic 14px/1.15 'IM Fell English',Georgia,serif;color:#3b220e;background:rgba(236,218,178,.8);border-radius:3px;padding:1px 3px}
+.coords{position:absolute;left:8px;right:8px;top:74px;z-index:600;
+ font:19px/1.3 'IM Fell English',Georgia,serif;color:#3b220e;background:rgba(236,218,178,.92);border:1px solid #5a3a1a;border-radius:4px;padding:5px 7px;box-shadow:0 2px 5px rgba(60,30,0,.35)}
+.coords small{font-size:16px;font-style:italic}
+.coords .cx{float:right;margin:-3px -3px 0 6px;padding:0 5px;font-size:20px;cursor:pointer}
 #tcoords:not(:empty){margin-top:4px;padding-top:4px;border-top:1px dashed #8a6a3a}
-.coordsbtn{display:none;position:absolute;left:8px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:600;font:14px 'IM Fell English',Georgia,serif;color:#3b220e;
- background:rgba(236,218,178,.92);border:1px solid #5a3a1a;border-radius:4px;padding:6px 8px}
+.coordsbtn{display:none;position:absolute;right:8px;top:74px;z-index:600;font:17px 'IM Fell English',Georgia,serif;color:#3b220e;
+ background:rgba(236,218,178,.92);border:1px solid #5a3a1a;border-radius:4px;padding:8px 10px}
 .coords.off{display:none}.coords.off ~ .coordsbtn{display:block}
-.dragons{position:absolute;left:12px;bottom:120px;z-index:500;pointer-events:none;font:italic 15px 'IM Fell English',Georgia,serif;color:#5a3a1a;opacity:.8;transform:rotate(-8deg)}
+/* daylight mode: same old map, but darker ink and stronger contrast for bright sun */
+.daybtn{position:absolute;top:12px;right:10px;z-index:600;font:18px 'IM Fell English',Georgia,serif;color:#3b220e;padding:8px 10px;
+  background:#f1e2bd;border:2px solid #7a1f12;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#gwrap.day .daybtn{background:#7a1f12;color:#fff6e0}
+#gwrap.day #tmap .leaflet-tile-pane{filter:sepia(.45) saturate(.9) contrast(1.6) brightness(.95)}
+#gwrap.day .parch{opacity:.25}
+#gwrap.day .spot,#gwrap.day .chestwrap span,#gwrap.day .spot span{color:#000;font-weight:700;text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff}
+#gwrap.day .coords,#gwrap.day .whopanel,#gwrap.day .whobtn,#gwrap.day #nearbox{background:#fffaf0;color:#000;border-color:#3b220e}
+#gwrap.day .whorow{color:#000}
+#gwrap.day .dragons,#gwrap.day .cartouche{opacity:1;filter:contrast(1.4)}
+#gwrap.day .leaflet-marker-icon svg{filter:contrast(1.4) drop-shadow(0 0 2px #fff)}
+.dragons{position:absolute;left:12px;bottom:160px;z-index:500;pointer-events:none;font:italic 18px 'IM Fell English',Georgia,serif;color:#5a3a1a;opacity:.8;transform:rotate(-8deg)}
 .checkin{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%) rotate(-4deg);z-index:600;
- width:96px;height:96px;padding:0;border:0;color:#f3d9b0;cursor:pointer;
+ width:96px;height:96px;padding:0;border:0;color:#fbe6c2;cursor:pointer;
  /* a red wax seal: lumpy edge, pressed inner ring, stamped lettering */
  border-radius:47% 53% 50% 50% / 52% 46% 54% 48%;
  background:radial-gradient(circle at 38% 32%,#b0362a 0%,#8a1f16 45%,#5e120c 100%);
@@ -103,9 +114,9 @@ nav{gap:14px !important}
   inset 4px 5px 8px rgba(255,200,170,.25),0 4px 8px rgba(40,10,0,.55);
  font-family:'IM Fell English',Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
  text-shadow:0 -1px 0 rgba(0,0,0,.5),0 1px 0 rgba(255,190,160,.3)}
-.checkin b{font-size:26px;font-weight:normal;margin-bottom:1px}
-.checkin span{font-size:17px;letter-spacing:.5px}
-.checkin small{font-size:10px;font-style:italic;margin-top:2px;opacity:.85}
+.checkin b{font-size:28px;font-weight:normal;margin-bottom:1px}
+.checkin span{font-size:20px;letter-spacing:.5px}
+.checkin small{font-size:14px;font-style:italic;margin-top:3px;opacity:1}
 .checkin:active{transform:translateX(-50%) rotate(-4deg) scale(.94)}
 /* check-in box looks like a note on old paper */
 #cibox .card,.paperbox .card{background:#efdfb8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .35 0 0 0 0 .15 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -116,30 +127,40 @@ nav{gap:14px !important}
 #cibox input[type=file],.paperbox input[type=file]{color:#3b220e!important}
 #cibox .small,.paperbox .small{background:linear-gradient(#f4e6c3,#dcc596);color:#3b220e;border:1px solid #5a3a1a;box-shadow:0 2px 0 #8a6a3a;font-family:'IM Fell English',Georgia,serif;font-weight:normal;font-size:16px}
 #cibox .small.go,.paperbox .small.go{background:radial-gradient(circle at 40% 30%,#b0362a,#7a1a12);color:#f3d9b0;border-color:#4a0e08}
-.whobtn{position:absolute;top:12px;left:10px;z-index:600;font:15px 'IM Fell English',Georgia,serif;color:#3b220e;padding:8px 10px;
+.whobtn{position:absolute;top:12px;left:10px;z-index:600;font:18px 'IM Fell English',Georgia,serif;color:#3b220e;padding:8px 10px;
  background:rgba(236,218,178,.95);border:2px solid #5a3a1a;border-radius:6px;box-shadow:0 2px 6px rgba(60,30,0,.4)}
-.whopanel{display:none;position:absolute;top:56px;left:10px;z-index:650;width:min(78%,300px);max-height:55%;overflow:auto;
+.whopanel{display:none;position:absolute;top:60px;left:10px;z-index:650;width:min(88%,340px);max-height:80%;overflow:auto;
  background:#f1e2bd;border:2px solid #5a3a1a;border-radius:6px;box-shadow:0 4px 14px rgba(60,30,0,.5);font-family:'IM Fell English',Georgia,serif;color:#3b220e}
 .whopanel.on{display:block}
-.whopanel h4{margin:0;padding:8px 12px;font-size:17px;border-bottom:1px solid #b89a63}
-.whorow{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-bottom:1px dashed #c4a870;background:none;font:16px 'IM Fell English',Georgia,serif;color:#3b220e}
-.whorow small{display:block;font-size:13px;font-style:italic;opacity:.8}
+.whopanel h4{margin:0;padding:9px 12px;font-size:20px;border-bottom:1px solid #b89a63}
+.whorow{display:block;width:100%;text-align:left;padding:11px 12px;border:0;border-bottom:1px dashed #c4a870;background:none;font:19px 'IM Fell English',Georgia,serif;color:#3b220e}
+.exrow{position:relative;border-bottom:1px dashed #c4a870}
+.exrow .whorow{border-bottom:0;padding-right:48px}
+.info{position:absolute;right:8px;top:10px;width:32px;height:32px;border-radius:50%;border:1.5px solid #5a3a1a;background:#ecdab2;
+ font:20px/30px Georgia,serif;text-align:center;color:#3b220e;cursor:pointer}
+.howbody{font:19px/1.45 'IM Fell English',Georgia,serif;color:#3b220e}
+.howbody ol,.howbody ul{padding-left:24px;margin:6px 0 12px}
+.howbody li{margin-bottom:8px}
+#howbody p,#howbody li{margin:8px 0;font-size:19px;font-family:"IM Fell English",Georgia,serif}
+.help{display:none;padding:2px 14px 12px;font:17px/1.4 'IM Fell English',Georgia,serif;color:#3b220e}
+.help.on{display:block}
+.whorow small{display:block;font-size:15px;font-style:italic;opacity:.8}
 .hist{font:22px/22px serif;text-align:center;filter:drop-shadow(0 0 3px #f4e4c1)}
 .histrow{display:flex;gap:8px;align-items:flex-start}
 .histrow img{width:54px;height:54px;object-fit:cover;border:1px solid #5a3a1a;flex:0 0 auto}
 .spot{font:700 24px/24px Georgia,serif;color:#2e4a3e;text-align:center;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
-.spot span{display:block;font:italic 12px/1 'IM Fell English',Georgia,serif;color:#24382f;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;margin:-2px auto 0}
+.spot span{display:block;font:italic 15px/1 'IM Fell English',Georgia,serif;color:#24382f;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis;margin:-2px auto 0}
 .chest{width:34px;height:30px;filter:drop-shadow(0 1px 2px rgba(60,30,0,.5))}
 .chestwrap{text-align:center}
-.chestwrap span{display:block;font:italic 11px/1 'IM Fell English',Georgia,serif;color:#3b220e;white-space:nowrap;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
+.chestwrap span{display:block;font:italic 15px/1 'IM Fell English',Georgia,serif;color:#3b220e;white-space:nowrap;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
 .found{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid #b3001b;animation:found 1.2s ease-out infinite}
 @keyframes found{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
 .xmark{font:700 26px/26px 'IM Fell English',Georgia,serif;color:#8b1a1a;text-align:center;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
-.xmark span{display:block;font:italic 12px/1 'IM Fell English',Georgia,serif;color:#3b220e;white-space:nowrap;margin-top:-2px}
+.xmark span{display:block;font:italic 16px/1 'IM Fell English',Georgia,serif;color:#3b220e;white-space:nowrap;margin-top:-2px}
 .xmark.latest{color:#b3001b;font-size:32px}
 #tmap .leaflet-popup-content-wrapper{background:#f1e2bd;color:#3b220e;border:2px solid #5a3a1a;border-radius:6px;font-family:'IM Fell English',Georgia,serif}
 #tmap .leaflet-popup-tip{background:#f1e2bd}
-#tmap .leaflet-popup-content{margin:10px 12px;font-size:15px;line-height:1.35}
+#tmap .leaflet-popup-content{margin:10px 12px;font-size:18px;line-height:1.35}
 #tmap .leaflet-popup-content img{width:180px;max-height:180px;object-fit:cover;border:1px solid #5a3a1a;margin-top:6px;display:block}
 #tmap .leaflet-control-attribution{font-size:9px;background:rgba(236,218,178,.7)}
 #tmap .leaflet-bar a{background:#ecdab2;color:#3b220e;border-color:#5a3a1a}
@@ -257,6 +278,13 @@ nav{gap:14px !important}
 .purple .compose textarea{border-color:#5e3a7a}
 #zap{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s ease-out}
 #zap.on{opacity:1;transition:none}
+#nearbox{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:132px;z-index:1200;width:min(88%,380px);
+  background:#f1e2bd;border:3px double #7a1f12;border-radius:10px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.45);
+  font:19px/1.35 "IM Fell English",Georgia,serif;color:#3b2410;text-align:center;cursor:pointer;animation:nearpulse 2s ease-in-out infinite}
+#nearbox.on{display:block}
+#nearbox b{color:#7a1f12;font-size:22px}
+#nearbox .nx{position:absolute;right:8px;top:2px;font-size:22px;color:#7a1f12;padding:4px}
+@keyframes nearpulse{0%,100%{box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 0 0 rgba(176,141,60,.0)}50%{box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 0 10px rgba(176,141,60,.45)}}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
@@ -310,6 +338,7 @@ nav{gap:14px !important}
       <div class="treasure">
         <div id="tmap"></div>
         <div class="parch"></div>
+        <button class="daybtn" id="daybtn" onclick="toggleDay()">☀️ Bright</button>
         <div class="cartouche">Gintz Bros<br><small>Adventures</small></div>
         <div class="compwrap" onclick="startCompass()"><svg class="compass" id="compass" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="44" fill="none" stroke="#5a3a1a" stroke-width="1.5"/>
@@ -325,17 +354,20 @@ nav{gap:14px !important}
           <path d="M50 10 l-3 -6 l3 2 l3 -2 z" fill="#7a1f12"/>
         </svg><div class="comptip" id="comptip">Tap to see which way you face</div></div>
         <div class="dragons">Here be adventures</div>
+        <div id="nearbox" onclick="openNear()"></div>
         <div class="coords" id="coordsbox"><span class="cx" onclick="toggleCoords(false)">✕</span><div id="coords" onclick="startTracking(true)">📍 Tap to show where you are</div><div id="tcoords"></div></div>
         <button class="coordsbtn" id="coordsbtn" onclick="toggleCoords(true)">📍 Coordinates</button>
-        <button class="checkin" onclick="openCheckin()" aria-label="Check in here"><b>✕</b><span>Check In</span><small>mark the spot</small></button>
-        <button class="whobtn" onclick="toggleExplore()">🧭 Explore</button>
+        <button class="checkin" onclick="openCheckin()" aria-label="Check in here"><b>✕</b><span>Check In</span></button>
+        <button class="whobtn" id="explbtn" onclick="toggleExplore()">🧭 Explore</button>
         <div class="whopanel" id="explpanel">
           <h4>Explore</h4>
-          <button class="whorow" onclick="toggleWho()">👥 Who's where<small>Everyone's last check-in</small></button>
-          <button class="whorow" onclick="toggleFind()">🔎 Find<small>A place, or things like plane wrecks, mines, hot springs</small></button>
-          <button class="whorow" onclick="toggleHistory()">📜 History here<small>What happened around here long ago</small></button>
-          <button class="whorow" onclick="toggleScores()">🏆 Treasure scores<small>Points for hiding and finding treasure</small></button>
-          <button class="whorow" onclick="openBury()">🪙 Bury a treasure<small>Hide a secret note or photo at a real spot. It only opens for someone standing there.</small></button>
+          <div class="exrow"><button class="whorow" onclick="toggleWho()">👥 Who's where<small>Everyone's last check-in</small></button><span class="info" onclick="openHow('who')">ⓘ</span></div>
+          <div class="exrow"><button class="whorow" onclick="toggleFind()">🔎 Find<small>A place, or things like plane wrecks, mines, hot springs</small></button><span class="info" onclick="openHow('find')">ⓘ</span></div>
+          <div class="exrow"><button class="whorow" onclick="toggleHistory()">📜 History here<small>What happened around here long ago</small></button><span class="info" onclick="openHow('hist')">ⓘ</span></div>
+          <div class="exrow"><button class="whorow" onclick="toggleOHV()">🏍️ <span id="ohvlbl">Show OHV trails</span><small>Forest Service &amp; BLM roads and trails open to dirt bikes and off-road vehicles</small></button><span class="info" onclick="openHow('ohv')">ⓘ</span></div>
+          <div class="exrow"><button class="whorow" onclick="saveArea()">📥 <span id="savelbl">Save this area for no service</span><small>Before a trip: keeps the map and trails you're looking at on your phone</small></button><span class="info" onclick="openHow('save')">ⓘ</span></div>
+          <div class="exrow"><button class="whorow" onclick="toggleScores()">🏆 Treasure scores<small>Points for hiding and finding treasure</small></button><span class="info" onclick="openHow('scores')">ⓘ</span></div>
+          <div class="exrow"><button class="whorow" onclick="openBury()">🪙 Bury a treasure<small>Hide a secret note or picture for the family to find</small></button><span class="info" onclick="openHow('bury')">ⓘ</span></div>
         </div>
         <div class="whopanel" id="whopanel"></div>
 
@@ -347,7 +379,7 @@ nav{gap:14px !important}
             <input id="findq" type="text" placeholder="e.g. Husky Monument, plane wrecks" style="flex:1;min-width:0;padding:9px;border:1px solid #5a3a1a;border-radius:4px;background:#fbf3dc;color:#3b220e;font:16px 'IM Fell English',Georgia,serif" onkeydown="if(event.key==='Enter')runFind()">
             <button class="whorow" style="width:auto;border:1px solid #5a3a1a;border-radius:4px;padding:6px 10px" onclick="runFind()">Go</button>
           </div>
-          <div style="padding:0 12px 8px;font-size:13px;font-style:italic">Try a place name, or things like <b>plane wrecks, mines, ghost towns, hot springs, caves, petroglyphs, monuments, campgrounds</b> to search the area you're looking at.</div>
+          <div style="padding:0 12px 8px;font-size:13px;font-style:italic">Try a place name, or things like <b>OHV areas, plane wrecks, mines, ghost towns, hot springs, caves, petroglyphs, monuments, campgrounds</b> to search the area you're looking at.</div>
           <div id="findres"></div>
         </div>
       </div>
@@ -576,6 +608,14 @@ nav{gap:14px !important}
   </div>
 </div>
 
+<div class="modal paperbox" id="howbox">
+  <div class="card" style="max-height:88vh;overflow:auto">
+    <h3 id="howtitle">How to</h3>
+    <div id="howbody" class="howbody"></div>
+    <button class="small go" onclick="$('howbox').classList.remove('on')">Got it</button>
+  </div>
+</div>
+
 <div class="modal" id="cibox">
   <div class="card">
     <h3>✕ Mark the Spot</h3>
@@ -627,7 +667,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20u';
+const APP_VERSION = '2026-12-20ze';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1180,6 +1220,7 @@ async function checkinFolder(){
   return folderIds._ci = (await findFolder('_Check-ins', adv)) || await makeFolder('_Check-ins', adv);
 }
 async function showMap(){
+  $('gwrap').classList.toggle('day', store.get('mapDay') === '1'); syncDay();
   if (!window.L) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js');
   if (!tmap) {
     tmap = L.map('tmap', { zoomControl: false, worldCopyJump: true, minZoom: 2 })  // pinch to zoom.setView([30, -40], 2);
@@ -1190,6 +1231,8 @@ async function showMap(){
     L.tileLayer(esri + 'World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { minZoom: 8, maxZoom: 18,
       attribution: 'Tiles © Esri' }).addTo(tmap);
     ciLayer = L.layerGroup().addTo(tmap);
+    tmap.on('click', closePanels);
+    if (store.get('ohvOn') === '1') setTimeout(() => toggleOHV(true), 0);
   }
   setTimeout(() => tmap.invalidateSize(), 50);
   $('coordsbox').classList.toggle('off', !!store.get('coordsOff'));
@@ -1267,12 +1310,15 @@ function startTracking(center){
     else youMark.setLatLng([lastFix.lat, lastFix.lng]);
     const alt = p.coords.altitude != null ? ` · ${Math.round(p.coords.altitude * 3.28)} ft up` : '';
     $('coords').innerHTML = `📍 ${fmt(lastFix)}<br><small>within ${Math.round(p.coords.accuracy * 3.28)} ft${alt}${navigator.onLine ? '' : ' · no service, GPS only'}</small>`;
-    showTarget();
+    showTarget(); checkNear();
     if (first && center) tmap.setView([lastFix.lat, lastFix.lng], Math.max(tmap.getZoom(), 13));
     first = false;
   }, e => { $('coords').textContent = e.code === 1 ? '📍 Location is off for this app' : '📍 Looking for GPS…'; },
   { enableHighAccuracy: true, maximumAge: 3000, timeout: 60000 });
 }
+// ☀️ Bright: easier to read in full sun (remembered on this phone)
+function toggleDay(){ const on = $('gwrap').classList.toggle('day'); store.set('mapDay', on ? '1' : ''); syncDay(); }
+function syncDay(){ $('daybtn').textContent = $('gwrap').classList.contains('day') ? '🌙 Old look' : '☀️ Bright'; }
 // the coordinates box can be hidden and brought back (remembered on this phone)
 function toggleCoords(show){ $('coordsbox').classList.toggle('off', !show); store.set('coordsOff', show ? '' : '1'); }
 // the cache you tapped shows under your own coordinates, with how far away it is
@@ -1316,10 +1362,13 @@ async function startCompass(){
 // "Who's where": everyone's latest check-in; tap a name to fly there and highlight it
 let latestBy = [], foundMark = null;
 const PANELS = ['explpanel', 'whopanel', 'findpanel', 'histpanel', 'scorepanel'];
-function onlyPanel(id){ PANELS.forEach(x => { if (x !== id) $(x).classList.remove('on'); }); return $(id).classList.toggle('on'); }
+function onlyPanel(id){ PANELS.forEach(x => { if (x !== id) $(x).classList.remove('on'); }); const on = $(id).classList.toggle('on'); syncExplore(); return on; }
+// while any list is open, the Explore button turns into a big "✕ Close"
+function syncExplore(){ const open = PANELS.some(x => $(x).classList.contains('on')); $('explbtn').textContent = open ? '✕ Close' : '🧭 Explore'; }
+function closePanels(){ PANELS.forEach(x => $(x).classList.remove('on')); syncExplore(); }
 function toggleExplore(){
   // the Explore button opens the menu, or closes whatever is open
-  if (PANELS.some(x => x !== 'explpanel' && $(x).classList.contains('on'))) { PANELS.forEach(x => $(x).classList.remove('on')); return; }
+  if (PANELS.some(x => $(x).classList.contains('on'))) { closePanels(); return; }
   onlyPanel('explpanel');
 }
 function toggleWho(){
@@ -1336,7 +1385,7 @@ function toggleWho(){
   }
 }
 function showPerson(x){
-  $('whopanel').classList.remove('on');
+  $('whopanel').classList.remove('on'); syncExplore();
   tmap.flyTo([x.lat, x.lng], Math.max(tmap.getZoom(), 10), { duration: 1.5 });
   if (foundMark) tmap.removeLayer(foundMark);
   foundMark = L.marker([x.lat, x.lng], { interactive: false, zIndexOffset: 2000,
@@ -1345,6 +1394,64 @@ function showPerson(x){
   setTimeout(() => { if (foundMark) { tmap.removeLayer(foundMark); foundMark = null; } }, 9000);
 }
 // ---- Find places on the map: names (OpenStreetMap search) or kinds of things in the area you're looking at ----
+// OHV trails overlay: free government maps (Forest Service Motor Vehicle Use Map + BLM routes), drawn over the old map
+let ohvLayer = null;
+// made the first time it's needed, because the map code loads only when the map opens
+let ArcTilesCls = null;
+function ArcTiles(url, opts){ if (!ArcTilesCls) ArcTilesCls = L.TileLayer.extend({
+  getTileUrl(c){
+    const ts = this.getTileSize(), nw = L.point(c.x * ts.x, c.y * ts.y), se = nw.add(ts);
+    const a = L.CRS.EPSG3857.project(this._map.unproject(nw, c.z)), b = L.CRS.EPSG3857.project(this._map.unproject(se, c.z));
+    return `${this._url}/export?bbox=${a.x},${b.y},${b.x},${a.y}&bboxSR=3857&imageSR=3857&size=${ts.x},${ts.y}&format=png32&transparent=true&dpi=96&f=image${this.options.show ? '&layers=show:' + this.options.show : ''}`;
+  }
+});
+  return new ArcTilesCls(url, opts); }
+function toggleOHV(restore){
+  if (!ohvLayer) {
+    if (!tmap.getPane('ohv')) { tmap.createPane('ohv'); tmap.getPane('ohv').style.zIndex = 420; }
+    ohvLayer = L.layerGroup([
+      new ArcTiles('https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer', { pane: 'ohv', minZoom: 9, maxZoom: 18, show: '0,1', opacity: .95, attribution: 'BLM' }),
+      new ArcTiles('https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer', { pane: 'ohv', minZoom: 9, maxZoom: 18, opacity: .95, attribution: 'USDA Forest Service MVUM' })
+    ]);
+  }
+  const on = !tmap.hasLayer(ohvLayer);
+  if (on) { ohvLayer.addTo(tmap); if (!restore && tmap.getZoom() < 9) tmap.setZoom(10); } else tmap.removeLayer(ohvLayer);
+  store.set('ohvOn', on ? '1' : '');
+  $('ohvlbl').textContent = on ? 'Hide OHV trails' : 'Show OHV trails';
+  if (!restore) closePanels();
+}
+// 📥 Save this area: download the map pictures (and OHV trail lines) for what's on screen,
+// a few zoom levels in and out, so they show with no service. sw.js serves them back.
+let saving = false;
+async function saveArea(){
+  if (saving) return;
+  if (!navigator.onLine) { alert('You need service to save an area. Do this before your trip.'); return; }
+  const z0 = tmap.getZoom(), b = tmap.getBounds(), esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+  const zs = []; for (let z = Math.max(z0 - 3, 3); z <= Math.min(z0 + 3, 16); z++) zs.push(z);
+  const blm = new ArcTiles('https://gis.blm.gov/arcgis/rest/services/transportation/BLM_Natl_GTLF_Public_Display/MapServer', { show: '0,1' });
+  const fs = new ArcTiles('https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_MVUM_01/MapServer', {});
+  blm._map = tmap; fs._map = tmap;
+  const urls = [];
+  zs.forEach(z => {
+    const nw = tmap.project(b.getNorthWest(), z).divideBy(256).floor(), se = tmap.project(b.getSouthEast(), z).divideBy(256).floor();
+    for (let x = nw.x; x <= se.x; x++) for (let y = nw.y; y <= se.y; y++) {
+      urls.push(esri + (z <= 7 ? 'World_Physical_Map' : 'World_Topo_Map') + `/MapServer/tile/${z}/${y}/${x}`);
+      if (z >= 9) { const c = L.point(x, y); c.z = z; urls.push(blm.getTileUrl(c), fs.getTileUrl(c)); }
+    }
+  });
+  if (urls.length > 4000) { alert('That area is too big to save. Zoom in a little closer to where you\'re going, then try again.'); return; }
+  if (!confirm(`Save this area for no service?\n\nIt's about ${Math.ceil(urls.length * 25 / 1024)} MB and takes a minute or two. Keep the app open while it saves.`)) return;
+  saving = true;
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e){}
+  const cache = await caches.open('gb-tiles'), lbl = $('savelbl');
+  let done = 0, i = 0;
+  const worker = async () => { while (i < urls.length) { const u = urls[i++];
+    try { if (!(await cache.match(u))) { const r = await fetch(u, { mode: 'no-cors' }); await cache.put(u, r); } } catch(e){}
+    done++; if (done % 10 === 0) lbl.textContent = `Saving… ${Math.round(done / urls.length * 100)}%`; } };
+  await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+  saving = false; lbl.textContent = '✓ Saved! Tap to save another area';
+  const areas = jget('savedAreas', []); areas.push({ at: Date.now(), c: tmap.getCenter(), z: z0 }); jset('savedAreas', areas);
+}
 const THINGS = [
   [/plane|aircraft|crash/i, '["historic"="aircraft_wreck"]', 'Plane wreck'],
   [/wreck|ship/i, '["historic"="wreck"]', 'Wreck'],
@@ -1355,6 +1462,7 @@ const THINGS = [
   [/cave/i, '["natural"="cave_entrance"]', 'Cave'],
   [/petroglyph|rock art|archaeolog|ruin/i, '["historic"~"archaeological_site|ruins"]', 'Ruins / rock art'],
   [/monument|memorial|marker/i, '["historic"~"monument|memorial"]', 'Monument'],
+  [/ohv|svra|off.?road|off.?highway|riding area|dirt ?bike/i, '["name"~"Vehicular Recreation|OHV|Off-Highway|Off Highway|Off-Road|SVRA",i]', 'OHV area'],
   [/camp/i, '["tourism"="camp_site"]', 'Campground'],
   [/peak|summit|mountain/i, '["natural"="peak"]["name"]', 'Peak'],
   [/viewpoint|view/i, '["tourism"="viewpoint"]', 'Viewpoint'],
@@ -1399,7 +1507,7 @@ async function runFind(){
     pop.appendChild(go); m.bindPopup(pop);
     const row = document.createElement('button'); row.className = 'whorow';
     row.innerHTML = `<b>${h.name.replace(/[<>&]/g, '')}</b><small>${fmt(h)}</small>`;
-    row.onclick = () => { $('findpanel').classList.remove('on'); tmap.flyTo([h.lat, h.lng], Math.max(tmap.getZoom(), 12), { duration: 1.2 }); setTimeout(() => m.openPopup(), 1300); };
+    row.onclick = () => { $('findpanel').classList.remove('on'); syncExplore(); tmap.flyTo([h.lat, h.lng], Math.max(tmap.getZoom(), 12), { duration: 1.2 }); setTimeout(() => m.openPopup(), 1300); };
     res.appendChild(row);
   });
   const clr = document.createElement('button'); clr.className = 'whorow'; clr.innerHTML = '<i>✕ Clear search pins</i>';
@@ -1473,11 +1581,11 @@ async function loadHistory(){
       .bindPopup(html, { maxWidth: 240 }).addTo(histLayer);
     const row = document.createElement('button'); row.className = 'whorow';
     row.innerHTML = `<div class="histrow">${x.thumb ? `<img src="${x.thumb}">` : ''}<div><b>${safe(x.name)}</b><small>${when(x)}${x.desc ? ' · ' + safe(x.desc) : ''}</small></div></div>`;
-    row.onclick = () => { p.classList.remove('on'); tmap.flyTo([x.lat, x.lng], Math.max(tmap.getZoom(), 12), { duration: 1.2 }); setTimeout(() => m.openPopup(), 1300); };
+    row.onclick = () => { p.classList.remove('on'); syncExplore(); tmap.flyTo([x.lat, x.lng], Math.max(tmap.getZoom(), 12), { duration: 1.2 }); setTimeout(() => m.openPopup(), 1300); };
     p.appendChild(row);
   });
   const clr = document.createElement('button'); clr.className = 'whorow'; clr.innerHTML = '<i>✕ Clear history pins</i>';
-  clr.onclick = () => { histLayer.clearLayers(); p.classList.remove('on'); };
+  clr.onclick = () => { histLayer.clearLayers(); p.classList.remove('on'); syncExplore(); };
   p.appendChild(clr);
 }
 // ---- Virtual geocache: bury a secret at a real spot; it opens only for someone standing there ----
@@ -1507,7 +1615,7 @@ async function treasureFolder(){
   return folderIds._tr = (await findFolder('_Treasure', adv)) || await makeFolder('_Treasure', adv);
 }
 function openBury(){
-  PANELS.forEach(x => $(x).classList.remove('on'));
+  closePanels();
   buryPos = null; $('burysave').disabled = true;
   ['buryhint', 'burysecret', 'buryphoto', 'buryselfie', ...DIRS.map(d => 'bury_' + d)].forEach(id => $(id).value = '');
   $('burybox').classList.add('on');
@@ -1578,6 +1686,7 @@ async function flushTreasure(){
 addEventListener('online', () => setTimeout(flushTreasure, 2000));
 setTimeout(flushTreasure, 4000);
 async function logFind(id, hint){
+  { const mine = jget('trMine', []); if (!mine.includes(id)) { mine.push(id); jset('trMine', mine); } }
   const j = await (await api(`/files/${id}/comments?fields=comments(author(me))&pageSize=100`)).json();
   if ((j.comments || []).some(c => c.author && c.author.me)) return;
   const me = store.get('myName') || (await (await api('/about?fields=user(displayName)')).json()).user.displayName || 'Someone';
@@ -1615,8 +1724,35 @@ async function loadTreasures(){
     const m = L.marker([at.lat, at.lng], { icon: L.divIcon({ className: '', iconSize: [90, 44], iconAnchor: [45, 18],
       html: `<div class="chestwrap">${CHEST}<span>${bc ? 'Backcountry' : 'Treasure'}</span></div>` }) }).addTo(treasureLayer);
     m.on('click', () => openTreasure(f, spot, m));
+    trMarks[f.id] = { f, spot, m };
   });
+  checkNear();
 }
+// "You're close to a treasure!" — only while the map is open (phones don't allow it in the background)
+const trMarks = {}; let nearId = null;
+const NEAR_M = 400;   // about a quarter mile
+function checkNear(){
+  if (!lastFix) return;
+  const mine = jget('trMine', []), shown = jget('trNearShown', {}), today = new Date().toDateString();
+  let best = null, bestD = 1e9;
+  Object.values(trMarks).forEach(t => {
+    if (t.f.ownedByMe || mine.includes(t.f.id)) return;          // skip your own and ones you already found
+    if (shown[t.f.id] === today && nearId !== t.f.id) return;      // once a day per treasure
+    const d = meters(lastFix, t.spot);
+    if (d < NEAR_M && d < bestD) { best = t; bestD = d; }
+  });
+  const box = $('nearbox');
+  if (!best) { if (nearId && box.classList.contains('on')) { const t = trMarks[nearId]; if (!t || meters(lastFix, t.spot) > NEAR_M * 1.5) closeNear(); } return; }
+  if (nearId === best.f.id && box.classList.contains('on')) return;
+  nearId = best.f.id; shown[nearId] = today; jset('trNearShown', shown);
+  const bc = (best.f.appProperties || {}).bc === '1';
+  box.innerHTML = `<span class="nx" onclick="event.stopPropagation();closeNear()">✕</span><b>🪙 You're close to a treasure!</b><br>${bc ? 'A backcountry treasure' : 'One'} is hidden within about a quarter mile.<br><u>Tap here to see the clue</u>`;
+  box.classList.add('on');
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch(e){}
+}
+function closeNear(){ $('nearbox').classList.remove('on'); }
+function openNear(){ const t = trMarks[nearId]; closeNear(); if (!t) return;
+  tmap.setView(t.m.getLatLng(), Math.max(tmap.getZoom(), 15)); openTreasure(t.f, t.spot, t.m); }
 async function loadLogbook(id, book, m){
   const safe = t => String(t || '').replace(/[<>&]/g, '');
   const j = await (await api(`/files/${id}/comments?fields=comments(content,createdTime,author(displayName))&pageSize=100`)).json();
@@ -1732,6 +1868,76 @@ async function openTreasure(f, spot, m){
     } catch(e){ stat.textContent = 'Couldn\'t open it: ' + e.message; }
   }, () => { stat.textContent = '📍 Turn on location to see if you\'re close enough to open it.'; }, { enableHighAccuracy: true, timeout: 30000 });
 }
+// "How to" pages behind each ⓘ
+const HOWTO = {
+  save: ['📥 Save this area', `<p>Out in the desert there's often <b>no service</b>, and the map can't download. Save the area <b>before your trip</b> and it'll show with no signal.</p><ol>
+    <li>While you have service (at home is best, on Wi-Fi), open the map.</li>
+    <li>Move and zoom the map so the screen shows <b>the area you'll be riding</b>. Not the whole state; about the size of the riding area.</li>
+    <li>Tap <b>🧭 Explore</b>, then <b>📥 Save this area</b>.</li>
+    <li>It tells you how big it is. Tap <b>OK</b>.</li>
+    <li>Keep the app open until it says <b>✓ Saved!</b> It takes a minute or two.</li></ol>
+    <p>It saves the old map plus the <b>OHV trail lines</b>, from zoomed way out to zoomed in close. You can save as many areas as you want.</p>
+    <p><b>Tip:</b> your GPS dot, coordinates, compass and treasure all work with no service too.</p>`],
+  ohv: ['🏍️ OHV trails', `<p>Shows roads and trails that are <b>open to dirt bikes and off-road vehicles</b>, drawn right on top of the old map. It uses the free government maps from the <b>Forest Service</b> (their Motor Vehicle Use Maps) and the <b>BLM</b> (desert routes).</p><ol>
+    <li>Tap <b>🧭 Explore</b>, then <b>🏍️ Show OHV trails</b>.</li>
+    <li>Zoom in close. The trails only draw when you're zoomed in to about a town-size area.</li>
+    <li>Colored lines are routes that are open. On Forest Service land the color tells you who can use it: some are open to <b>all vehicles</b>, some are <b>under 50 inches wide</b> (quads and side-by-sides), some are <b>motorcycles only</b>.</li>
+    <li>Tap <b>🏍️ Hide OHV trails</b> to turn them off. Your phone remembers if you left them on.</li></ol>
+    <p><b>Find riding areas:</b> in <b>🔎 Find</b>, type <i>OHV</i> to find State Vehicular Recreation Areas (SVRAs) and off-highway parks near where you're looking.</p>
+    <p><b>Important:</b> always check the posted signs and the official map for the area. Rules and closures change, and these lines need cell service to load, unless you saved the area first with <b>📥 Save this area</b>.</p>`],
+  who: ['👥 Who\'s where', `<p>See where everyone in the family last checked in.</p><ol>
+    <li>Tap <b>🧭 Explore</b> at the top left of the map.</li>
+    <li>Tap <b>👥 Who's where</b>.</li>
+    <li>You'll see a list of everyone's <b>last check-in</b>: the place and the date.</li>
+    <li>Tap a name. The map flies to their spot and a red ring circles it.</li>
+    <li>Their check-in opens with their note, picture and coordinates.</li></ol>
+    <p><b>Tip:</b> people only show up after they've checked in at least once with the red <b>Check In</b> seal.</p>`],
+  find: ['🔎 Find', `<p>Find a place, or find interesting things in an area.</p><ol>
+    <li>Tap <b>🧭 Explore</b>, then <b>🔎 Find</b>.</li>
+    <li>Type a <b>place name</b>, like <i>Husky Monument</i> or <i>Ridgecrest</i>, and tap <b>Go</b>. A pin drops on it.</li>
+    <li>Or type a <b>kind of thing</b> to search the area you're looking at:<br><i>OHV areas, plane wrecks, mines, ghost towns, hot springs, springs, caves, petroglyphs, monuments, campgrounds, peaks, viewpoints, shelters</i></li>
+    <li>Tap any result to fly there and see its name and coordinates.</li>
+    <li>Want to log it? Tap the pin, then <b>📍 Check in at this spot</b>.</li>
+    <li>Tap <b>Clear search pins</b> when you're done.</li></ol>
+    <p><b>Tip:</b> zoom out first to search a bigger area. It only finds things people have put on the free online map, so some spots won't be there.</p>`],
+  hist: ['📜 History here', `<p>Learn what happened around a spot long ago.</p><ol>
+    <li>Move the map so the area you're curious about is in the <b>middle</b> of the screen.</li>
+    <li>Tap <b>🧭 Explore</b>, then <b>📜 History here</b>.</li>
+    <li>Pick how far back: <b>50+, 100+, 500+ or 1000+ years</b>.</li>
+    <li>You'll get a list, oldest first, with when it happened and a short history. Old scrolls 📜 show on the map.</li>
+    <li>Tap one to fly there and read more. "Read more on Wikipedia" opens the full story.</li></ol>
+    <p><b>Tip:</b> it looks about 18 miles around the middle of the map. Out in the desert there's less written down, so try a smaller number or move the map.</p>`],
+  scores: ['🏆 Treasure scores', `<p>The family leaderboard for treasure hunting.</p>
+    <p><b>How you earn points:</b></p><ul>
+    <li><b>Bury a treasure:</b> 5 points</li>
+    <li><b>Someone finds your treasure:</b> +1 point for each person</li>
+    <li><b>Find a treasure:</b> 10 points</li>
+    <li><b>Find a backcountry treasure</b> (buried with no cell service): 12 points</li>
+    <li><b>First one to find it:</b> +5 bonus</li></ul>
+    <p><b>Rules:</b> you can't score on your own treasure, and finding the same one twice only counts once.</p>
+    <p>To see the board: tap <b>🧭 Explore</b>, then <b>🏆 Treasure scores</b>. 🥇🥈🥉 go to the top three.</p>`],
+  bury: ['🪙 Bury a treasure', `<p>A family treasure hunt. You hide a secret, and the family has to actually go there to open it.</p>
+    <p><b>To bury one:</b></p><ol>
+    <li>Go somewhere fun: a trail, a lookout, a favorite camping spot.</li>
+    <li>Open the map, tap <b>🧭 Explore</b>, then <b>🪙 Bury a treasure</b>.</li>
+    <li>Wait for it to find your spot. You have to be standing there; you can't bury one from home.</li>
+    <li>Write a <b>clue</b> everyone can see, like <i>"Where the old bus died in '09."</i></li>
+    <li>Write a <b>secret message</b> and/or add a <b>secret picture</b>. These stay locked.</li>
+    <li>Optional: add a <b>planter picture</b> (selfie or your group) and <b>horizon pictures</b> facing North, East, South and West to help people find it.</li>
+    <li>Tap <b>Bury it</b>. Everyone gets a notification with your clue.</li></ol>
+    <p><b>To find one:</b></p><ol>
+    <li>Look for the 🧰 treasure chests on the map. Tap one to see the clue, who planted it, and how far away you are.</li>
+    <li>Go there. When you're within about <b>200 feet</b>, tap the chest again and it unlocks.</li>
+    <li>Tip: keep the map open while you're out. If you get within about a quarter mile of a treasure, a <b>"You're close to a treasure!"</b> note pops up. Tap it to see the clue.</li>
+    <li>You'll see the secret, your find is logged with the date and time, and you get points.</li>
+    <li>Sign the <b>📖 logbook</b> with a note and a picture of you or your group.</li></ol>
+    <p><b>No cell service?</b> GPS still works. If you bury one out in the backcountry, it's saved on your phone and goes up for everyone when you're back in service. Those are worth more to find.</p>`]
+};
+function openHow(k){
+  const [t, body] = HOWTO[k];
+  $('howtitle').textContent = t; $('howbody').innerHTML = body;
+  $('howbox').classList.add('on'); $('howbox').querySelector('.card').scrollTop = 0;
+}
 // ---- Treasure scores ----
 // Hiding: 5 points for each treasure you bury, +1 every time someone finds it.
 // Finding: 10 points for each treasure you find, +5 bonus if you're the first to find it.
@@ -1744,11 +1950,14 @@ async function toggleScores(){
     const folder = await treasureFolder();
     const r = await (await api(`/files?q=${q(`'${folder}' in parents and trashed=false and mimeType='text/plain'`)}&pageSize=300&fields=files(id,appProperties,owners(displayName))&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
     const score = {}, add = (who, n, what) => { const s = score[who] = score[who] || { pts: 0, hid: 0, found: 0 }; s.pts += n; if (what) s[what]++; };
+    const hist = {}, log = (who, e) => (hist[who] = hist[who] || []).push(e);
     const list = (r.files || []).filter(f => (f.appProperties || {}).kind === 'treasure');
     await Promise.all(list.map(async f => {
       const hider = (f.appProperties.who || (f.owners && f.owners[0] && f.owners[0].displayName) || 'Someone').split(' ')[0];
       add(hider, PTS.bury, 'hid');
+      log(hider, { type: 'hid', f, when: +f.appProperties.at || 0, pic: f.appProperties.sp });
       const j = await (await api(`/files/${f.id}/comments?fields=comments(content,createdTime,author(displayName))&pageSize=100`)).json();
+      const logs = (j.comments || []).filter(c => c.content.startsWith('Log|'));
       const finds = (j.comments || []).filter(c => c.content.startsWith('Found by '))
         .sort((a, b) => a.createdTime.localeCompare(b.createdTime));
       const seen = new Set();
@@ -1756,6 +1965,10 @@ async function toggleScores(){
         const who = ((c.author && c.author.displayName) || c.content.slice(9)).split(' ')[0];
         if (seen.has(who) || who === hider) return; seen.add(who);
         add(who, ((f.appProperties || {}).bc === '1' ? PTS.findBc : PTS.find) + (seen.size === 1 ? PTS.first : 0), 'found');
+        const full = c.author && c.author.displayName;
+        const entry = logs.filter(x => x.author && x.author.displayName === full).pop();
+        const [, note, pic] = entry ? entry.content.split('|') : [];
+        log(who, { type: 'found', f, when: Date.parse(c.createdTime), first: seen.size === 1, note, pic, hider });
         add(hider, PTS.foundYours);
       });
     }));
@@ -1763,10 +1976,51 @@ async function toggleScores(){
     p.innerHTML = '<h4>🏆 Treasure scores</h4>';
     if (!rows.length) p.innerHTML += '<div class="whorow">No treasure yet. Bury one to get on the board!</div>';
     rows.forEach(([who, s], i) => {
-      p.innerHTML += `<div class="whorow"><b>${['🥇','🥈','🥉'][i] || '·'} ${who.replace(/[<>&]/g, '')} — ${s.pts} pts</b><small>Found ${s.found} · Hid ${s.hid}</small></div>`;
+      p.innerHTML += `<div class="whorow tapme" data-who="${encodeURIComponent(who)}"><b>${['🥇','🥈','🥉'][i] || '·'} ${who.replace(/[<>&]/g, '')} — ${s.pts} pts</b><small>Found ${s.found} · Hid ${s.hid} · <u>tap to see their treasures</u></small></div>`;
     });
+    scoreHist = hist;
     p.innerHTML += `<div class="whorow"><small>Bury one: ${PTS.bury} pts · Each time yours is found: +${PTS.foundYours}<br>Find one: ${PTS.find} pts (backcountry: ${PTS.findBc}) · First to find it: +${PTS.first}</small></div>`;
+    p.querySelectorAll('.tapme').forEach(el => el.onclick = () => showTreasurePerson(decodeURIComponent(el.dataset.who)));
   } catch(e){ p.innerHTML = '<h4>🏆 Treasure scores</h4><div class="whorow">Couldn\'t count scores right now.</div>'; }
+}
+// tap a name on the scoreboard: everything they hid and found, with their pictures and notes
+let scoreHist = {};
+function showTreasurePerson(who){
+  const p = $('scorepanel'), safe = t => String(t || '').replace(/[<>&]/g, '');
+  const list = (scoreHist[who] || []).slice().sort((a, b) => b.when - a.when);
+  p.innerHTML = `<h4>🏆 ${safe(who)}'s treasures</h4><div class="whorow tapme" id="scback"><b>← Back to scores</b></div>`;
+  if (!list.length) p.innerHTML += '<div class="whorow">Nothing yet.</div>';
+  list.forEach((e, i) => {
+    const when = e.when ? new Date(e.when).toLocaleString(undefined, { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+    const bc = (e.f.appProperties || {}).bc === '1';
+    const head = e.type === 'hid' ? `🪙 Buried a ${bc ? 'backcountry ' : ''}treasure` : `✓ Found ${safe((e.hider || 'someone'))}'s ${bc ? 'backcountry ' : ''}treasure${e.first ? ' — first to find it!' : ''}`;
+    p.innerHTML += `<div class="whorow" id="sch${i}"><b>${head}</b><small>${when}</small>`
+      + `<div>Clue: <i>${safe(e.f.description)}</i></div>`
+      + (e.note ? `<div>📝 "${safe(e.note)}"</div>` : '')
+      + `<div class="schpic"></div><button class="whobtn schmap" style="position:static;margin-top:6px;font-size:17px;padding:6px 12px">Show on map</button></div>`;
+  });
+  $('scback').onclick = () => { $('scorepanel').classList.remove('on'); toggleScores(); };
+  list.forEach((e, i) => {
+    const row = $('sch' + i);
+    row.querySelector('.schmap').onclick = () => {
+      const t = trMarks[e.f.id]; closePanels();
+      if (t) { tmap.setView(t.m.getLatLng(), Math.max(tmap.getZoom(), 15)); openTreasure(t.f, t.spot, t.m); }
+    };
+    if (e.pic) api(`/files/${e.pic}?alt=media&supportsAllDrives=true`).then(r => r.blob()).then(b => {
+      const u = URL.createObjectURL(b); blobUrls.push(u);
+      const img = document.createElement('img'); img.src = u;
+      img.style.cssText = 'width:100%;max-height:260px;object-fit:cover;border-radius:8px;margin-top:6px;border:2px solid #b89a63';
+      img.onclick = () => bigPic(u);
+      row.querySelector('.schpic').appendChild(img);
+    }).catch(() => {});
+  });
+}
+// a picture full screen; tap anywhere to close
+function bigPic(u){
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center';
+  d.innerHTML = `<img src="${u}" style="max-width:100%;max-height:100%;object-fit:contain"><div style="position:absolute;top:14px;right:18px;color:#fff;font-size:34px">✕</div>`;
+  d.onclick = () => d.remove(); document.body.appendChild(d);
 }
 function openCheckin(atSpot){
   ciPos = null; $('cisave').disabled = true; $('ciphoto').value = ''; $('cinote').value = ''; $('ciplace').value = '';

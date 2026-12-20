@@ -1,7 +1,8 @@
 // Gintz Bros service worker.
 // 1) Always loads the newest version of the app, so updates show up without reinstalling.
 // 2) Keeps a copy of the app so it opens out of service (for backcountry treasure).
-// 3) Streams Drive audio/video in small pieces, so stories start playing right away (iPhone too).
+// 3) Map areas saved for no service show up out in the desert.
+// 4) Streams Drive audio/video in small pieces, so stories start playing right away (iPhone too).
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
@@ -72,6 +73,11 @@ self.addEventListener('fetch', e => {
   if (e.request.method === 'GET' && url.origin === self.location.origin && !url.search && !url.pathname.includes('/drive-media/')) {
     e.respondWith(fetch(e.request).then(r => { if (r.ok) { const c = r.clone(); caches.open(SHELL).then(k => k.put(e.request, c)); } return r; })
       .catch(() => caches.open(SHELL).then(k => k.match(e.request)).then(r => r || Response.error())));
+    return;
+  }
+  // map pictures and trail lines: internet first; if there's no service, use the areas saved with "Save this area"
+  if (e.request.method === 'GET' && /^(server\.arcgisonline\.com|gis\.blm\.gov|apps\.fs\.usda\.gov)$/.test(url.hostname)) {
+    e.respondWith(fetch(e.request).catch(() => caches.open('gb-tiles').then(k => k.match(e.request.url)).then(r => r || Response.error())));
     return;
   }
   const m = url.pathname.match(/\/drive-media\/([A-Za-z0-9_-]+)$/);
