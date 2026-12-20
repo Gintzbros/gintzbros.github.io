@@ -230,22 +230,22 @@ nav{gap:14px !important}
 .ctop{position:relative;z-index:1;margin-top:calc(env(safe-area-inset-top) + 70px);text-align:center;padding:0 20px;text-shadow:0 2px 8px #000}
 .ctop .who{font:800 42px/1.1 Impact,sans-serif;letter-spacing:2px}
 .ctop .st{font-size:22px;margin-top:12px;opacity:.95}
-.ctop .face{margin-top:18px;display:flex;justify-content:center}
+.ctop .face{margin-top:8px;display:flex;justify-content:center}
 /* old candlestick telephone: shakes while ringing, earpiece lifts off the hook when the call connects */
-.candle{width:190px;height:291px;overflow:visible}
-.candle.csm{width:22px;height:34px;vertical-align:-10px;margin-right:6px}
-.candle .cear{transform-box:view-box;transform-origin:30px 46px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.candle{width:min(68vw,260px);height:auto;aspect-ratio:170/250;overflow:visible}
+.candle.csm{width:24px;height:auto;vertical-align:-11px;margin-right:6px}
+.candle .cear{transform-box:view-box;transform-origin:37px 50px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
 .candle .ccord2{display:none}
-#callscr.lift .candle .cear{transform:translate(-12px,-24px) rotate(22deg)}
+#callscr.lift .candle .cear{transform:translate(-14px,-26px) rotate(22deg)}
 #callscr.lift .candle .ccord{display:none}
 #callscr.lift .candle .ccord2{display:inline}
-/* ringing: the two bells jingle and the phone shakes a little on the wall */
-.candle .wbell{transform-box:fill-box;transform-origin:50% 100%}
-#callscr.ring .candle .wbell{animation:wbell .12s linear infinite alternate}
-#callscr.ring .candle .wbell2{animation-delay:.06s}
-@keyframes wbell{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-#callscr.ring .candle{animation:cshake .9s ease-in-out infinite;transform-origin:50% 0}
-@keyframes cshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+/* ringing: only the two bells (and the striker between them) vibrate */
+.candle .wbell,.candle .wclap{transform-box:fill-box;transform-origin:50% 80%}
+#callscr.ring .candle .wbell{animation:wbell .07s linear infinite alternate}
+#callscr.ring .candle .wbell2{animation-direction:alternate-reverse}
+#callscr.ring .candle .wclap{animation:wclap .07s linear infinite alternate}
+@keyframes wbell{from{transform:translateX(-1px) rotate(-5deg)}to{transform:translateX(1px) rotate(5deg)}}
+@keyframes wclap{from{transform:translateX(-2.5px)}to{transform:translateX(2.5px)}}
 #callscr.rvid .ctop .face{display:none}
 .cbtns{position:relative;z-index:1;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:0 16px calc(env(safe-area-inset-bottom) + 34px)}
 .cbtns button{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#fff;font-size:16px;font-weight:700;text-shadow:0 1px 4px #000}
@@ -442,7 +442,7 @@ nav{gap:14px !important}
   <button class="btn" onclick="press(this,()=>openSection('Adventure'))">Adventure<span class="badge" data-sec="Adventure"></span></button>
   <button class="btn" onclick="press(this,()=>openSection('Tales'))">Tales<span class="badge" data-sec="Tales"></span></button>
   <button class="btn girls" onclick="press(this,()=>openSection('Gintz Girls'))">Gintz Girls<span class="badge" data-sec="Gintz Girls"></span></button>
-  <button class="btn callbtn" onclick="press(this,()=>openCallPage())"><svg class="candle csm" viewBox="0 0 150 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <defs> <linearGradient id="woaks" x1="0" x2="1"><stop offset="0" stop-color="#7a4516"/><stop offset=".3" stop-color="#c47a2c"/><stop offset=".6" stop-color="#a9611f"/><stop offset="1" stop-color="#6a3a12"/></linearGradient> <linearGradient id="woak2s" x1="0" x2="1"><stop offset="0" stop-color="#5a3010"/><stop offset=".5" stop-color="#8e4f1a"/><stop offset="1" stop-color="#4e2a0c"/></linearGradient> <radialGradient id="wniks" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d9d9d4"/><stop offset=".8" stop-color="#8d8d86"/><stop offset="1" stop-color="#5c5c56"/></radialGradient> <linearGradient id="wblks" x1="0" x2="1"><stop offset="0" stop-color="#050505"/><stop offset=".4" stop-color="#3d3d3d"/><stop offset="1" stop-color="#050505"/></linearGradient> <linearGradient id="wbrs" x1="0" x2="1"><stop offset="0" stop-color="#6b4a12"/><stop offset=".4" stop-color="#f0cf78"/><stop offset="1" stop-color="#6b4a12"/></linearGradient> </defs> <path d="M40 20 Q40 6 54 6 L96 6 Q110 6 110 20 L110 222 L40 222 Z" fill="url(#woak2s)"/> <rect x="44" y="30" width="62" height="150" rx="3" fill="url(#woaks)" stroke="#4a2608" stroke-width="1.5"/> <g stroke="#7a4214" stroke-width=".7" opacity=".55" fill="none"> <path d="M50 34 Q53 100 49 176"/><path d="M58 34 Q61 70 57 176"/><path d="M93 34 Q90 110 95 176"/><path d="M100 34 Q98 90 101 176"/> </g> <rect x="58" y="86" width="34" height="62" rx="2" fill="none" stroke="#4a2608" stroke-width="2"/> <rect x="61" y="89" width="28" height="56" rx="1.5" fill="#b56d26" opacity=".35"/> <g class="wbell"><rect x="57" y="62" width="8" height="4" rx="1" fill="url(#wniks)"/><circle cx="61" cy="52" r="11" fill="url(#wniks)" stroke="#55554f" stroke-width=".8"/><circle cx="61" cy="52" r="2" fill="#77776f"/></g> <g class="wbell wbell2"><rect x="85" y="62" width="8" height="4" rx="1" fill="url(#wniks)"/><circle cx="89" cy="52" r="11" fill="url(#wniks)" stroke="#55554f" stroke-width=".8"/><circle cx="89" cy="52" r="2" fill="#77776f"/></g> <rect x="69" y="98" width="12" height="26" rx="2" fill="url(#wblks)"/> <path d="M75 112 L52 114" stroke="#111" stroke-width="7" stroke-linecap="round"/> <circle cx="46" cy="114" r="13" fill="url(#wniks)" stroke="#55554f" stroke-width="1"/> <circle cx="46" cy="114" r="8" fill="url(#wblks)"/> <circle cx="46" cy="114" r="3" fill="#000"/> <path d="M32 180 L118 180 L114 190 L36 190 Z" fill="url(#woaks)" stroke="#4a2608" stroke-width="1.2"/> <path d="M48 190 L102 190 L96 204 L54 204 Z" fill="url(#woak2s)"/> <g class="wcrank"> <circle cx="108" cy="112" r="4" fill="url(#wniks)"/> <rect x="108" y="110" width="16" height="4" rx="1.5" fill="url(#wbrs)"/> <rect x="122" y="104" width="6" height="16" rx="2.5" fill="url(#wblks)"/> </g> <path d="M44 52 L34 52 Q30 52 30 47" fill="none" stroke="#b9b9b2" stroke-width="3" stroke-linecap="round"/> <path class="ccord" d="M44 160 C 10 160, 6 70, 26 46" fill="none" stroke="#6a5a48" stroke-width="2"/> <path class="ccord2" d="M44 160 C 6 166, -4 60, 14 24" fill="none" stroke="#6a5a48" stroke-width="2"/> <g class="cear"> <rect x="26" y="44" width="8" height="5" rx="1.5" fill="url(#wniks)"/> <path d="M26.5 49 L33.5 49 L35 76 L25 76 Z" fill="url(#wblks)"/> <path d="M25 76 L35 76 Q42 80 41 88 L19 88 Q18 80 25 76 Z" fill="url(#wblks)"/> <ellipse cx="30" cy="88" rx="11" ry="3" fill="#111" stroke="#3a3a3a"/> </g> </svg> Call Family</button>
+  <button class="btn callbtn" onclick="press(this,()=>openCallPage())"><svg class="candle csm" viewBox="0 0 170 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <defs> <filter id="wgrains" x="0" y="0" width="100%" height="100%"> <feTurbulence type="fractalNoise" baseFrequency="0.35 0.015" numOctaves="3" seed="7" result="n"/> <feColorMatrix in="n" type="matrix" values="0 0 0 0 .32  0 0 0 0 .16  0 0 0 0 .04  0 0 0 1.4 -.55" result="g"/> <feComposite in="g" in2="SourceGraphic" operator="in" result="g2"/> <feBlend in="SourceGraphic" in2="g2" mode="multiply"/> </filter> <filter id="wshadows" x="-20%" y="-10%" width="140%" height="130%"><feGaussianBlur stdDeviation="3"/></filter> <linearGradient id="woaks" x1="0" x2="1"><stop offset="0" stop-color="#8a4c17"/><stop offset=".25" stop-color="#d08936"/><stop offset=".55" stop-color="#c27a2b"/><stop offset=".85" stop-color="#a5601f"/><stop offset="1" stop-color="#7c4213"/></linearGradient> <linearGradient id="wsides" x1="0" x2="1"><stop offset="0" stop-color="#7a4114"/><stop offset="1" stop-color="#4c260a"/></linearGradient> <linearGradient id="wbacks" x1="0" x2="1"><stop offset="0" stop-color="#9a5a1e"/><stop offset=".5" stop-color="#b86e28"/><stop offset="1" stop-color="#7c4414"/></linearGradient> <linearGradient id="wtops" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a259"/><stop offset="1" stop-color="#a9621f"/></linearGradient> <radialGradient id="wniks" cx=".32" cy=".28" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#e6e6e1"/><stop offset=".6" stop-color="#a3a39c"/><stop offset=".9" stop-color="#6c6c66"/><stop offset="1" stop-color="#4f4f4a"/></radialGradient> <linearGradient id="wblks" x1="0" x2="1"><stop offset="0" stop-color="#030303"/><stop offset=".3" stop-color="#2a2a2a"/><stop offset=".45" stop-color="#6a6a6a"/><stop offset=".6" stop-color="#1c1c1c"/><stop offset="1" stop-color="#030303"/></linearGradient> <linearGradient id="wbrs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5414"/><stop offset=".45" stop-color="#f3d27c"/><stop offset="1" stop-color="#6b4a12"/></linearGradient> <radialGradient id="wmouths"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#111"/><stop offset=".8" stop-color="#3c3c3c"/><stop offset="1" stop-color="#0c0c0c"/></radialGradient> </defs> <rect x="52" y="14" width="80" height="226" rx="8" fill="#000" opacity=".55" filter="url(#wshadows)" transform="translate(5 4)"/> <path d="M50 26 Q50 8 70 8 L112 8 Q130 8 130 26 L130 236 L50 236 Z" fill="url(#wbacks)" filter="url(#wgrains)" stroke="#4a2608" stroke-width="1"/> <path d="M50 26 Q50 8 70 8 L112 8 Q130 8 130 26" fill="none" stroke="#e3a560" stroke-width="1" opacity=".6"/> <path d="M116 36 L126 30 L126 186 L116 192 Z" fill="url(#wsides)" filter="url(#wgrains)"/> <path d="M54 36 L116 36 L126 30 L64 30 Z" fill="url(#wtops)"/> <rect x="54" y="36" width="62" height="156" fill="url(#woaks)" filter="url(#wgrains)" stroke="#4a2608" stroke-width="1.2"/> <line x1="55" y1="37" x2="115" y2="37" stroke="#f0b46c" stroke-width="1" opacity=".7"/> <rect x="65" y="96" width="40" height="70" rx="2" fill="url(#woaks)" filter="url(#wgrains)"/> <path d="M65 166 L65 96 L105 96" fill="none" stroke="#f0b46c" stroke-width="1.4" opacity=".75"/> <path d="M105 96 L105 166 L65 166" fill="none" stroke="#3e1f06" stroke-width="1.8"/> <rect x="69" y="100" width="32" height="62" rx="1.5" fill="none" stroke="#5a2f0c" stroke-width=".8" opacity=".7"/> <g fill="url(#wniks)"><circle cx="58" cy="41" r="1.6"/><circle cx="112" cy="41" r="1.6"/><circle cx="58" cy="187" r="1.6"/><circle cx="112" cy="187" r="1.6"/></g> <rect x="83" y="58" width="4" height="12" rx="1" fill="#333"/> <g class="wbell"> <rect x="66" y="69" width="9" height="5" rx="1.5" fill="url(#wniks)"/> <circle cx="70.5" cy="57" r="13" fill="url(#wniks)" stroke="#4a4a45" stroke-width=".8"/> <circle cx="70.5" cy="57" r="9" fill="none" stroke="#fff" stroke-width=".6" opacity=".35"/> <circle cx="70.5" cy="57" r="2.4" fill="#8a8a83" stroke="#555" stroke-width=".5"/> </g> <g class="wbell wbell2"> <rect x="95" y="69" width="9" height="5" rx="1.5" fill="url(#wniks)"/> <circle cx="99.5" cy="57" r="13" fill="url(#wniks)" stroke="#4a4a45" stroke-width=".8"/> <circle cx="99.5" cy="57" r="9" fill="none" stroke="#fff" stroke-width=".6" opacity=".35"/> <circle cx="99.5" cy="57" r="2.4" fill="#8a8a83" stroke="#555" stroke-width=".5"/> </g> <circle class="wclap" cx="85" cy="57" r="2.6" fill="#2a2a2a"/> <rect x="78" y="112" width="14" height="30" rx="2" fill="url(#wblks)"/> <circle cx="85" cy="117" r="1.4" fill="#777"/><circle cx="85" cy="137" r="1.4" fill="#777"/> <path d="M84 127 Q72 128 62 131" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" fill="none"/> <path d="M84 125 Q72 126 62 129" stroke="#5a5a5a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".7"/> <circle cx="54" cy="132" r="16" fill="url(#wniks)" stroke="#45453f" stroke-width="1"/> <circle cx="54" cy="132" r="12" fill="none" stroke="#fff" stroke-width=".7" opacity=".4"/> <circle cx="54" cy="132" r="10.5" fill="url(#wmouths)" stroke="#000" stroke-width="1"/> <circle cx="54" cy="132" r="5" fill="#000"/> <path d="M47 126 Q51 123 56 124" stroke="#888" stroke-width="1" fill="none" opacity=".7"/> <path d="M38 192 L132 192 L136 198 L34 198 Z" fill="url(#wtops)"/> <rect x="34" y="198" width="102" height="7" fill="url(#woaks)" filter="url(#wgrains)" stroke="#4a2608" stroke-width=".8"/> <path d="M58 205 L112 205 L104 222 L66 222 Z" fill="url(#wsides)" filter="url(#wgrains)"/> <path d="M58 205 Q62 216 66 222" fill="none" stroke="#3e1f06" stroke-width="1"/> <g class="wcrank"> <ellipse cx="124" cy="124" rx="3" ry="5" fill="url(#wniks)"/> <rect x="124" y="121.5" width="20" height="5" rx="2" fill="url(#wbrs)"/> <rect x="141" y="112" width="8" height="22" rx="3.5" fill="url(#wblks)"/> </g> <path d="M54 58 L42 58 Q37 58 37 52" fill="none" stroke="url(#wniks)" stroke-width="3.4" stroke-linecap="round"/> <path class="ccord" d="M54 176 C 18 178, 14 84, 34 52" fill="none" stroke="#5c4a36" stroke-width="2.2"/> <path class="ccord" d="M54 176 C 18 178, 14 84, 34 52" fill="none" stroke="#9a8466" stroke-width=".7" stroke-dasharray="1.5 2" opacity=".8"/> <path class="ccord2" d="M54 176 C 12 186, 2 70, 22 30" fill="none" stroke="#5c4a36" stroke-width="2.2"/> <g class="cear"> <rect x="32" y="48" width="10" height="6" rx="2" fill="url(#wniks)"/> <path d="M32.5 54 L41.5 54 L43.5 86 L30.5 86 Z" fill="url(#wblks)"/> <path d="M30.5 86 L43.5 86 Q52 90 51 100 L23 100 Q22 90 30.5 86 Z" fill="url(#wblks)"/> <ellipse cx="37" cy="100" rx="14" ry="3.6" fill="#0c0c0c" stroke="#4a4a4a" stroke-width=".8"/> <path d="M35 57 L35.8 84" stroke="#9a9a9a" stroke-width="1" opacity=".55"/> </g> </svg> Call Family</button>
 </nav>
 
 <div class="page" id="page"><canvas id="zap"></canvas>
@@ -952,43 +952,78 @@ nav{gap:14px !important}
   <div class="ctop">
     <div class="who" id="cwho"></div>
     <div class="st" id="cst"></div>
-    <div class="face"><svg class="candle" viewBox="0 0 150 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <div class="face"><svg class="candle" viewBox="0 0 170 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
-    <linearGradient id="woak" x1="0" x2="1"><stop offset="0" stop-color="#7a4516"/><stop offset=".3" stop-color="#c47a2c"/><stop offset=".6" stop-color="#a9611f"/><stop offset="1" stop-color="#6a3a12"/></linearGradient>
-    <linearGradient id="woak2" x1="0" x2="1"><stop offset="0" stop-color="#5a3010"/><stop offset=".5" stop-color="#8e4f1a"/><stop offset="1" stop-color="#4e2a0c"/></linearGradient>
-    <radialGradient id="wnik" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d9d9d4"/><stop offset=".8" stop-color="#8d8d86"/><stop offset="1" stop-color="#5c5c56"/></radialGradient>
-    <linearGradient id="wblk" x1="0" x2="1"><stop offset="0" stop-color="#050505"/><stop offset=".4" stop-color="#3d3d3d"/><stop offset="1" stop-color="#050505"/></linearGradient>
-    <linearGradient id="wbr" x1="0" x2="1"><stop offset="0" stop-color="#6b4a12"/><stop offset=".4" stop-color="#f0cf78"/><stop offset="1" stop-color="#6b4a12"/></linearGradient>
+    <filter id="wgrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.35 0.015" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .32  0 0 0 0 .16  0 0 0 0 .04  0 0 0 1.4 -.55" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in" result="g2"/>
+      <feBlend in="SourceGraphic" in2="g2" mode="multiply"/>
+    </filter>
+    <filter id="wshadow" x="-20%" y="-10%" width="140%" height="130%"><feGaussianBlur stdDeviation="3"/></filter>
+    <linearGradient id="woak" x1="0" x2="1"><stop offset="0" stop-color="#8a4c17"/><stop offset=".25" stop-color="#d08936"/><stop offset=".55" stop-color="#c27a2b"/><stop offset=".85" stop-color="#a5601f"/><stop offset="1" stop-color="#7c4213"/></linearGradient>
+    <linearGradient id="wside" x1="0" x2="1"><stop offset="0" stop-color="#7a4114"/><stop offset="1" stop-color="#4c260a"/></linearGradient>
+    <linearGradient id="wback" x1="0" x2="1"><stop offset="0" stop-color="#9a5a1e"/><stop offset=".5" stop-color="#b86e28"/><stop offset="1" stop-color="#7c4414"/></linearGradient>
+    <linearGradient id="wtop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a259"/><stop offset="1" stop-color="#a9621f"/></linearGradient>
+    <radialGradient id="wnik" cx=".32" cy=".28" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#e6e6e1"/><stop offset=".6" stop-color="#a3a39c"/><stop offset=".9" stop-color="#6c6c66"/><stop offset="1" stop-color="#4f4f4a"/></radialGradient>
+    <linearGradient id="wblk" x1="0" x2="1"><stop offset="0" stop-color="#030303"/><stop offset=".3" stop-color="#2a2a2a"/><stop offset=".45" stop-color="#6a6a6a"/><stop offset=".6" stop-color="#1c1c1c"/><stop offset="1" stop-color="#030303"/></linearGradient>
+    <linearGradient id="wbr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5414"/><stop offset=".45" stop-color="#f3d27c"/><stop offset="1" stop-color="#6b4a12"/></linearGradient>
+    <radialGradient id="wmouth"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#111"/><stop offset=".8" stop-color="#3c3c3c"/><stop offset="1" stop-color="#0c0c0c"/></radialGradient>
   </defs>
-  <path d="M40 20 Q40 6 54 6 L96 6 Q110 6 110 20 L110 222 L40 222 Z" fill="url(#woak2)"/>
-  <rect x="44" y="30" width="62" height="150" rx="3" fill="url(#woak)" stroke="#4a2608" stroke-width="1.5"/>
-  <g stroke="#7a4214" stroke-width=".7" opacity=".55" fill="none">
-    <path d="M50 34 Q53 100 49 176"/><path d="M58 34 Q61 70 57 176"/><path d="M93 34 Q90 110 95 176"/><path d="M100 34 Q98 90 101 176"/>
+  <rect x="52" y="14" width="80" height="226" rx="8" fill="#000" opacity=".55" filter="url(#wshadow)" transform="translate(5 4)"/>
+  <path d="M50 26 Q50 8 70 8 L112 8 Q130 8 130 26 L130 236 L50 236 Z" fill="url(#wback)" filter="url(#wgrain)" stroke="#4a2608" stroke-width="1"/>
+  <path d="M50 26 Q50 8 70 8 L112 8 Q130 8 130 26" fill="none" stroke="#e3a560" stroke-width="1" opacity=".6"/>
+  <path d="M116 36 L126 30 L126 186 L116 192 Z" fill="url(#wside)" filter="url(#wgrain)"/>
+  <path d="M54 36 L116 36 L126 30 L64 30 Z" fill="url(#wtop)"/>
+  <rect x="54" y="36" width="62" height="156" fill="url(#woak)" filter="url(#wgrain)" stroke="#4a2608" stroke-width="1.2"/>
+  <line x1="55" y1="37" x2="115" y2="37" stroke="#f0b46c" stroke-width="1" opacity=".7"/>
+  <rect x="65" y="96" width="40" height="70" rx="2" fill="url(#woak)" filter="url(#wgrain)"/>
+  <path d="M65 166 L65 96 L105 96" fill="none" stroke="#f0b46c" stroke-width="1.4" opacity=".75"/>
+  <path d="M105 96 L105 166 L65 166" fill="none" stroke="#3e1f06" stroke-width="1.8"/>
+  <rect x="69" y="100" width="32" height="62" rx="1.5" fill="none" stroke="#5a2f0c" stroke-width=".8" opacity=".7"/>
+  <g fill="url(#wnik)"><circle cx="58" cy="41" r="1.6"/><circle cx="112" cy="41" r="1.6"/><circle cx="58" cy="187" r="1.6"/><circle cx="112" cy="187" r="1.6"/></g>
+  <rect x="83" y="58" width="4" height="12" rx="1" fill="#333"/>
+  <g class="wbell">
+    <rect x="66" y="69" width="9" height="5" rx="1.5" fill="url(#wnik)"/>
+    <circle cx="70.5" cy="57" r="13" fill="url(#wnik)" stroke="#4a4a45" stroke-width=".8"/>
+    <circle cx="70.5" cy="57" r="9" fill="none" stroke="#fff" stroke-width=".6" opacity=".35"/>
+    <circle cx="70.5" cy="57" r="2.4" fill="#8a8a83" stroke="#555" stroke-width=".5"/>
   </g>
-  <rect x="58" y="86" width="34" height="62" rx="2" fill="none" stroke="#4a2608" stroke-width="2"/>
-  <rect x="61" y="89" width="28" height="56" rx="1.5" fill="#b56d26" opacity=".35"/>
-  <g class="wbell"><rect x="57" y="62" width="8" height="4" rx="1" fill="url(#wnik)"/><circle cx="61" cy="52" r="11" fill="url(#wnik)" stroke="#55554f" stroke-width=".8"/><circle cx="61" cy="52" r="2" fill="#77776f"/></g>
-  <g class="wbell wbell2"><rect x="85" y="62" width="8" height="4" rx="1" fill="url(#wnik)"/><circle cx="89" cy="52" r="11" fill="url(#wnik)" stroke="#55554f" stroke-width=".8"/><circle cx="89" cy="52" r="2" fill="#77776f"/></g>
-  <rect x="69" y="98" width="12" height="26" rx="2" fill="url(#wblk)"/>
-  <path d="M75 112 L52 114" stroke="#111" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="46" cy="114" r="13" fill="url(#wnik)" stroke="#55554f" stroke-width="1"/>
-  <circle cx="46" cy="114" r="8" fill="url(#wblk)"/>
-  <circle cx="46" cy="114" r="3" fill="#000"/>
-  <path d="M32 180 L118 180 L114 190 L36 190 Z" fill="url(#woak)" stroke="#4a2608" stroke-width="1.2"/>
-  <path d="M48 190 L102 190 L96 204 L54 204 Z" fill="url(#woak2)"/>
+  <g class="wbell wbell2">
+    <rect x="95" y="69" width="9" height="5" rx="1.5" fill="url(#wnik)"/>
+    <circle cx="99.5" cy="57" r="13" fill="url(#wnik)" stroke="#4a4a45" stroke-width=".8"/>
+    <circle cx="99.5" cy="57" r="9" fill="none" stroke="#fff" stroke-width=".6" opacity=".35"/>
+    <circle cx="99.5" cy="57" r="2.4" fill="#8a8a83" stroke="#555" stroke-width=".5"/>
+  </g>
+  <circle class="wclap" cx="85" cy="57" r="2.6" fill="#2a2a2a"/>
+  <rect x="78" y="112" width="14" height="30" rx="2" fill="url(#wblk)"/>
+  <circle cx="85" cy="117" r="1.4" fill="#777"/><circle cx="85" cy="137" r="1.4" fill="#777"/>
+  <path d="M84 127 Q72 128 62 131" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M84 125 Q72 126 62 129" stroke="#5a5a5a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".7"/>
+  <circle cx="54" cy="132" r="16" fill="url(#wnik)" stroke="#45453f" stroke-width="1"/>
+  <circle cx="54" cy="132" r="12" fill="none" stroke="#fff" stroke-width=".7" opacity=".4"/>
+  <circle cx="54" cy="132" r="10.5" fill="url(#wmouth)" stroke="#000" stroke-width="1"/>
+  <circle cx="54" cy="132" r="5" fill="#000"/>
+  <path d="M47 126 Q51 123 56 124" stroke="#888" stroke-width="1" fill="none" opacity=".7"/>
+  <path d="M38 192 L132 192 L136 198 L34 198 Z" fill="url(#wtop)"/>
+  <rect x="34" y="198" width="102" height="7" fill="url(#woak)" filter="url(#wgrain)" stroke="#4a2608" stroke-width=".8"/>
+  <path d="M58 205 L112 205 L104 222 L66 222 Z" fill="url(#wside)" filter="url(#wgrain)"/>
+  <path d="M58 205 Q62 216 66 222" fill="none" stroke="#3e1f06" stroke-width="1"/>
   <g class="wcrank">
-    <circle cx="108" cy="112" r="4" fill="url(#wnik)"/>
-    <rect x="108" y="110" width="16" height="4" rx="1.5" fill="url(#wbr)"/>
-    <rect x="122" y="104" width="6" height="16" rx="2.5" fill="url(#wblk)"/>
+    <ellipse cx="124" cy="124" rx="3" ry="5" fill="url(#wnik)"/>
+    <rect x="124" y="121.5" width="20" height="5" rx="2" fill="url(#wbr)"/>
+    <rect x="141" y="112" width="8" height="22" rx="3.5" fill="url(#wblk)"/>
   </g>
-  <path d="M44 52 L34 52 Q30 52 30 47" fill="none" stroke="#b9b9b2" stroke-width="3" stroke-linecap="round"/>
-  <path class="ccord" d="M44 160 C 10 160, 6 70, 26 46" fill="none" stroke="#6a5a48" stroke-width="2"/>
-  <path class="ccord2" d="M44 160 C 6 166, -4 60, 14 24" fill="none" stroke="#6a5a48" stroke-width="2"/>
+  <path d="M54 58 L42 58 Q37 58 37 52" fill="none" stroke="url(#wnik)" stroke-width="3.4" stroke-linecap="round"/>
+  <path class="ccord" d="M54 176 C 18 178, 14 84, 34 52" fill="none" stroke="#5c4a36" stroke-width="2.2"/>
+  <path class="ccord" d="M54 176 C 18 178, 14 84, 34 52" fill="none" stroke="#9a8466" stroke-width=".7" stroke-dasharray="1.5 2" opacity=".8"/>
+  <path class="ccord2" d="M54 176 C 12 186, 2 70, 22 30" fill="none" stroke="#5c4a36" stroke-width="2.2"/>
   <g class="cear">
-    <rect x="26" y="44" width="8" height="5" rx="1.5" fill="url(#wnik)"/>
-    <path d="M26.5 49 L33.5 49 L35 76 L25 76 Z" fill="url(#wblk)"/>
-    <path d="M25 76 L35 76 Q42 80 41 88 L19 88 Q18 80 25 76 Z" fill="url(#wblk)"/>
-    <ellipse cx="30" cy="88" rx="11" ry="3" fill="#111" stroke="#3a3a3a"/>
+    <rect x="32" y="48" width="10" height="6" rx="2" fill="url(#wnik)"/>
+    <path d="M32.5 54 L41.5 54 L43.5 86 L30.5 86 Z" fill="url(#wblk)"/>
+    <path d="M30.5 86 L43.5 86 Q52 90 51 100 L23 100 Q22 90 30.5 86 Z" fill="url(#wblk)"/>
+    <ellipse cx="37" cy="100" rx="14" ry="3.6" fill="#0c0c0c" stroke="#4a4a4a" stroke-width=".8"/>
+    <path d="M35 57 L35.8 84" stroke="#9a9a9a" stroke-width="1" opacity=".55"/>
   </g>
 </svg></div>
   </div>
@@ -1035,7 +1070,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20zx';
+const APP_VERSION = '2026-12-20zy';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
