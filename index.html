@@ -67,7 +67,7 @@ nav{gap:14px !important}
 .adv .tab.advonly{display:block}
 .treasure{position:relative;flex:1;min-height:0;overflow:hidden;background:#d8c39a;border-top:1px solid rgba(255,193,46,.2)}
 #tmap{position:absolute;inset:0;background:#d8c39a;touch-action:none;font-family:'IM Fell English',Georgia,serif}
-#tmap .leaflet-tile-pane{filter:sepia(.9) saturate(.55) contrast(1.12) brightness(.93) hue-rotate(-8deg)}
+#tmap .leaflet-tile-pane{filter:url(#oldmap)}
 .parch{position:absolute;inset:0;pointer-events:none;z-index:450;mix-blend-mode:multiply;
  background:
   radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(70,40,10,.55) 100%),
@@ -77,7 +77,7 @@ nav{gap:14px !important}
  font:22px/1 'IM Fell English',Georgia,serif;color:#3b220e;padding:6px 18px 8px;background:rgba(236,218,178,.85);
  border:2px double #5a3a1a;border-radius:4px;box-shadow:0 2px 8px rgba(60,30,0,.35)}
 .cartouche small{font-size:13px;font-style:italic;letter-spacing:2px}
-.compwrap{position:absolute;right:6px;bottom:96px;width:112px;z-index:600;text-align:center;cursor:pointer}
+.compwrap{position:absolute;right:6px;bottom:calc(env(safe-area-inset-bottom) + 80px);width:112px;z-index:600;text-align:center;cursor:pointer}
 .compass{width:84px;height:84px;opacity:.9;filter:drop-shadow(0 1px 2px rgba(60,30,0,.4))}
 .facing{position:absolute;left:14px;top:0;width:84px;height:84px;display:none;transition:transform .2s linear;filter:drop-shadow(0 1px 1px rgba(60,30,0,.5))}
 .facing.on{display:block}
@@ -85,28 +85,31 @@ nav{gap:14px !important}
 .youwrap{text-align:center}
 .youwrap span{display:block;margin-top:-4px;font:italic 16px/1 'IM Fell English',Georgia,serif;color:#3b220e;text-shadow:0 0 3px #f4e4c1,0 0 6px #f4e4c1}
 .comptip{font:italic 14px/1.15 'IM Fell English',Georgia,serif;color:#3b220e;background:rgba(236,218,178,.8);border-radius:3px;padding:1px 3px}
-.coords{position:absolute;left:8px;right:8px;top:74px;z-index:600;
+.coords{position:absolute;left:8px;right:8px;top:46px;z-index:600;
  font:19px/1.3 'IM Fell English',Georgia,serif;color:#3b220e;background:rgba(236,218,178,.92);border:1px solid #5a3a1a;border-radius:4px;padding:5px 7px;box-shadow:0 2px 5px rgba(60,30,0,.35)}
 .coords small{font-size:16px;font-style:italic}
 .coords .bigc{display:block;font:bold min(30px,7.4vw)/1.15 Georgia,serif;letter-spacing:-.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
 #tcoords .bigc{font-size:min(24px,6vw)}
 .coords .cx{float:right;margin:-3px -3px 0 6px;padding:0 5px;font-size:20px;cursor:pointer}
 #tcoords:not(:empty){margin-top:4px;padding-top:4px;border-top:1px dashed #8a6a3a}
-.coordsbtn{display:none;position:absolute;right:8px;top:74px;z-index:600;font:17px 'IM Fell English',Georgia,serif;color:#3b220e;
+.coordsbtn{display:none;position:absolute;right:8px;top:46px;z-index:600;font:17px 'IM Fell English',Georgia,serif;color:#3b220e;
  background:rgba(236,218,178,.92);border:1px solid #5a3a1a;border-radius:4px;padding:8px 10px}
 .coords.off{display:none}.coords.off ~ .coordsbtn{display:block}
 /* daylight mode: same old map, but darker ink and stronger contrast for bright sun */
-.daybtn{position:absolute;top:12px;right:10px;z-index:600;font:18px 'IM Fell English',Georgia,serif;color:#3b220e;padding:8px 10px;
+.daybtn{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);right:8px;z-index:600;font:18px 'IM Fell English',Georgia,serif;color:#3b220e;padding:8px 10px;
   background:#f1e2bd;border:2px solid #7a1f12;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 #gwrap.day .daybtn{background:#7a1f12;color:#fff6e0}
-#gwrap.day #tmap .leaflet-tile-pane{filter:sepia(.45) saturate(.9) contrast(1.6) brightness(.95)}
+#gwrap.day #tmap .leaflet-tile-pane{filter:url(#oldmapday)}
 #gwrap.day .parch{opacity:.25}
 #gwrap.day .spot,#gwrap.day .chestwrap span,#gwrap.day .spot span{color:#000;font-weight:700;text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px #fff}
 #gwrap.day .coords,#gwrap.day .whopanel,#gwrap.day .whobtn,#gwrap.day #nearbox{background:#fffaf0;color:#000;border-color:#3b220e}
 #gwrap.day .whorow{color:#000}
-#gwrap.day .dragons,#gwrap.day .cartouche{opacity:1;filter:contrast(1.4)}
+#gwrap.day .dragons{opacity:1;filter:contrast(1.4)}
 #gwrap.day .leaflet-marker-icon svg{filter:contrast(1.4) drop-shadow(0 0 2px #fff)}
-.dragons{position:absolute;left:12px;bottom:160px;z-index:500;pointer-events:none;font:italic 18px 'IM Fell English',Georgia,serif;color:#5a3a1a;opacity:.8;transform:rotate(-8deg)}
+#radiobar{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 160px);z-index:660;white-space:nowrap;font:bold 17px Georgia,serif;color:#fff6e0;background:#7a1f12;border:2px solid #3b220e;border-radius:20px;padding:8px 14px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+#ohvstat{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:122px;z-index:650;white-space:nowrap;
+  font:17px 'IM Fell English',Georgia,serif;color:#3b220e;background:#f1e2bd;border:2px solid #7a1f12;border-radius:8px;padding:5px 10px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.dragons{position:absolute;left:6px;right:6px;top:8px;z-index:500;pointer-events:none;text-align:center;white-space:nowrap;font:italic min(27px,6.1vw)/1.1 'IM Fell English',Georgia,serif;color:#5a3a1a;text-shadow:0 0 4px #f4e4c1,0 0 8px #f4e4c1}
 .checkin{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 12px);transform:translateX(-50%) rotate(-4deg);z-index:600;
  width:96px;height:96px;padding:0;border:0;color:#fbe6c2;cursor:pointer;
  /* a red wax seal: lumpy edge, pressed inner ring, stamped lettering */
@@ -129,9 +132,30 @@ nav{gap:14px !important}
 #cibox input[type=file],.paperbox input[type=file]{color:#3b220e!important}
 #cibox .small,.paperbox .small{background:linear-gradient(#f4e6c3,#dcc596);color:#3b220e;border:1px solid #5a3a1a;box-shadow:0 2px 0 #8a6a3a;font-family:'IM Fell English',Georgia,serif;font-weight:normal;font-size:16px}
 #cibox .small.go,.paperbox .small.go{background:radial-gradient(circle at 40% 30%,#b0362a,#7a1a12);color:#f3d9b0;border-color:#4a0e08}
-.whobtn{position:absolute;top:12px;left:10px;z-index:600;font:18px 'IM Fell English',Georgia,serif;color:#3b220e;padding:8px 10px;
+.whobtn{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 24px);left:8px;z-index:600;font:18px 'IM Fell English',Georgia,serif;color:#3b220e;padding:8px 10px;
  background:rgba(236,218,178,.95);border:2px solid #5a3a1a;border-radius:6px;box-shadow:0 2px 6px rgba(60,30,0,.4)}
-.whopanel{display:none;position:absolute;top:60px;left:10px;z-index:650;width:min(88%,340px);max-height:80%;overflow:auto;
+.radiocard{max-height:90vh;overflow:auto;width:min(96vw,560px)}
+#radiobox p,#radiobox li{margin:8px 0;font-size:19px;font-family:"IM Fell English",Georgia,serif}
+#radiobox small{font-size:17px}
+#radiobox h4{margin:18px 0 6px;font-size:21px;color:#7a1f12;border-top:1px dashed #8a6a3a;padding-top:12px}
+#radiobox a{display:block;margin:8px 0;font-size:19px;color:#7a1f12;text-decoration:underline}
+.chtab{border-collapse:collapse;font-size:18px;margin:6px 0}.chtab td,.chtab th{border:1px solid #b89a63;padding:3px 12px;text-align:left}
+#rabody p{font-size:19px;font-family:"IM Fell English",Georgia,serif}
+#rabody small{font-size:17px}
+.rabtn small{font-size:16px;color:#5a3a1a}
+.raq{font-size:22px!important;font-weight:bold;color:#7a1f12;margin:6px 0 10px!important}
+.rabtn{display:block;width:100%;box-sizing:border-box;text-align:left;margin:8px 0;font:19px 'IM Fell English',Georgia,serif;padding:12px 14px;border-radius:10px;
+  border:2px solid #7a4e28;background:#fffaf0;color:#2a1a0e;text-decoration:none}
+.rabtn.go{background:#7a1f12;color:#fff6e0;border-color:#3b220e}.rabtn.back{text-align:center;background:transparent;border-style:dashed}
+.rapick{background:#fffaf0;border:3px double #7a1f12;border-radius:12px;padding:14px;text-align:center;margin:6px 0 10px}
+.ratl{width:100%;margin-top:10px;border-collapse:collapse;font-size:18px;text-align:left}
+.ratl td{color:#2a1a0e;padding:5px 4px;border-bottom:1px dashed #b89a63}.ratl td:last-child{text-align:right;font-weight:bold;white-space:nowrap}
+.ratl tr.tot td{border-top:2px solid #7a1f12;border-bottom:0;color:#7a1f12;font-weight:bold}
+.rak{font-size:18px;color:#7a4e28}.raplan{margin-top:8px;font-size:17px;color:#7a1f12}.ran{font-size:26px;font-weight:bold;color:#2a1a0e;margin:4px 0}.raw{font-size:17px;font-style:italic}
+.listen{float:right;margin:0 0 4px 8px;font:bold 16px Georgia,serif;color:#fff6e0;background:#7a1f12;border:0;border-radius:6px;padding:8px 10px}
+.listen.on{background:#3b220e}.listen:disabled{background:#9a8a70}
+.whopanel a{display:block;color:#7a1f12;margin-top:8px;font-size:18px;text-decoration:underline}
+.whopanel{display:none;position:absolute;bottom:calc(env(safe-area-inset-bottom) + 76px);left:8px;z-index:650;width:min(92%,360px);max-height:72%;overflow:auto;
  background:#f1e2bd;border:2px solid #5a3a1a;border-radius:6px;box-shadow:0 4px 14px rgba(60,30,0,.5);font-family:'IM Fell English',Georgia,serif;color:#3b220e}
 .whopanel.on{display:block}
 .whopanel h4{margin:0;padding:9px 12px;font-size:20px;border-bottom:1px solid #b89a63}
@@ -287,6 +311,61 @@ nav{gap:14px !important}
 #nearbox b{color:#7a1f12;font-size:22px}
 #nearbox .nx{position:absolute;right:8px;top:2px;font-size:22px;color:#7a1f12;padding:4px}
 @keyframes nearpulse{0%,100%{box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 0 0 rgba(176,141,60,.0)}50%{box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 0 10px rgba(176,141,60,.45)}}
+
+/* Adventure: icons only on the tabs so all five fit */
+.adv .tab .tl{display:none}
+.adv .tab{font-size:24px;padding:6px 2px}
+/* ---- Retro radio ---- */
+.radiopane{background:#2a1a0e}
+.rscroll{flex:1;overflow-y:auto;padding:12px 10px 40px;-webkit-overflow-scrolling:touch}
+.rset{background:repeating-linear-gradient(95deg,#6b4423 0 6px,#5e3b1e 6px 9px,#74492a 9px 15px);border-radius:22px;padding:14px 12px 16px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -6px 12px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.6);border:3px solid #3a2410}
+.rbrand{text-align:center;font:bold 15px Georgia,serif;letter-spacing:3px;color:#e9c97a;text-shadow:0 1px 0 #000;margin-bottom:8px}
+.rbrand span{font-weight:normal;font-style:italic;letter-spacing:1px}
+.rdial{position:relative;height:84px;border-radius:12px;overflow:hidden;border:4px solid #c9a24a;
+  background:radial-gradient(ellipse at 50% 120%,#ffd77a 0%,#f4dfa8 45%,#e6cc8c 100%);box-shadow:inset 0 0 14px rgba(120,70,0,.55),0 0 10px rgba(255,190,80,.35)}
+.rscale{position:absolute;inset:0}
+.rscale .tk{position:absolute;bottom:10px;width:2px;height:16px;background:#3b220e}
+.rscale .tk.s{height:9px;width:1px}
+.rscale .lb{position:absolute;bottom:30px;transform:translateX(-50%);font:bold 14px Georgia,serif;color:#3b220e}
+.rscale .bn{position:absolute;top:5px;left:8px;font:bold italic 13px Georgia,serif;color:#7a1f12}
+.rscale .st{position:absolute;bottom:4px;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:#a3201a}
+.rneedle{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#c0161b;box-shadow:0 0 6px #ff5040;left:50%;transition:left .45s cubic-bezier(.3,1.4,.5,1)}
+.rmid{display:flex;gap:10px;align-items:center;margin:12px 0}
+.rread{flex:1;min-width:0;background:#120c06;border-radius:10px;padding:8px 10px;border:2px solid #000;box-shadow:inset 0 0 12px #000}
+.rfreq .ru{font-size:17px}
+.rfreq{font:bold 32px 'Courier New',monospace;color:#ffb347;text-shadow:0 0 8px #ff8c00,0 0 2px #ffcf80;white-space:nowrap;overflow:hidden}
+.rinfo{font:15px/1.3 'Courier New',monospace;color:#f5d39a;min-height:40px}
+.rmeter{width:120px;flex:0 0 120px;background:#f4e4b8;border-radius:10px;border:3px solid #c9a24a;box-shadow:inset 0 0 8px rgba(0,0,0,.4)}
+#rmneedle{transition:transform .35s}
+.rkeys{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.rkeys button{font:bold 14px/1.05 Georgia,serif;color:#2a1a0e;padding:12px 2px;border-radius:6px 6px 10px 10px;border:2px solid #2a1a0e;
+  background:linear-gradient(#fff6dc,#e9d6a6);box-shadow:0 5px 0 #8f7440,0 6px 6px rgba(0,0,0,.5)}
+.rkeys button.on{transform:translateY(4px);box-shadow:0 1px 0 #8f7440;background:linear-gradient(#e9c97a,#d8b25a)}
+.rknobs{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.rknob{width:64px;height:64px;border-radius:50%;font-size:22px;color:#3b220e;border:3px solid #2a1a0e;
+  background:radial-gradient(circle at 35% 30%,#fff3c8,#d1a94e 45%,#8a6420 100%);box-shadow:0 4px 8px rgba(0,0,0,.6)}
+.rplay{flex:1;font:bold 20px Georgia,serif;letter-spacing:2px;color:#fff3d6;padding:16px 4px;border-radius:12px;border:3px solid #2a1a0e;
+  background:linear-gradient(#a3201a,#6e120e);box-shadow:0 4px 0 #3a0a06,0 6px 8px rgba(0,0,0,.5)}
+.rplay.on{background:linear-gradient(#3b220e,#1d1006)}
+.rplay:disabled{background:linear-gradient(#8a7a60,#5e5240);color:#d8cdb4}
+.rvol{display:flex;align-items:center;gap:10px;margin-top:12px;font:bold 13px Georgia,serif;letter-spacing:2px;color:#e9c97a}
+.rvol input{flex:1;accent-color:#c9a24a}
+.rwhere{margin-top:10px;text-align:center;font:italic 15px Georgia,serif;color:#e9c97a}
+.rcard{margin-top:14px;background:#f1e2bd;border-radius:12px;border:3px double #7a4e28;padding:10px 14px;color:#2a1a0e;
+  font-family:'IM Fell English',Georgia,serif;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.rcard h4{margin:4px 0 6px;font-size:22px;color:#7a1f12}
+.rcard p,.rcard li{font-size:19px;line-height:1.35;margin:7px 0}
+.rcard small{font-size:17px}
+.rcard a{display:block;margin:9px 0;font-size:19px;color:#7a1f12;text-decoration:underline}
+.rcard details{border-top:1px dashed #8a6a3a;padding:8px 0}
+.rcard summary{font-size:20px;font-weight:bold;cursor:pointer;color:#3b220e}
+.rinput{width:100%;box-sizing:border-box;font:19px Georgia,serif;padding:10px;border:2px solid #7a4e28;border-radius:8px;background:#fffaf0}
+.phout{margin-top:8px;font:bold 19px 'Courier New',monospace;color:#7a1f12;line-height:1.5}
+.qz{margin:10px 0}.qz b{display:block;font-size:19px;margin-bottom:6px}
+.qz button{display:block;width:100%;text-align:left;margin:5px 0;font:18px Georgia,serif;padding:9px 10px;border-radius:8px;border:2px solid #7a4e28;background:#fffaf0;color:#2a1a0e}
+.qz button.right{background:#cfe3b8;border-color:#3d6b1e}.qz button.wrong{background:#f0c4b8;border-color:#a3201a}
+.qz .why{font-size:17px;font-style:italic;margin-top:4px}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
@@ -312,10 +391,11 @@ nav{gap:14px !important}
   </div>
   <div id="gwrap" class="wrap">
   <div class="tabs">
-    <button class="tab on" onclick="goPane(0,'pager')">💬 Chat</button>
-    <button class="tab" onclick="goPane(1,'pager')">📷 Pics &amp; Vids</button>
-    <button class="tab" onclick="goPane(2,'pager')">📄 Files</button>
-    <button class="tab advonly" onclick="goPane(3,'pager')">🗺️ Map</button>
+    <button class="tab on" onclick="goPane(0,'pager')" aria-label="Chat">💬<span class="tl"> Chat</span></button>
+    <button class="tab" onclick="goPane(1,'pager')" aria-label="Pictures and videos">📷<span class="tl"> Pics &amp; Vids</span></button>
+    <button class="tab" onclick="goPane(2,'pager')" aria-label="Files">📄<span class="tl"> Files</span></button>
+    <button class="tab advonly" onclick="goPane(3,'pager')" aria-label="Map">🗺️<span class="tl"> Map</span></button>
+    <button class="tab advonly" onclick="goPane(4,'pager')" aria-label="Radio">📻<span class="tl"> Radio</span></button>
   </div>
   <div class="pager" id="pager">
     <div class="pane">
@@ -339,9 +419,26 @@ nav{gap:14px !important}
     <div class="pane advonly">
       <div class="treasure">
         <div id="tmap"></div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+          <filter id="oldmap" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+            <feColorMatrix in="SourceGraphic" type="matrix" result="o0" values="0.4537 0.6921 0.1701 0.0000 0.0000  0.3141 0.7174 0.1512 0.0000 0.0000  0.2448 0.4806 0.2179 0.0000 0.0000  0 0 0 1 0"/>
+            <feColorMatrix in="o0" type="matrix" result="o1" values="0.6459 0.3217 0.0324 0.0000 0.0000  0.0958 0.8718 0.0324 0.0000 0.0000  0.0958 0.3217 0.5824 0.0000 0.0000  0 0 0 1 0"/>
+            <feColorMatrix in="o1" type="matrix" result="o2" values="1.1200 0.0000 0.0000 0.0000 -0.0600  0.0000 1.1200 0.0000 0.0000 -0.0600  0.0000 0.0000 1.1200 0.0000 -0.0600  0 0 0 1 0"/>
+            <feColorMatrix in="o2" type="matrix" result="o3" values="0.9300 0.0000 0.0000 0.0000 0.0000  0.0000 0.9300 0.0000 0.0000 0.0000  0.0000 0.0000 0.9300 0.0000 0.0000  0 0 0 1 0"/>
+            <feColorMatrix in="o3" type="matrix" result="o4" values="1.0220 0.1065 -0.1285 0.0000 0.0000  -0.0178 0.9777 0.0401 0.0000 0.0000  0.1116 -0.0926 0.9809 0.0000 0.0000  0 0 0 1 0"/>
+            <feColorMatrix in="SourceGraphic" type="matrix" result="water" values="0 0 0 0 .40  0 0 0 0 .58  0 0 0 0 .56  -3.6 -.6 4.2 0 -.08"/>
+            <feComposite in="water" in2="o4" operator="over"/>
+          </filter>
+          <filter id="oldmapday" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+            <feColorMatrix in="SourceGraphic" type="matrix" result="o0" values="0.7268 0.3460 0.0850 0.0000 0.0000  0.1570 0.8587 0.0756 0.0000 0.0000  0.1224 0.2403 0.6090 0.0000 0.0000  0 0 0 1 0"/>
+            <feColorMatrix in="o0" type="matrix" result="o1" values="0.9213 0.0715 0.0072 0.0000 0.0000  0.0213 0.9715 0.0072 0.0000 0.0000  0.0213 0.0715 0.9072 0.0000 0.0000  0 0 0 1 0"/>
+            <feColorMatrix in="o1" type="matrix" result="o2" values="1.6000 0.0000 0.0000 0.0000 -0.3000  0.0000 1.6000 0.0000 0.0000 -0.3000  0.0000 0.0000 1.6000 0.0000 -0.3000  0 0 0 1 0"/>
+            <feColorMatrix in="o2" type="matrix" result="o3" values="0.9500 0.0000 0.0000 0.0000 0.0000  0.0000 0.9500 0.0000 0.0000 0.0000  0.0000 0.0000 0.9500 0.0000 0.0000  0 0 0 1 0"/>
+            <feColorMatrix in="SourceGraphic" type="matrix" result="water" values="0 0 0 0 .22  0 0 0 0 .45  0 0 0 0 .45  -3.6 -.6 4.2 0 -.08"/>
+            <feComposite in="water" in2="o3" operator="over"/>
+          </filter></defs></svg>
         <div class="parch"></div>
         <button class="daybtn" id="daybtn" onclick="toggleDay()">☀️ Bright</button>
-        <div class="cartouche">Gintz Bros<br><small>Adventures</small></div>
         <div class="compwrap" onclick="startCompass()"><svg class="compass" id="compass" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="44" fill="none" stroke="#5a3a1a" stroke-width="1.5"/>
           <circle cx="50" cy="50" r="38" fill="none" stroke="#5a3a1a" stroke-width=".7" stroke-dasharray="2 3"/>
@@ -355,7 +452,9 @@ nav{gap:14px !important}
           <circle cx="50" cy="50" r="4" fill="#b08d3c" stroke="#3b220e" stroke-width="1"/>
           <path d="M50 10 l-3 -6 l3 2 l3 -2 z" fill="#7a1f12"/>
         </svg><div class="comptip" id="comptip">Tap to see which way you face</div></div>
-        <div class="dragons">Here be adventures</div>
+        <div id="ohvstat"></div>
+        <button id="radiobar" onclick="stopRadio()"></button>
+        <div class="dragons">We're closer than we've ever been</div>
         <div id="nearbox" onclick="openNear()"></div>
         <div class="coords" id="coordsbox"><span class="cx" onclick="toggleCoords(false)">✕</span><div id="coords" onclick="startTracking(true)">📍 Tap to show where you are</div><div id="tcoords"></div></div>
         <button class="coordsbtn" id="coordsbtn" onclick="toggleCoords(true)">📍 Coordinates</button>
@@ -368,6 +467,8 @@ nav{gap:14px !important}
           <div class="exrow"><button class="whorow" onclick="toggleHistory()">📜 History here<small>What happened around here long ago</small></button><span class="info" onclick="openHow('hist')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="toggleOHV()">🏍️ <span id="ohvlbl">Show OHV trails</span><small>Trails open to dirt bikes and off-road vehicles, including riding areas like Hungry Valley</small></button><span class="info" onclick="openHow('ohv')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="saveArea()">📥 <span id="savelbl">Save this area for no service</span><small>Before a trip: keeps the map and trails you're looking at on your phone</small></button><span class="info" onclick="openHow('save')">ⓘ</span></div>
+          <div class="exrow"><button class="whorow" onclick="raOpen()">🎲 Random adventure<small>Answer a few questions and get a surprise place to go</small></button><span class="info" onclick="openHow('rand')">ⓘ</span></div>
+          <div class="exrow"><button class="whorow" onclick="openRadioPage()">📻 Radio<small>Stations near you, listen online, practice tuning a real radio, trail radio channels</small></button><span class="info" onclick="openHow('radio')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="toggleScores()">🏆 Treasure scores<small>Points for hiding and finding treasure</small></button><span class="info" onclick="openHow('scores')">ⓘ</span></div>
           <div class="exrow"><button class="whorow" onclick="openBury()">🪙 Bury a treasure<small>Hide a secret note or picture for the family to find</small></button><span class="info" onclick="openHow('bury')">ⓘ</span></div>
         </div>
@@ -375,6 +476,7 @@ nav{gap:14px !important}
 
         <div class="whopanel" id="histpanel"></div>
         <div class="whopanel" id="scorepanel"></div>
+        <div class="whopanel" id="radiopanel"></div>
         <div class="whopanel" id="findpanel">
           <h4>Find on the map</h4>
           <div style="padding:8px 10px;display:flex;gap:6px">
@@ -383,6 +485,89 @@ nav{gap:14px !important}
           </div>
           <div style="padding:0 12px 8px;font-size:13px;font-style:italic">Try a place name, or things like <b>OHV areas, plane wrecks, mines, ghost towns, hot springs, caves, petroglyphs, monuments, campgrounds</b> to search the area you're looking at.</div>
           <div id="findres"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pane advonly radiopane">
+      <div class="rscroll" id="rscroll">
+        <div class="rset">
+          <div class="rbrand">GINTZ BROS <span>· All-Band ·</span> 1958</div>
+          <div class="rdial" id="rdial">
+            <div class="rscale" id="rscale"></div>
+            <div class="rneedle" id="rneedle"></div>
+          </div>
+          <div class="rmid">
+            <div class="rread"><div class="rfreq" id="rfreq">— — —</div><div class="rinfo" id="rinfo">Pick a band</div></div>
+            <svg class="rmeter" viewBox="0 0 120 70" aria-hidden="true">
+              <path d="M10 60 A50 50 0 0 1 110 60" fill="none" stroke="#3b220e" stroke-width="2"/>
+              <path d="M78 15 A50 50 0 0 1 110 60" fill="none" stroke="#a3201a" stroke-width="5"/>
+              <text x="12" y="68" font-size="9" fill="#3b220e">S1</text><text x="54" y="16" font-size="9" fill="#3b220e">S5</text><text x="98" y="68" font-size="9" fill="#a3201a">+</text>
+              <text x="44" y="50" font-size="10" font-weight="bold" fill="#3b220e">SIGNAL</text>
+              <line id="rmneedle" x1="60" y1="60" x2="60" y2="14" stroke="#111" stroke-width="2" transform="rotate(-60 60 60)"/>
+              <circle cx="60" cy="60" r="4" fill="#3b220e"/>
+            </svg>
+          </div>
+          <div class="rkeys" id="rkeys">
+            <button data-b="FM">FM</button><button data-b="AM">AM</button><button data-b="HAM">HAM</button>
+            <button data-b="GMRS">FRS/<br>GMRS</button><button data-b="CB">CB</button><button data-b="WX">WX</button>
+          </div>
+          <div class="rknobs">
+            <button class="rknob" onclick="rTune(-1)" aria-label="Tune down">◀</button>
+            <button class="rplay" id="rplay" onclick="rPlay()">▶ LISTEN</button>
+            <button class="rknob" onclick="rTune(1)" aria-label="Tune up">▶</button>
+          </div>
+          <div class="rvol">VOLUME <input type="range" min="0" max="1" step="0.05" value="0.8" id="rvolume" oninput="radioAudio && (radioAudio.volume = this.value)"></div>
+          <div class="rwhere" id="rwhere">📍 Stations for your location</div>
+        </div>
+
+        <div class="rcard">
+          <h4>🎧 Listen online</h4>
+          <p>People leave radios running and stream them. Just press play. Works anywhere with service.</p>
+          <a href="https://www.broadcastify.com/listen/coid/1/amateur" target="_blank" rel="noopener">▶ Ham radio feeds (Broadcastify)</a>
+          <a href="https://www.broadcastify.com/listen/" target="_blank" rel="noopener">▶ Fire, police, GMRS, CalFire &amp; more by county</a>
+          <p><small>On Broadcastify pick <b>California</b>, then your county. Look for feeds named "GMRS" or "Amateur."</small></p>
+        </div>
+
+        <div class="rcard">
+          <h4>🎛️ Practice on a real radio online</h4>
+          <p>Real radios on the internet that <b>you</b> tune from your phone. Best way to learn before buying a radio.</p>
+          <a href="https://sdrutah.org/" target="_blank" rel="noopener">🎛️ SDR Utah (closest; ham bands + 2 meters)</a>
+          <a href="http://kiwisdr.com/public/" target="_blank" rel="noopener">🌎 KiwiSDR map (pick one in California)</a>
+          <a href="http://websdr.org/" target="_blank" rel="noopener">📋 WebSDR list (all over the world)</a>
+          <ol>
+            <li>You'll see a <b>waterfall</b>: a scrolling picture of the airwaves. Bright streaks are people talking.</li>
+            <li><b>First test:</b> type <b>10000</b> kHz, pick <b>AM</b>. That's <b>WWV</b>, the government time clock: ticks and a voice saying the time.</li>
+            <li><b>Hear hams:</b> <b>LSB</b> at <b>7150–7300 kHz</b> (40 meters), best evenings. <b>USB</b> at <b>14150–14350 kHz</b> (20 meters), best daytime.</li>
+            <li>Tap a bright streak to tune to it. Voices sound like ducks? Nudge the tuning, or switch LSB/USB.</li>
+            <li><b>Local FM:</b> if the radio has 2 meters, pick <b>FM</b> and try <b>146.520 MHz</b>, the national calling channel.</li>
+          </ol>
+        </div>
+
+        <div class="rcard">
+          <h4>🎓 Ham Radio School</h4>
+          <p>Tap a lesson to open it.</p>
+          <details><summary>1. What is ham radio?</summary><p>Amateur ("ham") radio is a licensed hobby. Hams talk across town through mountaintop <b>repeaters</b>, across the world by bouncing signals off the sky, and they help out when phones go down in fires and earthquakes. Anyone can listen. To talk, you need a license.</p></details>
+          <details><summary>2. Getting your license</summary><p>The first license is <b>Technician</b>: a <b>35-question multiple-choice test</b>, no Morse code. Volunteer hams give the test, often on a Saturday at a club or online. Free practice tests are online. Pass it and the FCC gives you your own <b>call sign</b>. The next license, <b>General</b>, opens the long-distance bands.</p></details>
+          <details><summary>3. Call signs</summary><p>Every ham has a call sign like <b>K6ABC</b> or <b>W6XYZ</b>. You say it when you start, at least every 10 minutes, and when you finish. That's how everyone knows who's on the air.</p></details>
+          <details><summary>4. The phonetic alphabet</summary><p>Letters get mixed up on the radio (B, D, E, P, T all sound alike), so hams spell with words: <b>A</b>lfa, <b>B</b>ravo, <b>C</b>harlie… Try your name:</p>
+            <input id="phin" class="rinput" placeholder="Type a name or call sign" oninput="phonetic()"><div id="phout" class="phout"></div></details>
+          <details><summary>5. Bands: near vs. far</summary><p><b>2 meters</b> (144–148 MHz) and <b>70 cm</b> (420–450 MHz): local talk, mostly <b>FM</b> through repeaters. Handheld radios live here; this is where a Technician starts.</p><p><b>40 meters</b> (7 MHz) and <b>20 meters</b> (14 MHz): long distance, using <b>SSB</b> (single sideband). Below 10 MHz hams use <b>LSB</b>, above it <b>USB</b>. 40 is best at night, 20 in the day.</p></details>
+          <details><summary>6. How repeaters work</summary><p>A repeater sits up high and <b>listens on one frequency and repeats on another</b>, so a little handheld can reach a whole valley. The difference is the <b>offset</b> (usually 0.6 MHz on 2 meters, 5 MHz on 70 cm). Many need a <b>tone</b> (called PL or CTCSS) to open them. Just listening? Set your radio to the repeater's output frequency and you'll hear everyone.</p></details>
+          <details><summary>7. How a conversation goes</summary><p><b>Listen first</b> to make sure nobody's using it. Then: <i>"This is K6ABC, listening."</i> Someone answers: <i>"K6ABC, this is W6XYZ."</i> You trade names, where you are, and how well you hear each other. When you're done: <i>"73, this is K6ABC, clear."</i></p></details>
+          <details><summary>8. Ham lingo</summary><p><b>73</b> = best regards · <b>CQ</b> = calling anyone · <b>QTH</b> = location · <b>QSL</b> = I confirm · <b>QRZ</b> = who's calling? · <b>Copy</b> = I heard you · <b>Over</b> = your turn · <b>Simplex</b> = radio to radio, no repeater · <b>Net</b> = scheduled on-air meeting · <b>DX</b> = long distance · <b>Elmer</b> = a ham who mentors new ones.</p></details>
+          <details><summary>9. Nets, Field Day &amp; emergencies</summary><p><b>Nets</b> are on-air meetings at set times; a "net control" calls for check-ins one by one. Great for beginners to listen to. <b>Field Day</b> (a weekend every June) is when clubs set up radios outdoors on emergency power; visitors are welcome. Groups like <b>ARES</b> train hams to help in disasters.</p></details>
+          <details><summary>🧠 Quick quiz</summary><div id="rquiz"></div></details>
+        </div>
+
+        <div class="rcard">
+          <h4>🗣️ Trail radio channels</h4>
+          <p><b>CB</b> (no license): <b>channel 9</b> = emergencies, <b>channel 19</b> = highway &amp; truckers.</p>
+          <p><b>FRS/GMRS</b> walkie-talkies share 22 channels. FRS needs no license. GMRS (stronger radios) needs an FCC license to talk, no test. Pick a channel with your group before the ride. Tap <b>FRS/GMRS</b> or <b>CB</b> on the radio above to flip through the channels.</p>
+        </div>
+
+        <div class="rcard">
+          <h4>✅ Staying legal</h4>
+          <p>Listening to everything here is fine. Don't use anything heard on police channels to help a crime, and keep scanners at home, since some places restrict them in cars. To <b>talk</b> on ham you need a ham license; on GMRS, a GMRS license.</p>
         </div>
       </div>
     </div>
@@ -610,6 +795,13 @@ nav{gap:14px !important}
   </div>
 </div>
 
+<div class="modal paperbox" id="rabox">
+  <div class="card" style="max-height:90vh;overflow:auto">
+    <h3>🎲 Random adventure</h3>
+    <div id="rabody" class="howbody"></div>
+    <button class="small" onclick="raClose()">Close</button>
+  </div>
+</div>
 <div class="modal paperbox" id="howbox">
   <div class="card" style="max-height:88vh;overflow:auto">
     <h3 id="howtitle">How to</h3>
@@ -669,7 +861,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-20zg';
+const APP_VERSION = '2026-12-20zr';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -736,7 +928,7 @@ const store = {
   if (!t) return;
   const exp = Date.now() + ((+h.get('expires_in') || 3600) - 60) * 1000;
   store.set('tok', JSON.stringify({ token: t, tokenExp: exp }));
-  store.set('signedIn', '1'); store.set('alertsSaved', '');
+  store.set('signedIn', '1'); store.set('alertsSaved', ''); store.set('myEmail', '');
   history.replaceState(null, '', location.pathname);
 })();
 try { const t = JSON.parse(store.get('tok') || 'null'); if (t && Date.now() < t.tokenExp) { token = t.token; tokenExp = t.tokenExp; } } catch(e){}
@@ -748,7 +940,7 @@ function gsiReady(){
       token = r.access_token; tokenExp = Date.now() + (r.expires_in - 60) * 1000;
       store.set('tok', JSON.stringify({ token, tokenExp }));
       shareToken();
-      store.set('signedIn', '1');
+      store.set('signedIn', '1'); rememberEmail();
       showMenu(); setTimeout(checkUnread, 500);
       pending && pending.resolve(token); pending = null;
     }
@@ -780,11 +972,19 @@ function drivePreview(id){
     style="flex:1;width:100%;border:0;background:#000"></iframe>`;
 }
 
+// Remember which Google account this phone uses, so renewing the sign-in picks it automatically
+// instead of asking "choose an account" (that list shows up when a phone has more than one Google account)
+function rememberEmail(){
+  fetch(API + '/about?fields=user(emailAddress)', { headers: { Authorization: 'Bearer ' + token } })
+    .then(r => r.json()).then(j => { if (j.user && j.user.emailAddress) store.set('myEmail', j.user.emailAddress); }).catch(() => {});
+}
+if (token && !store.get('myEmail')) rememberEmail();
 function getToken(force){
   if (token && Date.now() < tokenExp) return Promise.resolve(token);
   return new Promise((resolve, reject) => {
     pending = { resolve, reject };
-    tokenClient.requestAccessToken({ prompt: force ? 'consent' : '' });
+    const hint = store.get('myEmail');
+    tokenClient.requestAccessToken(hint ? { prompt: force ? 'consent' : '', hint } : { prompt: force ? 'consent' : '' });
   });
 }
 
@@ -1363,7 +1563,7 @@ async function startCompass(){
 }
 // "Who's where": everyone's latest check-in; tap a name to fly there and highlight it
 let latestBy = [], foundMark = null;
-const PANELS = ['explpanel', 'whopanel', 'findpanel', 'histpanel', 'scorepanel'];
+const PANELS = ['explpanel', 'whopanel', 'findpanel', 'histpanel', 'scorepanel', 'radiopanel'];
 function onlyPanel(id){ PANELS.forEach(x => { if (x !== id) $(x).classList.remove('on'); }); const on = $(id).classList.toggle('on'); syncExplore(); return on; }
 // while any list is open, the Explore button turns into a big "✕ Close"
 function syncExplore(){ const open = PANELS.some(x => $(x).classList.contains('on')); $('explbtn').textContent = open ? '✕ Close' : '🧭 Explore'; }
@@ -1415,20 +1615,39 @@ const OSM_OHV = /^(yes|designated|permissive)$/;
 function osmTrails(){
   osmLayer = L.layerGroup();
   osmLayer.on('add', () => { tmap.on('moveend', osmSoon); osmSoon(); });
-  osmLayer.on('remove', () => tmap.off('moveend', osmSoon));
+  osmLayer.on('remove', () => { tmap.off('moveend', osmSoon); ohvSay(''); });
   return osmLayer;
 }
 function osmSoon(){ clearTimeout(osmTimer); osmTimer = setTimeout(loadOsmTrails, 700); }
-const osmQuery = b => `[out:json][timeout:25];(way["highway"="track"](${b});way["highway"~"path|footway|bridleway|unclassified"]["motorcycle"~"yes|designated|permissive"](${b});way["highway"]["atv"~"yes|designated|permissive"](${b});way["highway"]["motor_vehicle"~"yes|designated|permissive"]["highway"~"path|track"](${b});way["highway"]["ohv"~"yes|designated"](${b}););out geom 4000;`;
+const osmQuery = b => `[out:json][timeout:30];way["highway"~"^(track|path|bridleway|unclassified)$"](${b});out geom 5000;`;
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+async function overpass(ql){
+  for (const u of OVERPASS) {
+    try { const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(ql) }); if (r.ok) return await r.json(); } catch(e){}
+  }
+  throw new Error('trail servers busy');
+}
+function ohvSay(t){ const el = $('ohvstat'); if (!el) return; el.textContent = t; el.style.display = t ? 'block' : 'none'; }
 function drawOsm(data){
   osmLayer.clearLayers();
   (data.elements || []).forEach(w => {
     if (!w.geometry) return;
-    const t = w.tags || {}, ohv = OSM_OHV.test(t.motorcycle || '') || OSM_OHV.test(t.atv || '') || OSM_OHV.test(t.ohv || '') || (t.highway !== 'track' && OSM_OHV.test(t.motor_vehicle || ''));
+    const t = w.tags || {};
+    if (/^(no|private)$/.test(t.access || '') && !t.motorcycle && !t.atv) return;
+    if (t.highway === 'unclassified' && !/unpaved|dirt|gravel|ground|sand|earth|compacted/.test(t.surface || '')) return;
+    const noMotor = /^no$/.test(t.motor_vehicle || '') && !OSM_OHV.test(t.motorcycle || '');
+    const ohv = !noMotor && (OSM_OHV.test(t.motorcycle || '') || OSM_OHV.test(t.atv || '') || OSM_OHV.test(t.ohv || '') || OSM_OHV.test(t.motor_vehicle || '') || /^\d/.test(t.width || '') && t.highway === 'path' && OSM_OHV.test(t.motorcar || ''));
+    if (!ohv && t.highway !== 'track' && t.highway !== 'unclassified' && (noMotor || /^(designated|yes)$/.test(t.foot || '') || /^(designated|yes)$/.test(t.bicycle || '') || t.highway === 'bridleway')) {
+      // hiking / horse / bike trail: thin dotted line so you know it's there, but not for riding
+      L.polyline(w.geometry.map(g => [g.lat, g.lon]), { pane: 'ohv', color: '#6b5a3a', weight: 1.5, opacity: .55, dashArray: '1 5' })
+        .bindPopup(`<b>${(t.name || 'Trail').replace(/[<>&]/g, '')}</b><br>Hiking/horse trail · probably no motor vehicles`).addTo(osmLayer);
+      return;
+    }
     const line = L.polyline(w.geometry.map(g => [g.lat, g.lon]), ohv
       ? { pane: 'ohv', color: '#b3121b', weight: 4, opacity: .9 }
+      : t.highway === 'path' ? { pane: 'ohv', color: '#b3121b', weight: 2.5, opacity: .75, dashArray: '2 5' }
       : { pane: 'ohv', color: '#5a3a1a', weight: 3, opacity: .75, dashArray: '7 5' });
-    const what = ohv ? 'OHV trail' : 'Dirt track';
+    const what = ohv ? 'OHV trail' : t.highway === 'path' ? 'Trail (not marked for vehicles)' : 'Dirt road / track';
     const who = [OSM_OHV.test(t.motorcycle || '') && 'motorcycles', OSM_OHV.test(t.atv || '') && 'ATVs'].filter(Boolean).join(', ');
     line.bindPopup(`<b>${(t.name || t.ref || what).replace(/[<>&]/g, '')}</b><br>${what}${who ? ' · open to ' + who : ''}${t.surface ? '<br>Surface: ' + t.surface : ''}<br><small>From OpenStreetMap. Check posted signs.</small>`);
     line.addTo(osmLayer);
@@ -1436,20 +1655,23 @@ function drawOsm(data){
 }
 async function loadOsmTrails(){
   if (!osmLayer || !tmap.hasLayer(osmLayer)) return;
-  if (tmap.getZoom() < 12) { osmLayer.clearLayers(); osmLast = ''; return; }
+  if (tmap.getZoom() < 12) { osmLayer.clearLayers(); osmLast = ''; ohvSay('🏍️ Zoom in closer to see riding trails'); return; }
   const b = tmap.getBounds().pad(.2), key = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(v => v.toFixed(3)).join(',');
   if (key === osmLast) return;
   // with no service, use any trails saved with "Save this area" that cover this spot
   if (!navigator.onLine) {
     const saved = jget('osmSaved', []), c = tmap.getCenter();
     const hit = saved.find(a => c.lat > a.s && c.lat < a.n && c.lng > a.w && c.lng < a.e);
-    if (hit) { try { const r = await (await caches.open('gb-tiles')).match('/osm-trails/' + hit.k); if (r) { drawOsm(await r.json()); osmLast = key; } } catch(e){} }
+    if (hit) { try { const r = await (await caches.open('gb-tiles')).match('/osm-trails/' + hit.k); if (r) { drawOsm(await r.json()); osmLast = key; ohvSay(''); } } catch(e){} }
+    else ohvSay('🏍️ No service. Trails only show here if you saved this area.');
     return;
   }
+  ohvSay('🏍️ Loading trails…');
   try {
-    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(osmQuery(key)) });
-    const data = await r.json(); osmLast = key; drawOsm(data);
-  } catch(e){}
+    const data = await overpass(osmQuery(key)); osmLast = key; drawOsm(data);
+    const n = osmLayer.getLayers().length;
+    ohvSay(n ? '' : '🏍️ No trails mapped right here');
+  } catch(e){ ohvSay('🏍️ Trail map is busy. Move the map a little to try again.'); }
 }
 function toggleOHV(restore){
   if (!ohvLayer) {
@@ -1498,12 +1720,151 @@ async function saveArea(){
   try {
     lbl.textContent = 'Saving trails…';
     const k = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].map(v => v.toFixed(3)).join(',');
-    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(osmQuery(k)) });
-    if (r.ok) { await cache.put('/osm-trails/' + k, new Response(await r.text(), { headers: { 'Content-Type': 'application/json' } }));
+    const data = await overpass(osmQuery(k));
+    { await cache.put('/osm-trails/' + k, new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } }));
       const saved = jget('osmSaved', []); saved.push({ k, s: b.getSouth(), w: b.getWest(), n: b.getNorth(), e: b.getEast() }); jset('osmSaved', saved); }
   } catch(e){}
   saving = false; lbl.textContent = '✓ Saved! Tap to save another area';
   const areas = jget('savedAreas', []); areas.push({ at: Date.now(), c: tmap.getCenter(), z: z0 }); jset('savedAreas', areas);
+}
+// 📻 Radio stations: FCC transmitter list (via the government's HIFLD open data). How far a station reaches
+// is a rough guess from its FCC class; mountains can block it, high spots can hear farther.
+const HIFLD = 'https://maps.nccs.nasa.gov/mapping/rest/services/hifld_open/communications/FeatureServer/';
+const FM_KM = { A: 28, B1: 44, B: 52, C3: 39, C2: 52, C1: 72, C0: 83, C: 92, D: 10, L1: 6, L2: 5 };
+const AM_KM = { A: 160, B: 100, C: 40, D: 60 };
+let radioLayer = null;
+// Ham repeaters from HearHam.live (free to use in apps). The whole list is ~3.6 MB, so it's downloaded
+// once and kept on the phone for a month; then it works with no service too.
+async function hamList(){
+  const cache = await caches.open('gb-radio'), key = '/hearham-repeaters';
+  let hit = await cache.match(key);
+  const age = hit ? Date.now() - +(hit.headers.get('x-saved') || 0) : 1e15;
+  if (!hit || (age > 30 * 864e5 && navigator.onLine)) {
+    try {
+      const r = await fetch('https://hearham.com/api/repeaters/v1');
+      if (r.ok) { const txt = await r.text(); await cache.put(key, new Response(txt, { headers: { 'Content-Type': 'application/json', 'x-saved': String(Date.now()) } })); return JSON.parse(txt); }
+    } catch(e){ if (!hit) throw e; }
+  }
+  return hit.json();
+}
+async function radioQuery(layer, c, km){
+  const u = HIFLD + layer + '/query?' + new URLSearchParams({ geometry: `${c.lng},${c.lat}`, geometryType: 'esriGeometryPoint', inSR: '4326',
+    spatialRel: 'esriSpatialRelIntersects', distance: km, units: 'esriSRUnit_Kilometer', outFields: 'callsign,frequency,service,class,status,city,state,latdd,londd',
+    returnGeometry: 'false', resultRecordCount: '3000', f: 'json' });
+  const j = await (await fetch(u)).json();
+  if (j.error) throw new Error(j.error.message || 'radio list error');
+  return (j.features || []).map(f => f.attributes);
+}
+// ▶ Listen: find the station's internet stream in Radio Browser (free, community-run list of radio streams)
+const RB = ['https://de1.api.radio-browser.info', 'https://nl1.api.radio-browser.info', 'https://at1.api.radio-browser.info', 'https://de2.api.radio-browser.info'];
+const ST_NAME = { CA: 'California', AZ: 'Arizona', NV: 'Nevada', OR: 'Oregon', UT: 'Utah', NM: 'New Mexico', TX: 'Texas', WA: 'Washington', ID: 'Idaho', CO: 'Colorado' };
+async function rbSearch(params){
+  const q = new URLSearchParams({ countrycode: 'US', hidebroken: 'true', order: 'clickcount', reverse: 'true', limit: '25', ...params });
+  for (const host of RB) { try { const r = await fetch(`${host}/json/stations/search?${q}`); if (r.ok) return await r.json(); } catch(e){} }
+  throw new Error('stream list busy');
+}
+async function findStream(x){
+  const call = String(x.call || '').toUpperCase().replace(/-(FM|AM|LP|LD|D\d*)$/, '').replace(/-FM\d*$/, '');
+  const freq = x.band === 'FM' ? x.f.toFixed(1) : String(Math.round(x.f));
+  const ok = s => s.url_resolved && /^https:/i.test(s.url_resolved) && +s.lastcheckok === 1;
+  const callHit = s => (s.name + ' ' + s.tags + ' ' + s.homepage).toUpperCase().includes(call);
+  let list = await rbSearch({ name: call });
+  let best = list.filter(ok).find(callHit) || list.filter(ok)[0];
+  if (!best) {   // no call letters in the name: look for the dial number in the same state
+    list = await rbSearch({ name: freq, ...(ST_NAME[x.st] ? { state: ST_NAME[x.st] } : {}) });
+    best = list.filter(ok).find(callHit) || list.filter(ok).find(s => (s.name + s.tags).includes(freq));
+  }
+  return best;
+}
+let radioAudio = null;
+async function listenTo(x, btn){
+  if (btn.classList.contains('on')) { stopRadio(); return; }
+  stopRadio(); btn.textContent = '…';
+  let st = null; try { st = await findStream(x); } catch(e){}
+  if (!st) { btn.textContent = 'No stream'; btn.disabled = true; return; }
+  radioAudio = new Audio(st.url_resolved);
+  radioAudio.play().then(() => {
+    btn.textContent = '■ Stop'; btn.classList.add('on');
+    const bar = $('radiobar'); bar.textContent = `📻 ${x.band === 'FM' ? x.f.toFixed(1) : Math.round(x.f)} ${x.band} ${x.call} · ■ Stop`; bar.style.display = 'block';
+    if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: st.name, artist: `${x.band === 'FM' ? x.f.toFixed(1) : Math.round(x.f)} ${x.band} · ${x.call}` });
+  }).catch(() => { btn.textContent = "Won't play"; btn.disabled = true; radioAudio = null; });
+}
+function stopRadio(){
+  if (radioAudio) { radioAudio.pause(); radioAudio.src = ''; radioAudio = null; }
+  $('radiobar').style.display = 'none';
+  if (typeof rPlaying !== 'undefined') { rPlaying = null; clearInterval(rJit); if (rBand) rShow(); }
+  document.querySelectorAll('.listen.on').forEach(b => { b.classList.remove('on'); b.textContent = '▶ Listen'; });
+}
+// FM/AM stations and ham repeaters near a spot (used by the map list and the radio tab)
+async function nearStations(c){
+  let fm = [], am = [], failed = false, ham = [], hamFailed = false;
+  await Promise.all([
+    Promise.all([radioQuery(4, c, 160), radioQuery(0, c, 260)]).then(([a, b]) => { fm = a; am = b; }).catch(() => { failed = true; }),
+    hamList().then(all => {
+      ham = (all || []).filter(x => +x.operational === 1 && x.latitude).map(x => ({ ...x, km: meters(c, { lat: +x.latitude, lng: +x.longitude }) / 1000 }))
+        .filter(x => x.km <= 60).sort((a, b) => a.km - b.km).slice(0, 30);
+    }).catch(() => { hamFailed = true; })
+  ]);
+  const seen = {}, list = [];
+  const add = (r, band) => {
+    if (r.status && !/^LIC/i.test(r.status)) return;
+    const key = (r.callsign || '') + band; if (seen[key]) return;
+    const cls = String(r.class || '').toUpperCase().trim();
+    const reach = band === 'FM' ? (r.service === 'FX' ? 13 : r.service === 'FL' ? 6 : FM_KM[cls] || 40) : (AM_KM[cls] || 60);
+    const at = { lat: +r.latdd, lng: +r.londd }; if (!at.lat) return;
+    const km = meters(c, at) / 1000;
+    if (km > reach * 1.6) return;
+    seen[key] = 1;
+    list.push({ band, call: r.callsign, f: parseFloat(r.frequency), st: r.state, city: [r.city, r.state].filter(Boolean).join(', '), km, at,
+      odds: km <= reach ? 'Good' : 'Maybe', small: r.service === 'FX' ? ' (relay)' : r.service === 'FL' ? ' (low power)' : '' });
+  };
+  fm.forEach(r => add(r, 'FM')); am.forEach(r => add(r, 'AM'));
+  list.sort((a, b) => a.band.localeCompare(b.band) * -1 || a.f - b.f);   // FM first, then AM, by dial
+  return { list, ham, failed, hamFailed };
+}
+async function showRadio(){
+  const p = $('radiopanel'); onlyPanel('radiopanel');
+  if (!p.classList.contains('on')) return;
+  const c = tmap.getCenter();
+  p.innerHTML = '<h4>📻 Radio you can hear here</h4><div class="whorow">Looking up stations…</div>';
+  if (!radioLayer) radioLayer = L.layerGroup().addTo(tmap); radioLayer.clearLayers();
+  const ring = L.circleMarker(c, { radius: 8, color: '#7a1f12', weight: 3, fillOpacity: 0 }).addTo(radioLayer);
+  const { list, ham, failed, hamFailed } = await nearStations(c);
+  const safe = t => String(t || '').replace(/[<>&]/g, '');
+  let h = `<h4>📻 Radio you can hear here</h4><div class="whorow"><small>Where the map is centered (red circle). Move the map and tap again for somewhere else. <b>Good</b> = inside the station's normal range. <b>Maybe</b> = near the edge. Hills can block it; high spots hear farther.</small></div>`;
+  if (failed) h += '<div class="whorow">Couldn\'t reach the station list right now (it needs service). Try again in a bit.</div>';
+  ['FM', 'AM'].forEach(band => {
+    const rows = list.filter(x => x.band === band);
+    if (!rows.length && !failed) { h += `<div class="whorow"><b>${band}:</b> none found near here</div>`; return; }
+    if (rows.length) h += `<div class="whorow" style="background:rgba(122,31,18,.12)"><b>${band} stations (${rows.length})</b></div>`;
+    rows.forEach((x, i) => h += `<div class="whorow tapme" data-i="${list.indexOf(x)}"><button class="listen" data-l="${list.indexOf(x)}">▶ Listen</button><b>${band === 'FM' ? x.f.toFixed(1) : Math.round(x.f)} ${band} · ${safe(x.call)}${x.small}</b><small>${x.odds === 'Good' ? '✓ Good' : '~ Maybe'} · ${safe(x.city)} · ${Math.round(x.km / 1.609)} mi away · tap to see the tower</small></div>`);
+  });
+  h += `<div class="whorow" style="background:rgba(122,31,18,.12)"><b>📶 Ham radio repeaters (${ham.length}) · listen only</b></div><div class="whorow"><small>Legal for anyone to listen to; you only need a license to talk. Set your radio to the frequency. If it has a "tone squelch" setting, leave it off to hear everything. Closest first.</small></div>`;
+  if (hamFailed) h += '<div class="whorow">Couldn\'t load the repeater list (the first time needs service).</div>';
+  else if (!ham.length) h += '<div class="whorow">None listed within about 40 miles.</div>';
+  ham.forEach(x => {
+    const mhz = (+x.frequency / 1e6).toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+    h += `<div class="whorow tapme" data-ham="${x.id}"><b>${mhz} MHz · ${safe(x.callsign)}</b><small>${safe(x.mode || 'FM')} · ${safe(x.city)} · ${Math.round(x.km / 1.609)} mi away${x.restriction ? ' · ' + safe(x.restriction) : ''}</small></div>`;
+  });
+  h += `<div class="whorow" style="background:rgba(122,31,18,.12)"><b>🚨 Fire, police &amp; emergency</b></div><div class="whorow"><small>There's no free list of these frequencies that the app is allowed to pull in. Two good ways to listen at home:</small>
+    <a href="https://www.broadcastify.com/listen/" target="_blank" rel="noopener"><b>▶ Listen live online (Broadcastify)</b></a><small>Free live audio from scanners, by county. No radio needed.</small>
+    <a href="https://www.radioreference.com/db/browse/" target="_blank" rel="noopener"><b>📋 Look up the frequencies (RadioReference)</b></a><small>Pick California, then your county, to program a scanner. Many police channels around LA are now scrambled and can't be heard; fire and others often still can.</small></div>`;
+  h += `<div class="whorow" style="background:rgba(122,31,18,.12)"><b>⛈️ NOAA Weather Radio</b></div><div class="whorow"><small>Needs a weather radio (or a scanner/radio with the weather band). It plays nonstop weather and warnings from the Weather Service. Try each channel; the one that comes in clear is yours. Usually reaches about 40 miles on flat ground.</small><b>162.400 · 162.425 · 162.450 · 162.475 · 162.500 · 162.525 · 162.550</b></div>`;
+  p.innerHTML = h;
+  p.querySelectorAll('[data-l]').forEach(b => b.onclick = ev => { ev.stopPropagation(); listenTo(list[+b.dataset.l], b); });
+  p.querySelectorAll('[data-ham]').forEach(el => el.onclick = () => {
+    const x = ham.find(r => String(r.id) === el.dataset.ham); closePanels(); if (!x) return;
+    const at = { lat: +x.latitude, lng: +x.longitude };
+    const m = L.marker(at, { icon: L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 28], html: '<div style="font-size:26px">📶</div>' }) }).addTo(radioLayer);
+    m.bindPopup(`<b>${(+x.frequency / 1e6).toFixed(3)} MHz · ${safe(x.callsign)}</b><br>Ham repeater · ${safe(x.city)}<br>Listen only<br><small>From HearHam.live</small>`).openPopup();
+    tmap.fitBounds(L.latLngBounds([c, at]).pad(.25));
+  });
+  p.querySelectorAll('[data-i]').forEach(el => el.onclick = () => {
+    const x = list[+el.dataset.i]; closePanels();
+    const m = L.marker(x.at, { icon: L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 28], html: '<div style="font-size:26px">📡</div>' }) }).addTo(radioLayer);
+    m.bindPopup(`<b>${x.band === 'FM' ? x.f.toFixed(1) : Math.round(x.f)} ${x.band} · ${safe(x.call)}</b><br>${safe(x.city)}<br>${Math.round(x.km / 1.609)} miles from the red circle`).openPopup();
+    tmap.fitBounds(L.latLngBounds([c, x.at]).pad(.25));
+  });
 }
 const THINGS = [
   [/plane|aircraft|crash/i, '["historic"="aircraft_wreck"]', 'Plane wreck'],
@@ -1923,6 +2284,27 @@ async function openTreasure(f, spot, m){
 }
 // "How to" pages behind each ⓘ
 const HOWTO = {
+  rand: ['🎲 Random adventure', `<p>Can't decide where to go? Let the dice pick.</p><ol>
+    <li>Tap <b>🧭 Explore</b>, then <b>🎲 Random adventure</b>.</li>
+    <li>Pick <b>how you're traveling</b>: hike, easy or hard dirt bike, 2x4, 4x4, street bike local, or street bike world travel.</li>
+    <li>Pick <b>where it starts</b>: right from home, or at a starting point you haul to (trailhead or staging area).</li>
+    <li>Pick <b>how long the adventure itself is</b>, not counting loading up or driving there: an hour or two, half a day, a full day, overnight, a long weekend, or a week+.</li>
+    <li>If you're hauling to a starting point, pick <b>how far you'll drive</b> to get there, and whether to <b>factor in the drive time</b>: either fit the drive inside your time (the spot will be closer), or count it as extra.</li>
+    <li>For trips that start somewhere else, the result shows a <b>time plan</b>: drive there, the adventure, drive back, and the whole trip.</li>
+    <li>Pick <b>what sounds fun</b>: history (ghost towns, mines), water, views, riding areas, or surprise me.</li>
+    <li>You get a surprise spot. Tap <b>Show it on the map</b>, <b>Directions</b>, or <b>Spin again</b> for a different one.</li></ol>
+    <p>It starts from your GPS location (or the middle of the map). <b>World travel</b> picks one of the world's great motorcycle roads.</p>
+    <p><b>Always check</b> that roads and trails are open and right for your vehicle before you go.</p>`],
+  radio: ['📻 Radio stations here', `<p>Shows which <b>FM and AM radio stations</b> you should be able to pick up at a spot, plus the <b>NOAA Weather Radio</b> channels. Good for knowing what you'll hear out on a trip.</p><ol>
+    <li>Move the map so the spot you care about is in the <b>middle of the screen</b> (where you're riding, camping, etc.).</li>
+    <li>Tap <b>🧭 Explore</b>, then <b>📻 Radio</b>, then <b>Show stations on the map</b>.</li>
+    <li>You get a list of FM, then AM, in dial order. <b>✓ Good</b> means you're inside the station's normal range. <b>~ Maybe</b> means you're near the edge.</li>
+    <li>Tap a station to see its <b>📡 tower</b> on the map.</li>
+    <li>Tap <b>▶ Listen</b> to hear the station over the internet, right in the app (needs service). Tap <b>■ Stop</b> to stop. Some stations don't stream online, so they'll say <b>No stream</b>.</li>
+    <li>Then <b>📶 ham radio repeaters</b> nearby, closest first. Listening is legal for anyone; you only need a license to talk.</li>
+    <li><b>🚨 Fire, police &amp; emergency:</b> links to listen live online and to look up scanner frequencies for your county.</li>
+    <li>At the bottom are the 7 <b>NOAA Weather Radio</b> channels. Try each one on a weather radio; the clear one is your local station.</li></ol>
+    <p><b>Good to know:</b> it's a best guess from the FCC's station list. Mountains can block a station, and up high you may hear stations from much farther away. AM carries much farther at night. Looking it up needs service.</p>`],
   save: ['📥 Save this area', `<p>Out in the desert there's often <b>no service</b>, and the map can't download. Save the area <b>before your trip</b> and it'll show with no signal.</p><ol>
     <li>While you have service (at home is best, on Wi-Fi), open the map.</li>
     <li>Move and zoom the map so the screen shows <b>the area you'll be riding</b>. Not the whole state; about the size of the riding area.</li>
@@ -1934,7 +2316,7 @@ const HOWTO = {
   ohv: ['🏍️ OHV trails', `<p>Shows roads and trails that are <b>open to dirt bikes and off-road vehicles</b>, drawn right on top of the old map. It uses the free government maps from the <b>Forest Service</b> (their Motor Vehicle Use Maps) and the <b>BLM</b> (desert routes), plus <b>OpenStreetMap</b> for state riding areas and other trails.</p><ol>
     <li>Tap <b>🧭 Explore</b>, then <b>🏍️ Show OHV trails</b>.</li>
     <li>Zoom in close. The trails only draw when you're zoomed in to about a town-size area.</li>
-    <li><b>Solid red lines</b> are riding trails from OpenStreetMap, including state riding areas like <b>Hungry Valley</b> and other SVRAs. <b>Dashed brown lines</b> are dirt tracks. Tap a line to see its name and who can ride it. These show when you're zoomed in close.</li>
+    <li><b>Solid red lines</b> are riding trails from OpenStreetMap, including state riding areas like <b>Hungry Valley</b> and other SVRAs. <b>Dotted red lines</b> are trails not marked for vehicles (check signs). <b>Dashed brown lines</b> are dirt roads. Faint dotted lines are hiking or horse trails. Tap a line to see its name and who can ride it. These show when you're zoomed in close.</li>
     <li>Other colored lines are routes the Forest Service and BLM say are open. On Forest Service land the color tells you who can use it: some are open to <b>all vehicles</b>, some are <b>under 50 inches wide</b> (quads and side-by-sides), some are <b>motorcycles only</b>.</li>
     <li>Tap <b>🏍️ Hide OHV trails</b> to turn them off. Your phone remembers if you left them on.</li></ol>
     <p><b>Find riding areas:</b> in <b>🔎 Find</b>, type <i>OHV</i> to find State Vehicular Recreation Areas (SVRAs) and off-highway parks near where you're looking.</p>
@@ -1987,6 +2369,296 @@ const HOWTO = {
     <li>Sign the <b>📖 logbook</b> with a note and a picture of you or your group.</li></ol>
     <p><b>No cell service?</b> GPS still works. If you bury one out in the backcountry, it's saved on your phone and goes up for everyone when you're back in service. Those are worth more to find.</p>`]
 };
+// ---- 📻 Retro radio tab ----
+const CB_CH = [26.965,26.975,26.985,27.005,27.015,27.025,27.035,27.055,27.065,27.075,27.085,27.105,27.115,27.125,27.135,27.155,27.165,27.175,27.185,27.205,27.215,27.225,27.255,27.235,27.245,27.265,27.275,27.285,27.295,27.305,27.315,27.325,27.335,27.345,27.355,27.365,27.375,27.385,27.395,27.405];
+const GMRS_CH = [462.5625,462.5875,462.6125,462.6375,462.6625,462.6875,462.7125,467.5625,467.5875,467.6125,467.6375,467.6625,467.6875,467.7125,462.55,462.575,462.6,462.625,462.65,462.675,462.7,462.725];
+const WX_CH = [162.4,162.425,162.45,162.475,162.5,162.525,162.55];
+const BANDS = {
+  FM:   { lo: 88, hi: 108, unit: 'MHz', marks: [88,92,96,100,104,108], name: 'FM BROADCAST' },
+  AM:   { lo: 530, hi: 1700, unit: 'kHz', marks: [530,700,900,1100,1300,1500,1700], name: 'AM BROADCAST' },
+  HAM:  { lo: 144, hi: 148, unit: 'MHz', marks: [144,145,146,147,148], name: '2 METER HAM' },
+  GMRS: { lo: 462.5, hi: 467.8, unit: 'MHz', marks: [462.5,463.5,464.5,465.5,466.5,467.5], name: 'FRS / GMRS' },
+  CB:   { lo: 26.95, hi: 27.42, unit: 'MHz', marks: [27.0,27.1,27.2,27.3,27.4], name: 'CITIZENS BAND' },
+  WX:   { lo: 162.38, hi: 162.57, unit: 'MHz', marks: [162.4,162.45,162.5,162.55], name: 'NOAA WEATHER' }
+};
+let rBand = null, rIdx = 0, rItems = [], rData = null, rDataAt = null, rLoading = false;
+async function radioSpot(){
+  if (lastFix) return { lat: lastFix.lat, lng: lastFix.lng, why: 'your location' };
+  if (typeof tmap !== 'undefined' && tmap) { const c = tmap.getCenter(); return { lat: c.lat, lng: c.lng, why: 'the middle of the map' }; }
+  const p = await new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(ok, no, { timeout: 10000, maximumAge: 600000 }) : no());
+  return { lat: p.coords.latitude, lng: p.coords.longitude, why: 'your location' };
+}
+async function radioLoad(){
+  if (rLoading) return; rLoading = true;
+  $('rwhere').textContent = '📍 Finding stations near you…';
+  try {
+    const c = await radioSpot(); rDataAt = c;
+    rData = await nearStations(c);
+    $('rwhere').textContent = `📍 Stations for ${c.why}` + (rData.failed ? ' · FM/AM list needs service' : '');
+  } catch(e){ $('rwhere').textContent = '📍 Turn on location (or open the map) to find stations near you'; rData = { list: [], ham: [], failed: true }; }
+  rLoading = false;
+  if (rBand) rSetBand(rBand, true);
+}
+function rItemsFor(b){
+  if (b === 'FM' || b === 'AM') return (rData ? rData.list.filter(x => x.band === b) : []).map(x => ({ f: x.f, label: x.call + (x.small || ''), sub: `${x.city} · ${Math.round(x.km / 1.609)} mi · ${x.odds === 'Good' ? 'strong' : 'weak'}`, sig: x.odds === 'Good' ? .85 : .45, st: x }));
+  if (b === 'HAM') return (rData ? rData.ham : []).filter(x => +x.frequency >= 144e6 && +x.frequency <= 148e6).sort((a, b) => a.frequency - b.frequency)
+    .map(x => ({ f: +x.frequency / 1e6, label: x.callsign + ' repeater', sub: `${x.city || ''} · ${Math.round(x.km / 1.609)} mi · needs a ham radio`, sig: x.km < 25 ? .7 : .4 }));
+  if (b === 'GMRS') return GMRS_CH.map((f, i) => ({ f, label: `Channel ${i + 1}`, sub: (i === 19 ? 'Often used for emergencies (GMRS 20) · ' : '') + (i >= 7 && i <= 13 ? 'FRS low power only' : 'FRS & GMRS') + ' · needs a walkie-talkie', sig: 0 }));
+  if (b === 'CB') return CB_CH.map((f, i) => ({ f, label: `Channel ${i + 1}`, sub: i === 8 ? 'EMERGENCY channel' : i === 18 ? 'Highway / truckers' : 'Needs a CB radio', sig: 0 }));
+  if (b === 'WX') return WX_CH.map((f, i) => ({ f, label: `Weather ${i + 1}`, sub: 'Nonstop weather & warnings · needs a weather radio', sig: 0 }));
+  return [];
+}
+function rDrawScale(b){
+  const B = BANDS[b], sc = $('rscale'), pos = f => ((f - B.lo) / (B.hi - B.lo) * 92 + 4) + '%';
+  let h = `<div class="bn">${B.name}</div>`;
+  for (let i = 0; i <= 40; i++) h += `<div class="tk${i % 5 ? ' s' : ''}" style="left:${4 + i * 92 / 40}%"></div>`;
+  B.marks.forEach(m => h += `<div class="lb" style="left:${pos(m)}">${b === 'AM' ? m : m % 1 ? m.toFixed(1) : m}</div>`);
+  rItems.forEach(it => h += `<div class="st" style="left:${pos(it.f)}"></div>`);
+  sc.innerHTML = h;
+}
+function rSetBand(b, keep){
+  rBand = b; store.set('rBand', b);
+  document.querySelectorAll('#rkeys button').forEach(k => k.classList.toggle('on', k.dataset.b === b));
+  rItems = rItemsFor(b);
+  if (!keep) rIdx = 0; rIdx = Math.min(rIdx, Math.max(rItems.length - 1, 0));
+  rDrawScale(b); rShow();
+}
+function rFmt(b, f){ return b === 'AM' ? `${Math.round(f)} kHz` : b === 'FM' ? `${f.toFixed(1)} MHz` : `${f.toFixed(b === 'CB' ? 3 : 4).replace(/0$/, '')} MHz`; }
+function rMeter(v){ $('rmneedle').setAttribute('transform', `rotate(${-60 + 120 * v} 60 60)`); }
+function rShow(){
+  const B = BANDS[rBand], it = rItems[rIdx];
+  const playable = rBand === 'FM' || rBand === 'AM';
+  if (!it) {
+    $('rfreq').textContent = '— — —';
+    $('rinfo').textContent = rLoading || !rData ? 'Looking for stations…' : (playable && rData.failed ? 'Station list needs service' : 'Nothing found near here');
+    $('rneedle').style.left = '50%'; rMeter(0); $('rplay').disabled = true; return;
+  }
+  $('rneedle').style.left = ((it.f - B.lo) / (B.hi - B.lo) * 92 + 4) + '%';
+  { const [n, u] = rFmt(rBand, it.f).split(' '); $('rfreq').innerHTML = `${n}<span class="ru"> ${u}</span>`; }
+  $('rinfo').innerHTML = `${it.label.replace(/[<>&]/g, '')} <span style="opacity:.7">(${rIdx + 1}/${rItems.length})</span><br>${it.sub.replace(/[<>&]/g, '')}`;
+  rMeter(it.sig);
+  const on = radioAudio && rPlaying === it;
+  $('rplay').disabled = !playable; $('rplay').classList.toggle('on', !!on);
+  $('rplay').textContent = !playable ? 'NEEDS A RADIO' : on ? '■ STOP' : '▶ LISTEN';
+}
+let rPlaying = null, rJit = null;
+function rTune(d){ if (!rItems.length) return; rIdx = (rIdx + d + rItems.length) % rItems.length; rShow(); }
+async function rPlay(){
+  const it = rItems[rIdx]; if (!it || !it.st) return;
+  if (rPlaying === it && radioAudio) { stopRadio(); return; }
+  const btn = { classList: { contains: () => false, add(){}, remove(){} }, set textContent(t){ $('rplay').textContent = t === '■ Stop' ? '■ STOP' : t === '▶ Listen' ? '▶ LISTEN' : t.toUpperCase(); }, set disabled(v){ $('rplay').disabled = v; } };
+  $('rplay').textContent = 'TUNING…';
+  await listenTo(it.st, btn);
+  if (radioAudio) { rPlaying = it; $('rplay').classList.add('on'); radioAudio.volume = +$('rvolume').value;
+    clearInterval(rJit); rJit = setInterval(() => { if (!radioAudio) { clearInterval(rJit); rMeter(rItems[rIdx] ? rItems[rIdx].sig : 0); return; } rMeter(Math.min(1, it.sig + (Math.random() - .5) * .25)); }, 300); }
+}
+// phonetic alphabet helper
+const PHON = { A:'Alfa',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliett',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu','0':'Zero','1':'One','2':'Two','3':'Three','4':'Four','5':'Five','6':'Six','7':'Seven','8':'Eight','9':'Niner' };
+function phonetic(){ $('phout').textContent = [...$('phin').value.toUpperCase()].map(ch => PHON[ch] || (ch === ' ' ? '·' : '')).filter(Boolean).join(' '); }
+// quick quiz
+const RQUIZ = [
+  ['Do you need a license just to LISTEN to ham radio?', ['Yes', 'No'], 1, 'Anyone can listen. You only need a license to talk.'],
+  ['What does "73" mean?', ['Emergency', 'Best regards / goodbye', 'Repeat that'], 1, 'Hams sign off with 73.'],
+  ['How is "B" said on the radio?', ['Boy', 'Bravo', 'Baker'], 1, 'Bravo, from the phonetic alphabet.'],
+  ['What does a repeater do?', ['Records messages', 'Hears one frequency and re-sends on another', 'Blocks other radios'], 1, 'It sits up high so little radios reach farther.'],
+  ['Which CB channel is for emergencies?', ['9', '19', '1'], 0, 'Channel 9. Channel 19 is the highway channel.'],
+  ['What\'s the first ham license called?', ['General', 'Technician', 'Extra'], 1, 'Technician: a 35-question multiple-choice test.']
+];
+function rQuiz(){
+  $('rquiz').innerHTML = RQUIZ.map(([q, opts], i) => `<div class="qz"><b>${i + 1}. ${q}</b>${opts.map((o, j) => `<button data-q="${i}" data-a="${j}">${o}</button>`).join('')}<div class="why" id="why${i}"></div></div>`).join('');
+  $('rquiz').querySelectorAll('button').forEach(b => b.onclick = () => {
+    const i = +b.dataset.q, ok = +b.dataset.a === RQUIZ[i][2];
+    b.classList.add(ok ? 'right' : 'wrong');
+    $('why' + i).textContent = (ok ? '✓ Right! ' : '✗ Not quite. ') + RQUIZ[i][3];
+  });
+}
+let radioReady = false;
+function openRadioTab(){
+  if (!radioReady) {
+    radioReady = true; rQuiz();
+    document.querySelectorAll('#rkeys button').forEach(k => k.onclick = () => rSetBand(k.dataset.b));
+    rSetBand(store.get('rBand') || 'FM');
+  }
+  if (!rData || (lastFix && rDataAt && meters(lastFix, rDataAt) > 15000)) radioLoad();
+}
+
+// ---- 🎲 Random adventure: answer a few questions, get a surprise destination ----
+const RA_TYPES = {
+  hike:  { icon: '🥾', name: 'Hike', cats: ['peak', 'view', 'falls', 'spring', 'arch', 'ruins'] },
+  edirt: { icon: '🏍️', name: 'Easy dirt bike', cats: ['ghost', 'mine', 'hot', 'spring', 'ohv', 'view'] },
+  hdirt: { icon: '🔥', name: 'Hard dirt bike', cats: ['ohv', 'peak', 'mine', 'ghost', 'wreck'] },
+  car2:  { icon: '🚗', name: '2x4 (regular car)', cats: ['view', 'ghost', 'hot', 'ruins', 'lake', 'museum'] },
+  car4:  { icon: '🚙', name: '4x4', cats: ['mine', 'ghost', 'spring', 'arch', 'peak', 'wreck', 'hot'] },
+  slocal:{ icon: '🛣️', name: 'Street bike (local)', cats: ['pass', 'view', 'lake', 'ghost', 'museum'] },
+  sworld:{ icon: '🌎', name: 'Street bike (world travel)', world: true }
+};
+const RA_CATS = {
+  peak:  ['nwr["natural"="peak"]["name"]', '⛰️ Peak', 'views'],
+  view:  ['nwr["tourism"="viewpoint"]["name"]', '👀 Viewpoint', 'views'],
+  falls: ['nwr["waterway"="waterfall"]["name"]', '💦 Waterfall', 'water'],
+  spring:['nwr["natural"="spring"]["name"]', '💧 Spring', 'water'],
+  hot:   ['nwr["natural"="hot_spring"]["name"]', '♨️ Hot spring', 'water'],
+  lake:  ['nwr["natural"="water"]["water"~"lake|reservoir"]["name"]', '🏞️ Lake', 'water'],
+  arch:  ['nwr["natural"~"arch|rock|cave_entrance"]["name"]', '🪨 Rock formation / cave', 'views'],
+  ghost: ['nwr["abandoned:place"]["name"];nwr["historic"="ghost_town"]["name"];nwr["place"="ghost_town"]["name"]', '👻 Ghost town', 'history'],
+  mine:  ['nwr["historic"~"mine|mine_shaft"]["name"];nwr["man_made"="adit"]["name"]', '⛏️ Old mine', 'history'],
+  ruins: ['nwr["historic"~"ruins|archaeological_site|fort"]["name"]', '🏚️ Ruins / historic site', 'history'],
+  wreck: ['nwr["historic"~"wreck|aircraft_wreck"]["name"]', '✈️ Wreck', 'history'],
+  museum:['nwr["tourism"="museum"]["name"]', '🏛️ Museum', 'history'],
+  ohv:   ['nwr["name"~"Vehicular Recreation|OHV|Off-Highway|Off Highway|Off-Road",i]', '🏁 OHV riding area', 'riding'],
+  pass:  ['nwr["mountain_pass"="yes"]["name"];nwr["natural"="saddle"]["name"]["ele"]', '🛣️ Mountain pass', 'views']
+};
+const RA_WORLD = [
+  ['Pacific Coast Highway (Hwy 1), California', 36.27, -121.81, 'Big Sur cliffs and ocean curves'],
+  ['Beartooth Highway, Montana & Wyoming', 44.97, -109.47, 'Switchbacks above 10,000 ft'],
+  ['Going-to-the-Sun Road, Glacier NP', 48.70, -113.72, 'Carved into the mountainside'],
+  ['Tail of the Dragon (US 129), Tennessee', 35.51, -83.96, '318 curves in 11 miles'],
+  ['Blue Ridge Parkway, Virginia & N. Carolina', 36.38, -81.54, '469 miles of no stoplights'],
+  ['Historic Route 66, Arizona', 35.19, -114.05, 'Old-school Americana and diners'],
+  ['Baja California Hwy 1, Mexico', 28.40, -113.30, 'Desert, missions and beaches'],
+  ['Copper Canyon, Mexico', 27.52, -107.75, 'Canyon roads deeper than the Grand Canyon'],
+  ['Stelvio Pass, Italy', 46.53, 10.45, '48 hairpins up the Alps'],
+  ['Transfăgărășan, Romania', 45.60, 24.62, 'The famous twisty road over the Carpathians'],
+  ['Atlantic Ocean Road, Norway', 63.01, 7.35, 'Bridges hopping across the sea'],
+  ['Iceland Ring Road', 64.25, -15.21, 'Volcanoes, glaciers and waterfalls'],
+  ['North Coast 500, Scotland', 58.48, -5.03, 'Highlands, castles and sea lochs'],
+  ['Route des Grandes Alpes, France', 45.06, 6.41, 'Pass after pass from Geneva to the sea'],
+  ['Great Ocean Road, Australia', -38.66, 143.10, 'Twelve Apostles sea stacks'],
+  ['South Island loop, New Zealand', -44.67, 169.13, 'Lakes, fjords and mountain passes'],
+  ['Ruta 40, Argentina', -47.25, -71.80, 'Patagonia, wind and wide-open spaces'],
+  ['Ha Giang Loop, Vietnam', 23.07, 105.00, 'Limestone mountains and rice terraces'],
+  ['Garden Route, South Africa', -33.95, 23.12, 'Coast, forests and lagoons'],
+  ['Karakoram Highway, Pakistan', 36.32, 74.65, 'Highest paved border crossing in the world']
+];
+const RA_FAR = { 30: 40, 60: 80, 120: 160, 240: 300 };
+let raAns = {}, raLayer = null, raSeen = [];
+function raOpen(){
+  closePanels(); raAns = {};
+  $('rabox').classList.add('on'); raStep(1);
+}
+function raClose(){ $('rabox').classList.remove('on'); }
+function raStep(n){
+  const b = $('rabody');
+  if (n === 1) {
+    b.innerHTML = `<p class="raq">How are you traveling?</p>` + Object.entries(RA_TYPES).map(([k, t]) =>
+      `<button class="rabtn" onclick="raAns.type='${k}';raStep(${t.world ? 9 : 2})">${t.icon} ${t.name}</button>`).join('');
+  } else if (n === 2) {
+    const ride = { hike: 'hiking', car2: 'driving', car4: 'wheeling' }[raAns.type] || 'riding';
+    b.innerHTML = `<p class="raq">Where does the adventure start?</p>
+      <button class="rabtn" onclick="raAns.start='home';raStep(4)">🏠 Right from home<br><small>We leave the house ${ride}</small></button>
+      <button class="rabtn" onclick="raAns.start='trail';raStep(4)">🚚 At a starting point<br><small>We load up and haul to a trailhead or staging area first</small></button>` + raBack(1);
+  } else if (n === 4) {
+    b.innerHTML = `<p class="raq">How long is the adventure itself?</p><p><small>Not counting loading up or driving to the starting point.</small></p>` +
+      [[1.5, '⏱️ An hour or two'], [4, '🌤️ Half a day'], [8, '☀️ A full day'], [24, '🏕️ Overnight (2 days)'], [60, '⛺ A long weekend (3 days)'], [150, '🗺️ A week or more']]
+      .map(([h, t]) => `<button class="rabtn" onclick="raAns.hours=${h};raStep(${raAns.start === 'trail' ? 5 : 3})">${t}</button>`).join('') + raBack(2);
+  } else if (n === 5) {
+    b.innerHTML = `<p class="raq">How far will you drive to the starting point?</p>` +
+      [[30, '🏃 Close by (about 30 min)'], [60, '🕐 About an hour'], [120, '🕑 About 2 hours'], [240, '🛻 3 hours or more']]
+      .map(([m, t]) => `<button class="rabtn" onclick="raAns.far=${m};raStep(6)">${t}</button>`).join('') + raBack(4);
+  } else if (n === 6) {
+    b.innerHTML = `<p class="raq">Factor in the drive time?</p>
+      <button class="rabtn" onclick="raAns.fit=true;raStep(3)">⏱️ Yes, fit it all in my time<br><small>The drive there and back counts toward your time, so the spot will be closer</small></button>
+      <button class="rabtn" onclick="raAns.fit=false;raStep(3)">➕ No, the drive is extra<br><small>${raDur(raAns.hours).replace(/^./, c => c.toUpperCase())} of adventure, plus the drive</small></button>` + raBack(5);
+  } else if (n === 3) {
+    b.innerHTML = `<p class="raq">What sounds fun?</p>` +
+      [['any', '🎲 Surprise me'], ['history', '👻 History, ghost towns & mines'], ['water', '💦 Water: springs, falls, lakes'], ['views', '⛰️ Views & peaks'], ['riding', '🏁 Riding areas']]
+      .map(([v, t]) => `<button class="rabtn" onclick="raAns.vibe='${v}';raSpin()">${t}</button>`).join('') + raBack(raAns.start === 'trail' ? 6 : 4);
+  } else if (n === 9) { raWorld(); }
+}
+const raBack = n => `<button class="rabtn back" onclick="raStep(${n})">← Back</button>`;
+function raWorld(){
+  const left = RA_WORLD.filter(w => !raSeen.includes(w[0])); const pool = left.length ? left : RA_WORLD;
+  const w = pool[Math.floor(Math.random() * pool.length)]; raSeen.push(w[0]);
+  raShowPick({ name: w[0], kind: '🌎 Epic ride', why: w[3], lat: w[1], lng: w[2] }, true);
+}
+async function raSpin(){
+  const t = RA_TYPES[raAns.type], b = $('rabody');
+  let cats = t.cats.filter(c => raAns.vibe === 'any' || RA_CATS[c][2] === raAns.vibe);
+  if (!cats.length) cats = t.cats;
+  b.innerHTML = `<p class="raq">🎲 Rolling the dice…</p><p>Looking for ${cats.map(c => RA_CATS[c][1]).join(', ')}</p>`;
+  let from;
+  try { from = await radioSpot(); } catch(e){ b.innerHTML = '<p>I need your location (or open the map first) to pick somewhere near you.</p>' + raBack(1); return; }
+  // how far the adventure itself reaches: rough speed x time moving, there and back (about 6 moving hours a day on multi-day trips)
+  const SPEED = { hike: 3, edirt: 20, hdirt: 10, car2: 50, car4: 15, slocal: 60 };
+  const moving = raAns.hours <= 8 ? raAns.hours * .8 : raAns.hours / 24 * 6;
+  const reach = Math.max(2, SPEED[raAns.type] * moving / 2);              // km out (then back)
+  const drive = raAns.start === 'trail' ? RA_FAR[raAns.far] : 0;          // km to the starting point
+  const r = Math.round(Math.min(drive + reach, 400) * 1000);
+  const min = (raAns.start === 'trail' ? drive * .35 : reach * .3) * 1000;
+  const parts = cats.flatMap(c => RA_CATS[c][0].split(';').map(q => `${q}(around:${r},${from.lat},${from.lng});`)).join('');
+  let els = [];
+  try { els = (await overpass(`[out:json][timeout:40];(${parts});out center 400;`)).elements || []; }
+  catch(e){ b.innerHTML = '<p>The map server is busy (or there\'s no service). Try again in a minute.</p><button class="rabtn" onclick="raSpin()">🎲 Try again</button>' + raBack(3); return; }
+  const TEST = { peak: t => t.natural === 'peak', view: t => t.tourism === 'viewpoint', falls: t => t.waterway === 'waterfall', spring: t => t.natural === 'spring',
+    hot: t => t.natural === 'hot_spring', lake: t => t.natural === 'water', arch: t => /arch|rock|cave_entrance/.test(t.natural || ''),
+    ghost: t => t['abandoned:place'] || t.historic === 'ghost_town' || t.place === 'ghost_town', mine: t => /mine/.test(t.historic || '') || t.man_made === 'adit',
+    ruins: t => /ruins|archaeological_site|fort/.test(t.historic || ''), wreck: t => /wreck/.test(t.historic || ''), museum: t => t.tourism === 'museum',
+    ohv: t => /Vehicular Recreation|OHV|Off.?Highway|Off-Road/i.test(t.name || ''), pass: t => t.mountain_pass === 'yes' || t.natural === 'saddle' };
+  const kindOf = tags => { const c = cats.find(c => TEST[c](tags)); return c ? RA_CATS[c][1] : '📍 Spot'; };
+  let picks = els.map(e => ({ name: (e.tags || {}).name, tags: e.tags || {}, lat: e.lat || (e.center || {}).lat, lng: e.lon || (e.center || {}).lon }))
+    .filter(p => p.name && p.lat && !raSeen.includes(p.name)).map(p => ({ ...p, d: meters(from, p) }));
+  const far = picks.filter(p => p.d >= min); if (far.length >= 3) picks = far;
+  const budget = raAns.hours <= 8 ? raAns.hours : raAns.hours / 24 * 10;   // awake hours to spend
+  if (raAns.start === 'trail' && raAns.fit) {
+    const fits = picks.filter(p => 2 * raDriveGuess(p.d) <= budget * .5);   // keep at least half the time for the fun part
+    picks = fits.length ? fits : picks.sort((a, b) => a.d - b.d).slice(0, 5);
+  }
+  if (!picks.length) { b.innerHTML = '<p>Nothing like that turned up in range. Try going farther or "Surprise me."</p>' + raBack(2); return; }
+  const p = picks[Math.floor(Math.random() * picks.length)]; raSeen.push(p.name);
+  const plan = raAns.start === 'trail' ? null : `${raDur(raAns.hours)} from home, there and back`;
+  raShowPick({ name: p.name, kind: kindOf(p.tags), plan, from, d: p.d, budget, why: `${howFar(p.d)} away as the crow flies` + (p.tags.ele ? ` · ${Math.round(p.tags.ele * 3.281).toLocaleString()} ft high` : '') + (p.tags.description ? ` · ${p.tags.description}` : ''), lat: p.lat, lng: p.lng });
+}
+// driving: real time from the free OSRM road router when we can get it, otherwise a rough guess
+const raDriveGuess = m => Math.max(m / 1000, 5) * 1.35 / 70 + .15;      // hours, winding roads at ~45 mph
+async function raDrive(a, b){
+  try {
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lng},${a.lat};${b.lng},${b.lat}?overview=false`);
+    const j = await r.json(); if (j.routes && j.routes[0]) return { h: j.routes[0].duration / 3600, mi: j.routes[0].distance / 1609, real: true };
+  } catch(e){}
+  return { h: raDriveGuess(meters(a, b)), mi: meters(a, b) * 1.35 / 1609, real: false };
+}
+const fmtH = h => { const m = Math.round(h * 60 / 5) * 5; return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`; };
+const raDur = h => h < 3 ? 'an hour or two' : h <= 4 ? 'half a day' : h <= 8 ? 'a full day' : h <= 24 ? 'an overnight trip' : h <= 60 ? 'a long weekend' : 'a week or more';
+async function raTimeline(p){
+  const el = $('ratime'); el.innerHTML = '<div class="raplan">⏱️ Figuring out drive time…</div>';
+  const dr = await raDrive(p.from, p);
+  if (!$('ratime')) return;
+  const multi = raAns.hours > 8, fun = raAns.fit && !multi ? Math.max(raAns.hours - 2 * dr.h, .5) : null;
+  const funTxt = fun != null ? fmtH(fun) : raDur(raAns.hours);
+  const total = multi ? `${raDur(raAns.hours)} + ${fmtH(2 * dr.h)} of driving` : fmtH((fun != null ? fun : raAns.hours) + 2 * dr.h);
+  el.innerHTML = `<table class="ratl">
+    <tr><td>🚚 Drive to the start</td><td>${fmtH(dr.h)}</td></tr>
+    <tr><td>${RA_TYPES[raAns.type].icon} The adventure</td><td>${funTxt}</td></tr>
+    <tr><td>🚚 Drive back home</td><td>${fmtH(dr.h)}</td></tr>
+    <tr class="tot"><td>⏱️ Whole trip</td><td>${total}</td></tr></table>
+    <div class="raw" style="font-size:15px">${dr.real ? `About ${Math.round(dr.mi)} miles each way by road, to the nearest road to this spot.` : 'Drive time is a rough guess (no route found).'} Loading up not included.</div>
+    ${raAns.fit && !multi && fun < raAns.hours * .5 ? '<div class="raplan">⚠️ Most of this trip is driving. Spin again for something closer?</div>' : ''}`;
+}
+function raShowPick(p, world){
+  const t = RA_TYPES[raAns.type], safe = x => String(x || '').replace(/[<>&"]/g, '');
+  const tips = { hike: 'Bring water and tell someone where you\'re going.', edirt: 'Check the OHV trails layer on the map for open routes.', hdirt: 'Ride with a buddy and bring tools. Check that the trails are open.',
+    car2: 'Paved or good dirt roads only. Check the last part of the road on the map before you go.', car4: 'Air down, bring recovery gear, and check the route on the OHV trails layer.', slocal: 'Watch for gravel in the corners.', sworld: 'Start saving those vacation days!' };
+  const camp = !world && raAns.hours >= 24 ? `<p><small>🏕️ Overnight: use <b>Find</b> on the map and type <i>campgrounds</i> near this spot.</small></p>` : '';
+  $('rabody').innerHTML = `<p class="raq">${t.icon} Your adventure:</p><div class="rapick"><div class="rak">${p.kind}</div><div class="ran">${safe(p.name)}</div><div class="raw">${safe(p.why)}</div>${p.plan ? `<div class="raplan">📋 ${safe(p.plan)}</div>` : ''}<div id="ratime"></div></div>
+    <p><small>💡 ${tips[raAns.type]}</small></p>${camp}
+    <button class="rabtn go" id="ramap">🗺️ Show it on the map</button>
+    <a class="rabtn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}">🧭 Directions</a>
+    <button class="rabtn" onclick="${world ? 'raWorld()' : 'raSpin()'}">🎲 Spin again</button>
+    <button class="rabtn back" onclick="raStep(1)">Start over</button>`;
+  if (!world && raAns.start === 'trail' && p.from) raTimeline(p);
+  $('ramap').onclick = () => {
+    raClose();
+    if (current !== 'Adventure' || paneIndex('pager') !== 3) goPane(3, 'pager');
+    setTimeout(() => {
+      if (!raLayer) raLayer = L.layerGroup().addTo(tmap); raLayer.clearLayers();
+      const m = L.marker([p.lat, p.lng], { icon: L.divIcon({ className: '', iconSize: [40, 40], iconAnchor: [20, 36], html: '<div style="font-size:34px;filter:drop-shadow(0 2px 2px #0008)">🎲</div>' }) }).addTo(raLayer);
+      m.bindPopup(`<b>${safe(p.name)}</b><br>${p.kind}<br>${safe(p.why)}`).openPopup();
+      tmap.setView([p.lat, p.lng], world ? 6 : 12);
+    }, 900);
+  };
+}
+
+function openRadioPage(){ closePanels(); goPane(4, 'pager'); }
 function openHow(k){
   const [t, body] = HOWTO[k];
   $('howtitle').textContent = t; $('howbody').innerHTML = body;
@@ -2167,6 +2839,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let onMap = false;
   $('pager').addEventListener('scroll', () => {
     const now = current === 'Adventure' && paneIndex('pager') === 3;
+    if (current === 'Adventure' && paneIndex('pager') === 4) openRadioTab();
     if (now && !onMap) showMap().then(() => startTracking(false)).catch(e => alert('Map: ' + e.message));
     if (!now && onMap) stopTracking();   // save battery when you leave the map
     onMap = now;
