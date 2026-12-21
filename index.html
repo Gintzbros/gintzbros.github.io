@@ -1099,7 +1099,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-21g';
+const APP_VERSION = '2026-12-21h';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -2055,7 +2055,8 @@ async function hamList(){
   const age = hit ? Date.now() - +(hit.headers.get('x-saved') || 0) : 1e15;
   if (!hit || (age > 30 * 864e5 && navigator.onLine)) {
     try {
-      const r = await fetch('https://hearham.com/api/repeaters/v1');
+      // HearHam doesn't let web apps read its list directly, so the family helper fetches it for us
+      const r = await fetch(PUSH + '/ham');
       if (r.ok) { const txt = await r.text(); await cache.put(key, new Response(txt, { headers: { 'Content-Type': 'application/json', 'x-saved': String(Date.now()) } })); return JSON.parse(txt); }
     } catch(e){ if (!hit) throw e; }
   }
@@ -2094,7 +2095,7 @@ let radioAudio = null;
 async function listenTo(x, btn){
   if (btn.classList.contains('on')) { stopRadio(); return; }
   stopRadio(); btn.textContent = '…';
-  let st = null; try { st = await findStream(x); } catch(e){}
+  let st = x.stream || null; if (!st) { try { st = await findStream(x); } catch(e){} }
   if (!st) { btn.textContent = 'No stream'; btn.disabled = true; return; }
   radioAudio = new Audio(st.url_resolved);
   radioAudio.play().then(() => {
@@ -2110,12 +2111,43 @@ function stopRadio(){
   document.querySelectorAll('.listen.on').forEach(b => { b.classList.remove('on'); b.textContent = '▶ Listen'; });
 }
 // FM/AM stations and ham repeaters near a spot (used by the map list and the radio tab)
+// FM/AM stations near a spot. The old government (FCC/HIFLD) list stopped answering in Dec 2026, so this
+// uses Radio Browser: real local stations that also stream online, with the dial number read from the name.
+async function rbNear(c){
+  const q = { geo_lat: c.lat.toFixed(4), geo_long: c.lng.toFixed(4), geo_distance: '120000', limit: '250' };
+  for (const host of RB) {
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 12000);
+      const r = await fetch(`${host}/json/stations/search?` + new URLSearchParams({ hidebroken: 'true', order: 'clickcount', reverse: 'true', ...q }), { signal: ctl.signal });
+      clearTimeout(t);
+      if (r.ok) return await r.json();
+    } catch(e){}
+  }
+  throw new Error('station list busy');
+}
+function rbDial(s){
+  const t = ` ${s.name} ${s.tags} `;
+  const fm = /(?:^|[^\d.])((?:8[89]|9\d|10[0-7])\.\d)(?![\d])/.exec(t);
+  if (fm && /fm|\bkf|\bk|\bw/i.test(t)) return { band: 'FM', f: +fm[1] };
+  const am = /(?:^|\D)(5[3-9]\d|[6-9]\d\d|1[0-6]\d\d|1700)\s*(?:am|kHz)\b/i.exec(t) || (/\bam\b/i.test(t) && /(?:^|\D)(5[3-9]\d|[6-9]\d\d|1[0-6]\d\d|1700)(?!\d)/.exec(t));
+  if (am) return { band: 'AM', f: +am[1] };
+  // call letters plus an AM dial number, and no sign of FM (e.g. "KNX News 1070", "KFI 640")
+  const am2 = /\b[KW][A-Z]{2,3}\b/.test(s.name) && !/fm/i.test(t) && /(?:^|[^\d.])(5[4-9]0|[6-9][0-9]0|1[0-6][0-9]0|1700)(?![\d.])/.exec(t);
+  if (am2) return { band: 'AM', f: +am2[1] };
+  return null;
+}
 async function nearStations(c){
-  let fm = [], am = [], failed = false, ham = [], hamFailed = false;
+  let fm = [], am = [], failed = false, ham = [], hamFailed = false, rb = [];
   await Promise.all([
-    Promise.all([radioQuery(4, c, 160), radioQuery(0, c, 260)]).then(([a, b]) => { fm = a; am = b; }).catch(() => { failed = true; }),
+    rbNear(c).then(async list => {
+      rb = list;
+      // plus the most popular stations in the same state (big ones like KNX 1070 often have no map spot in the list)
+      const counts = {}; list.forEach(x => { if (x.state) counts[x.state] = (counts[x.state] || 0) + 1; });
+      const state = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+      if (state) { try { const more = await rbSearch({ state, limit: '300' }); rb = rb.concat(more.map(x => ({ ...x, stateOnly: true }))); } catch(e){} }
+    }).catch(() => { failed = true; }),
     hamList().then(all => {
-      ham = (all || []).filter(x => +x.operational === 1 && x.latitude).map(x => ({ ...x, km: meters(c, { lat: +x.latitude, lng: +x.longitude }) / 1000 }))
+      ham = (all || []).filter(x => +x.operational === 1 && x.latitude && +x.frequency > 0).map(x => ({ ...x, km: meters(c, { lat: +x.latitude, lng: +x.longitude }) / 1000 }))
         .filter(x => x.km <= 60).sort((a, b) => a.km - b.km).slice(0, 30);
     }).catch(() => { hamFailed = true; })
   ]);
@@ -2132,7 +2164,16 @@ async function nearStations(c){
     list.push({ band, call: r.callsign, f: parseFloat(r.frequency), st: r.state, city: [r.city, r.state].filter(Boolean).join(', '), km, at,
       odds: km <= reach ? 'Good' : 'Maybe', small: r.service === 'FX' ? ' (relay)' : r.service === 'FL' ? ' (low power)' : '' });
   };
-  fm.forEach(r => add(r, 'FM')); am.forEach(r => add(r, 'AM'));
+  // one row per dial number; the most-played stream wins (the list comes sorted that way)
+  rb.forEach(s => {
+    const d = rbDial(s); if (!d || !s.url_resolved || !/^https:/i.test(s.url_resolved)) return;
+    const key = d.band + d.f; if (seen[key]) return; seen[key] = 1;
+    const at = { lat: +s.geo_lat, lng: +s.geo_long }, km = at.lat ? meters(c, at) / 1000 : 0;
+    if (at.lat && km > 150) return;
+    const call = ((/\b([KW][A-Z]{2,3})(?:-?(?:FM|AM))?\b/.exec(s.name) || [])[1]) || s.name.replace(/\s+/g, ' ').trim().slice(0, 28);
+    const near = !s.stateOnly && at.lat;
+    list.push({ band: d.band, call, f: d.f, st: '', city: (s.state || '') + (near ? '' : ' (plays online)'), km, at: near ? at : null, odds: near && km <= 60 ? 'Good' : 'Maybe', small: '', stream: s });
+  });
   list.sort((a, b) => a.band.localeCompare(b.band) * -1 || a.f - b.f);   // FM first, then AM, by dial
   return { list, ham, failed, hamFailed };
 }
@@ -2151,7 +2192,7 @@ async function showRadio(){
     const rows = list.filter(x => x.band === band);
     if (!rows.length && !failed) { h += `<div class="whorow"><b>${band}:</b> none found near here</div>`; return; }
     if (rows.length) h += `<div class="whorow" style="background:rgba(122,31,18,.12)"><b>${band} stations (${rows.length})</b></div>`;
-    rows.forEach((x, i) => h += `<div class="whorow tapme" data-i="${list.indexOf(x)}"><button class="listen" data-l="${list.indexOf(x)}">▶ Listen</button><b>${band === 'FM' ? x.f.toFixed(1) : Math.round(x.f)} ${band} · ${safe(x.call)}${x.small}</b><small>${x.odds === 'Good' ? '✓ Good' : '~ Maybe'} · ${safe(x.city)} · ${Math.round(x.km / 1.609)} mi away · tap to see the tower</small></div>`);
+    rows.forEach((x, i) => h += `<div class="whorow tapme" data-i="${list.indexOf(x)}"><button class="listen" data-l="${list.indexOf(x)}">▶ Listen</button><b>${band === 'FM' ? x.f.toFixed(1) : Math.round(x.f)} ${band} · ${safe(x.call)}${x.small}</b><small>${x.at ? `${x.odds === 'Good' ? '✓ Good' : '~ Maybe'} · ${safe(x.city)} · ${Math.round(x.km / 1.609)} mi away · tap to see where` : `${safe(x.city)} · tap ▶ Listen`}</small></div>`);
   });
   h += `<div class="whorow" style="background:rgba(122,31,18,.12)"><b>📶 Ham radio repeaters (${ham.length}) · listen only</b></div><div class="whorow"><small>Legal for anyone to listen to; you only need a license to talk. Set your radio to the frequency. If it has a "tone squelch" setting, leave it off to hear everything. Closest first.</small></div>`;
   if (hamFailed) h += '<div class="whorow">Couldn\'t load the repeater list (the first time needs service).</div>';
@@ -2174,7 +2215,8 @@ async function showRadio(){
     tmap.fitBounds(L.latLngBounds([c, at]).pad(.25));
   });
   p.querySelectorAll('[data-i]').forEach(el => el.onclick = () => {
-    const x = list[+el.dataset.i]; closePanels();
+    const x = list[+el.dataset.i]; if (!x.at) return;   // online-only stations have no spot to show on the map
+    closePanels();
     const m = L.marker(x.at, { icon: L.divIcon({ className: '', iconSize: [30, 30], iconAnchor: [15, 28], html: '<div style="font-size:26px">📡</div>' }) }).addTo(radioLayer);
     m.bindPopup(`<b>${x.band === 'FM' ? x.f.toFixed(1) : Math.round(x.f)} ${x.band} · ${safe(x.call)}</b><br>${safe(x.city)}<br>${Math.round(x.km / 1.609)} miles from the red circle`).openPopup();
     tmap.fitBounds(L.latLngBounds([c, x.at]).pad(.25));
@@ -2733,7 +2775,7 @@ async function radioLoad(){
   if (rBand) rSetBand(rBand, true);
 }
 function rItemsFor(b){
-  if (b === 'FM' || b === 'AM') return (rData ? rData.list.filter(x => x.band === b) : []).map(x => ({ f: x.f, label: x.call + (x.small || ''), sub: `${x.city} · ${Math.round(x.km / 1.609)} mi · ${x.odds === 'Good' ? 'strong' : 'weak'}`, sig: x.odds === 'Good' ? .85 : .45, st: x }));
+  if (b === 'FM' || b === 'AM') return (rData ? rData.list.filter(x => x.band === b) : []).map(x => ({ f: x.f, label: x.call + (x.small || ''), sub: (x.at ? `${x.city} · ${Math.round(x.km / 1.609)} mi · ${x.odds === 'Good' ? 'strong' : 'weak'}` : `${x.city} · tap LISTEN`), sig: x.odds === 'Good' ? .85 : .45, st: x }));
   if (b === 'HAM') return (rData ? rData.ham : []).filter(x => +x.frequency >= 144e6 && +x.frequency <= 148e6).sort((a, b) => a.frequency - b.frequency)
     .map(x => ({ f: +x.frequency / 1e6, label: x.callsign + ' repeater', sub: `${x.city || ''} · ${Math.round(x.km / 1.609)} mi · needs a ham radio (or see "Hear live ham radio" below)`, sig: x.km < 25 ? .7 : .4 }));
   if (b === 'GMRS') return GMRS_CH.map((f, i) => ({ f, label: `Channel ${i + 1}`, sub: (i === 19 ? 'Often used for emergencies (GMRS 20) · ' : '') + (i >= 7 && i <= 13 ? 'FRS low power only' : 'FRS & GMRS') + ' · needs a walkie-talkie', sig: 0 }));
@@ -2775,7 +2817,7 @@ function rShow(){
   $('rplay').textContent = rBand === 'HAM' ? '🎙️ HEAR HAM ONLINE' : !playable ? 'NEEDS A RADIO' : on ? '■ STOP' : '▶ LISTEN';
 }
 let rPlaying = null, rJit = null;
-function rTune(d){ if (!rItems.length) return; rIdx = (rIdx + d + rItems.length) % rItems.length; rShow(); }
+function rTune(d){ if (!rItems.length) { $('rinfo').textContent = rLoading ? 'Still looking for stations… one moment' : 'No stations to tune here yet'; return; } rIdx = (rIdx + d + rItems.length) % rItems.length; rShow(); }
 async function rPlay(){
   if (rBand === 'HAM') { $('hamlive').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const it = rItems[rIdx]; if (!it || !it.st) return;
