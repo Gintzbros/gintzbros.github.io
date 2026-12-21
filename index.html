@@ -232,6 +232,20 @@ nav .btn{padding:11px 0 12px}
 .cperson .row button{flex:1;padding:16px 6px;border-radius:14px;font-size:20px;font-weight:800;border:1px solid #000;color:#fff}
 .cvoice{background:linear-gradient(#3e8f4e,#25622f)}
 .cvideo{background:linear-gradient(#3a6fb0,#244c80)}
+.ctext{background:linear-gradient(#3a6fb0,#244c80)}
+.cperson .row button:disabled{opacity:.35}
+.cpick{display:flex;align-items:center;gap:10px;font-size:16px;opacity:.9}
+.cpick input{width:26px;height:26px}
+.cthread{display:flex;align-items:center;gap:12px;background:#2a241e;border:1px solid #3a332b;border-radius:16px;padding:12px 14px;text-align:left;color:#f3e7c9;width:100%}
+.cthread .w{font-size:20px;font-weight:800;color:#ffd27a}
+.cthread .l{font-size:15px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70vw}
+.cthread .u{margin-left:auto;background:#ff3b30;color:#fff;border-radius:12px;min-width:24px;height:24px;padding:0 7px;font-weight:800;line-height:24px;text-align:center}
+.chead{font-size:15px;letter-spacing:1px;color:#e8b23a;margin:10px 2px 0}
+#msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px 4px}
+.mb{max-width:82%;padding:10px 12px;border-radius:16px;font-size:18px;line-height:1.35;white-space:pre-wrap;word-wrap:break-word;background:#2a241e;border:1px solid #3a332b;align-self:flex-start}
+.mb.me{align-self:flex-end;background:#244c80;border-color:#3a6fb0}
+.mb .by{font-size:13px;opacity:.7;margin-bottom:3px}
+.mb .tl{display:block;margin-top:8px;padding:10px;border-radius:10px;background:#3a2c1e;border:1px solid #c8782a;color:#ffd27a;font-size:17px;width:100%;text-align:left}
 .cnote{font-size:18px;line-height:1.5;opacity:.9;padding:6px 2px}
 #callscr{position:fixed;inset:0;z-index:30;background:#0d0c0b;display:none;flex-direction:column;align-items:center;justify-content:space-between;color:#fff}
 #callscr.on{display:flex}
@@ -462,7 +476,7 @@ nav .btn{padding:11px 0 12px}
   <button class="btn" onclick="press(this,()=>openSection('Adventure'))">Adventure<span class="badge" data-sec="Adventure"></span></button>
   <button class="btn" onclick="press(this,()=>openSection('Tales'))">Tales<span class="badge" data-sec="Tales"></span></button>
   <button class="btn girls" onclick="press(this,()=>openSection('Gintz Girls'))">Gintz Girls<span class="badge" data-sec="Gintz Girls"></span></button>
-  <button class="btn callbtn" onclick="press(this,()=>openCallPage())"><svg class="candle csm" viewBox="0 0 170 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"> <defs> <filter id="wgrains" x="0" y="0" width="100%" height="100%"> <feTurbulence type="fractalNoise" baseFrequency="0.35 0.015" numOctaves="3" seed="7" result="n"/> <feColorMatrix in="n" type="matrix" values="0 0 0 0 .32  0 0 0 0 .16  0 0 0 0 .04  0 0 0 1.4 -.55" result="g"/> <feComposite in="g" in2="SourceGraphic" operator="in" result="g2"/> <feBlend in="SourceGraphic" in2="g2" mode="multiply"/> </filter> <filter id="wshadows" x="-20%" y="-10%" width="140%" height="130%"><feGaussianBlur stdDeviation="3"/></filter> <linearGradient id="woaks" x1="0" x2="1"><stop offset="0" stop-color="#8a4c17"/><stop offset=".25" stop-color="#d08936"/><stop offset=".55" stop-color="#c27a2b"/><stop offset=".85" stop-color="#a5601f"/><stop offset="1" stop-color="#7c4213"/></linearGradient> <linearGradient id="wsides" x1="0" x2="1"><stop offset="0" stop-color="#7a4114"/><stop offset="1" stop-color="#4c260a"/></linearGradient> <linearGradient id="wbacks" x1="0" x2="1"><stop offset="0" stop-color="#9a5a1e"/><stop offset=".5" stop-color="#b86e28"/><stop offset="1" stop-color="#7c4414"/></linearGradient> <linearGradient id="wtops" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a259"/><stop offset="1" stop-color="#a9621f"/></linearGradient> <radialGradient id="wniks" cx=".32" cy=".28" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#e6e6e1"/><stop offset=".6" stop-color="#a3a39c"/><stop offset=".9" stop-color="#6c6c66"/><stop offset="1" stop-color="#4f4f4a"/></radialGradient> <linearGradient id="wblks" x1="0" x2="1"><stop offset="0" stop-color="#030303"/><stop offset=".3" stop-color="#2a2a2a"/><stop offset=".45" stop-color="#6a6a6a"/><stop offset=".6" stop-color="#1c1c1c"/><stop offset="1" stop-color="#030303"/></linearGradient> <linearGradient id="wbrs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5414"/><stop offset=".45" stop-color="#f3d27c"/><stop offset="1" stop-color="#6b4a12"/></linearGradient> <radialGradient id="wmouths"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#111"/><stop offset=".8" stop-color="#3c3c3c"/><stop offset="1" stop-color="#0c0c0c"/></radialGradient> </defs> <rect x="52" y="14" width="80" height="226" rx="8" fill="#000" opacity=".55" filter="url(#wshadows)" transform="translate(5 4)"/> <path d="M50 26 Q50 8 70 8 L112 8 Q130 8 130 26 L130 236 L50 236 Z" fill="url(#wbacks)" filter="url(#wgrains)" stroke="#4a2608" stroke-width="1"/> <path d="M50 26 Q50 8 70 8 L112 8 Q130 8 130 26" fill="none" stroke="#e3a560" stroke-width="1" opacity=".6"/> <path d="M116 36 L126 30 L126 186 L116 192 Z" fill="url(#wsides)" filter="url(#wgrains)"/> <path d="M54 36 L116 36 L126 30 L64 30 Z" fill="url(#wtops)"/> <rect x="54" y="36" width="62" height="156" fill="url(#woaks)" filter="url(#wgrains)" stroke="#4a2608" stroke-width="1.2"/> <line x1="55" y1="37" x2="115" y2="37" stroke="#f0b46c" stroke-width="1" opacity=".7"/> <rect x="65" y="96" width="40" height="70" rx="2" fill="url(#woaks)" filter="url(#wgrains)"/> <path d="M65 166 L65 96 L105 96" fill="none" stroke="#f0b46c" stroke-width="1.4" opacity=".75"/> <path d="M105 96 L105 166 L65 166" fill="none" stroke="#3e1f06" stroke-width="1.8"/> <rect x="69" y="100" width="32" height="62" rx="1.5" fill="none" stroke="#5a2f0c" stroke-width=".8" opacity=".7"/> <g fill="url(#wniks)"><circle cx="58" cy="41" r="1.6"/><circle cx="112" cy="41" r="1.6"/><circle cx="58" cy="187" r="1.6"/><circle cx="112" cy="187" r="1.6"/></g> <rect x="83" y="58" width="4" height="12" rx="1" fill="#333"/> <g class="wbell"> <rect x="66" y="69" width="9" height="5" rx="1.5" fill="url(#wniks)"/> <circle cx="70.5" cy="57" r="13" fill="url(#wniks)" stroke="#4a4a45" stroke-width=".8"/> <circle cx="70.5" cy="57" r="9" fill="none" stroke="#fff" stroke-width=".6" opacity=".35"/> <circle cx="70.5" cy="57" r="2.4" fill="#8a8a83" stroke="#555" stroke-width=".5"/> </g> <g class="wbell wbell2"> <rect x="95" y="69" width="9" height="5" rx="1.5" fill="url(#wniks)"/> <circle cx="99.5" cy="57" r="13" fill="url(#wniks)" stroke="#4a4a45" stroke-width=".8"/> <circle cx="99.5" cy="57" r="9" fill="none" stroke="#fff" stroke-width=".6" opacity=".35"/> <circle cx="99.5" cy="57" r="2.4" fill="#8a8a83" stroke="#555" stroke-width=".5"/> </g> <circle class="wclap" cx="85" cy="57" r="2.6" fill="#2a2a2a"/> <rect x="78" y="112" width="14" height="30" rx="2" fill="url(#wblks)"/> <circle cx="85" cy="117" r="1.4" fill="#777"/><circle cx="85" cy="137" r="1.4" fill="#777"/> <path d="M84 127 Q72 128 62 131" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" fill="none"/> <path d="M84 125 Q72 126 62 129" stroke="#5a5a5a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".7"/> <circle cx="54" cy="132" r="16" fill="url(#wniks)" stroke="#45453f" stroke-width="1"/> <circle cx="54" cy="132" r="12" fill="none" stroke="#fff" stroke-width=".7" opacity=".4"/> <circle cx="54" cy="132" r="10.5" fill="url(#wmouths)" stroke="#000" stroke-width="1"/> <circle cx="54" cy="132" r="5" fill="#000"/> <path d="M47 126 Q51 123 56 124" stroke="#888" stroke-width="1" fill="none" opacity=".7"/> <path d="M38 192 L132 192 L136 198 L34 198 Z" fill="url(#wtops)"/> <rect x="34" y="198" width="102" height="7" fill="url(#woaks)" filter="url(#wgrains)" stroke="#4a2608" stroke-width=".8"/> <path d="M58 205 L112 205 L104 222 L66 222 Z" fill="url(#wsides)" filter="url(#wgrains)"/> <path d="M58 205 Q62 216 66 222" fill="none" stroke="#3e1f06" stroke-width="1"/> <g class="wcrank"> <ellipse cx="124" cy="124" rx="3" ry="5" fill="url(#wniks)"/> <rect x="124" y="121.5" width="20" height="5" rx="2" fill="url(#wbrs)"/> <rect x="141" y="112" width="8" height="22" rx="3.5" fill="url(#wblks)"/> </g> <path d="M54 58 L42 58 Q37 58 37 52" fill="none" stroke="url(#wniks)" stroke-width="3.4" stroke-linecap="round"/> <path class="ccord" d="M54 176 C 18 178, 14 84, 34 52" fill="none" stroke="#5c4a36" stroke-width="2.2"/> <path class="ccord" d="M54 176 C 18 178, 14 84, 34 52" fill="none" stroke="#9a8466" stroke-width=".7" stroke-dasharray="1.5 2" opacity=".8"/> <path class="ccord2" d="M54 176 C 12 186, 2 70, 22 30" fill="none" stroke="#5c4a36" stroke-width="2.2"/> <g class="cear"> <rect x="32" y="48" width="10" height="6" rx="2" fill="url(#wniks)"/> <path d="M32.5 54 L41.5 54 L43.5 86 L30.5 86 Z" fill="url(#wblks)"/> <path d="M30.5 86 L43.5 86 Q52 90 51 100 L23 100 Q22 90 30.5 86 Z" fill="url(#wblks)"/> <ellipse cx="37" cy="100" rx="14" ry="3.6" fill="#0c0c0c" stroke="#4a4a4a" stroke-width=".8"/> <path d="M35 57 L35.8 84" stroke="#9a9a9a" stroke-width="1" opacity=".55"/> </g> </svg> Call Family</button>
+  <button class="btn callbtn" style="position:relative" onclick="press(this,()=>openCallPage())">Talk Directly<span class="badge" id="tdbadge"></span></button>
 </nav>
 
 <div class="page" id="page"><canvas id="zap"></canvas>
@@ -699,9 +713,9 @@ nav .btn{padding:11px 0 12px}
       <p style="padding:8px 16px 0;font-size:14px;color:#e8dcc0;opacity:.85">Tap a character to see their traits, or to add them to a new tale.</p>
       <div class="castgrid" id="lcast"></div>
     </div>
-    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,0)">💡 Make a new tale</button><button class="small" style="flex:1 1 100%" onclick="openDrafts()">📝 My drafts<span class="dcount"></span></button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt0"></div></div>
-    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,1)">💡 Make a new tale</button><button class="small" style="flex:1 1 100%" onclick="openDrafts()">📝 My drafts<span class="dcount"></span></button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt1"></div></div>
-    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,2)">💡 Make a new tale</button><button class="small" style="flex:1 1 100%" onclick="openDrafts()">📝 My drafts<span class="dcount"></span></button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt2"></div></div>
+    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,0)">💡 Make a new tale</button><button class="small" style="flex:1 1 45%" onclick="openDrafts()">📝 My drafts<span class="dcount"></span></button><button class="small" style="flex:1 1 45%" onclick="openShared()">📥 Shared with me<span class="scount"></span></button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt0"></div></div>
+    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,1)">💡 Make a new tale</button><button class="small" style="flex:1 1 45%" onclick="openDrafts()">📝 My drafts<span class="dcount"></span></button><button class="small" style="flex:1 1 45%" onclick="openShared()">📥 Shared with me<span class="scount"></span></button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt1"></div></div>
+    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,2)">💡 Make a new tale</button><button class="small" style="flex:1 1 45%" onclick="openDrafts()">📝 My drafts<span class="dcount"></span></button><button class="small" style="flex:1 1 45%" onclick="openShared()">📥 Shared with me<span class="scount"></span></button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt2"></div></div>
   </div>
   </div>
 </div>
@@ -818,7 +832,11 @@ nav .btn{padding:11px 0 12px}
       <p>✅ Your story <b id="wsaved" style="color:#ffd27a"></b> is saved<span id="wwhere"></span>. A few last things:</p>
       <div id="wsharebox" style="display:none;border:1px solid #e8b23a;border-radius:12px;padding:10px;margin:8px 0">
         <p style="margin:0 0 6px">🔒 Right now only you can see it, on this phone. Share it when you're ready, or never. It's up to you.</p>
-        <button class="small go" onclick="shareStory()">👨‍👩‍👧 Share it with the whole family</button>
+        <p class="lbl" style="margin-top:4px">Send it to certain people:</p>
+        <div id="wsharenames"></div>
+        <button class="small go" onclick="sendStoryTo()">📤 Send it to the people I picked</button>
+        <p class="lbl">Or everyone:</p>
+        <button class="small" onclick="shareStory()">👨‍👩‍👧 Share it with the whole family</button>
       </div>
       <div id="wnewbox" style="display:none">
         <h3 style="margin-top:10px">🐾 FIRST: DRAW YOUR NEW CHARACTERS</h3>
@@ -1011,10 +1029,46 @@ nav .btn{padding:11px 0 12px}
 <div class="page" id="callpage">
   <div class="bar">
     <button class="small" onclick="$('callpage').classList.remove('on')">‹ Back</button>
-    <h2>📞 CALL</h2>
-    <button class="small" style="font-size:20px;padding:6px 12px" onclick="openHow('call')" aria-label="How calling works">ⓘ</button>
+    <h2>TALK DIRECTLY</h2>
+    <button class="small" style="font-size:20px;padding:6px 12px" onclick="openHow('call')" aria-label="How Talk Directly works">ⓘ</button>
   </div>
   <div class="list" id="clist"></div>
+</div>
+
+<!-- Talk Directly: one conversation -->
+<div class="page" id="msgpage">
+  <div class="bar">
+    <button class="small" onclick="closeThread()">‹ Back</button>
+    <h2 id="msgwho" style="font-size:18px"></h2>
+    <button class="small" id="msgcall" style="font-size:18px;padding:6px 10px" onclick="callFromThread()">📞</button>
+  </div>
+  <div style="flex:1;min-height:0;display:flex;flex-direction:column;padding:0 10px 10px">
+    <div id="msgs"></div>
+    <textarea id="msgtext" placeholder="Type here, or tap 🎤 and talk" style="width:100%;padding:12px;border-radius:12px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:18px -apple-system,Arial,sans-serif;height:84px;resize:none"></textarea>
+    <div style="display:flex;gap:8px;margin-top:6px">
+      <button class="small" id="mic-msgtext" style="flex:1;margin:0" onclick="toggleMic('msgtext')">🎤 Talk</button>
+      <button class="small go" id="msgsend" style="flex:2;margin:0;font-size:20px" onclick="sendMsg()">Send ➤</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="talebox" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="card" style="width:100%;max-height:92vh;overflow:auto">
+    <h3 id="taletitle"></h3>
+    <p id="talefrom" style="opacity:.75;font-size:15px"></p>
+    <div id="talebody" style="white-space:pre-wrap;font-size:18px;line-height:1.5"></div>
+    <button class="small go" id="taletalk" onclick="talkAboutTale()">💬 Talk about this</button>
+    <button class="small" onclick="$('talebox').classList.remove('on')">Close</button>
+  </div>
+</div>
+
+<div class="modal" id="sharedbox" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="card" style="width:100%;max-height:92vh;overflow:auto">
+    <h3>📥 SHARED WITH ME</h3>
+    <p style="font-size:15px;opacity:.85">Tales someone in the family sent just to you (or a few people). Tap one to read it.</p>
+    <div id="sharedlist"></div>
+    <button class="small" onclick="$('sharedbox').classList.remove('on')">Close</button>
+  </div>
 </div>
 
 <!-- Family calling: the call itself -->
@@ -1143,7 +1197,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-21p';
+const APP_VERSION = '2026-12-21q';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -2684,16 +2738,23 @@ async function openTreasure(f, spot, m){
 }
 // "How to" pages behind each ⓘ
 const HOWTO = {
-  call: ['📞 Calling family', `<p>Call anyone in the family for free over the internet, with just your voice or with video.</p><ol>
-    <li>On the main screen, tap <b>📞 Call Family</b>.</li>
-    <li>Find the person and tap <b>📞 Voice</b> (just talking) or <b>🎥 Video</b> (see each other).</li>
-    <li>The first time, the phone asks to use the <b>microphone</b> (and the <b>camera</b> for video). Tap <b>Allow</b>.</li>
-    <li>Their phone gets a pop-up that says <b>"📞 (your name) is calling you"</b>. When they tap it and press the green <b>Answer</b> button, you're talking.</li>
-    <li>During the call: <b>🎙️ Mute</b> turns your microphone off and on. <b>🎥 Camera</b> turns your camera on or off. <b>🔄 Flip</b> switches to the camera on the back. The red button <b>hangs up</b>.</li></ol>
-    <p><b>To GET calls:</b> tap the 🔔 <b>bell</b> on the main screen once and tap <b>Allow</b>. Only people who did this show up on the call list.</p>
-    <p><b>On iPhone</b>, Gintz Bros must be on your Home Screen (Share → Add to Home Screen) for calls to ring.</p>
-    <p>If nobody answers in about 45 seconds, they get a <b>"Missed call"</b> note. If you can't hear the other person, tap <b>🔊 Tap to hear</b>.</p>
-    <p>Calls go straight between the two phones. It uses your internet or data like a video chat does, so Wi-Fi is best.</p>`],
+  call: ['💬 Talk Directly', `<p>Text or call anyone in the family, privately. Only the people in a conversation can see it.</p>
+    <p><b>💬 TEXTING ONE PERSON</b></p><ol>
+    <li>On the main screen, tap <b>Talk Directly</b>.</li>
+    <li>Next to their name, tap <b>💬 Text</b>.</li>
+    <li>Type, or tap <b>🎤 Talk</b> and say it. Then tap <b>Send</b>.</li></ol>
+    <p><b>👥 GROUP TEXT</b></p><ol>
+    <li>Tick <b>Add to a group text</b> under each person you want.</li>
+    <li>Tap <b>💬 Text the people I picked</b> at the bottom.</li></ol>
+    <p>Your conversations show at the top of Talk Directly. A red number on the button means new messages.</p>
+    <p><b>📞 CALLING</b></p><ol>
+    <li>Tap <b>📞 Call</b> next to their name (or 📞 at the top of a conversation).</li>
+    <li>The first time, the phone asks to use the <b>microphone</b>. Tap <b>Allow</b>.</li>
+    <li>Their phone gets a pop-up that says <b>"📞 (your name) is calling you"</b>. When they press the green <b>Answer</b> button, you're talking.</li>
+    <li>During the call: <b>🎥 Camera</b> turns video on or off. <b>🎙️ Mute</b> turns your microphone off and on. <b>🔄 Flip</b> switches cameras. The red button <b>hangs up</b>.</li></ol>
+    <p><b>To GET pop-ups for calls and texts:</b> tap the 🔔 <b>bell</b> on the main screen once and tap <b>Allow</b>. On iPhone, Gintz Bros must be on your Home Screen (Share → Add to Home Screen).</p>
+    <p><b>📖 Shared tales</b> show up in your conversation and under <b>📥 Shared with me</b> in Tales. Tap <b>💬 Talk about this</b> to chat about it.</p>
+    <p>Calls use your internet or data like a video chat does, so Wi-Fi is best. Texts use almost nothing.</p>`],
   map: ['❓ How this map works', `<p>This is the family's adventure map. Here's what everything does:</p><ul>
     <li><b>Moving around:</b> drag with one finger to slide the map. Pinch two fingers apart to zoom in, together to zoom out.</li>
     <li><b>The box at the top</b> shows exactly where you are (your GPS numbers) and how high up you are. Tap ✕ to hide it.</li>
@@ -3723,7 +3784,7 @@ function openIdea(pre, page){
   picked = new Set(pre ? [pre] : []);
   if (castList.length) renderCastChips(); else loadCast().then(renderCastChips).catch(() => renderCastChips());
   ['ititle', 'istory', 'ichars', 'imoment'].forEach(id => $(id).value = '');
-  $('ipics').value = ''; newChars = []; castRoles = {}; drawNewChars(); wWho = 'me'; drawWho();
+  $('ipics').value = ''; newChars = []; castRoles = {}; drawNewChars(); wWho = 'me'; wTo = new Set(); drawWho();
   $('ideabox').classList.add('on'); setTimeout(() => $('ititle').focus(), 50);
 }
 async function makeFolder(name, parent){
@@ -3808,6 +3869,7 @@ function showScenes(){
   showNewChars();
   const mine = draft && !draft.shared;
   $('wsharebox').style.display = mine ? '' : 'none';
+  if (mine) drawShareNames();
   $('wwhere').textContent = mine ? ' in 📝 My drafts' : ' in Tales';
   $('wsaved').textContent = '"' + wTitle + '"'; $('wsaved2').textContent = wTitle; $('wscenename').textContent = wTitle + ' Scene';
   const pl = +(store.get('voicePlan') || 0);
@@ -3850,9 +3912,28 @@ async function saveFinished(){
 }
 // ===== Drafts: kept on this phone only (IndexedDB), so a tale is never lost and stays private until shared =====
 let draft = null, wWho = 'me';
+let wTo = new Set(), famList = null;
+async function family(){ if (!famList) { try { famList = (await tdFetch('/people?all=1')).people; } catch(e){ famList = []; } } return famList; }
 function drawWho(){
-  $('iwho').innerHTML = [['me', '🔒 Just me'], ['family', '👨‍👩‍👧 Whole family']].map(([k, l]) => `<button class="chip${wWho === k ? ' on' : ''}" onclick="wWho='${k}';drawWho()">${l}</button>`).join('');
-  $('iwhonote').textContent = wWho === 'me' ? 'Only you see it. It stays on this phone until you share it.' : 'The family sees your idea on the Ideas page and can help.';
+  $('iwho').innerHTML = [['me', '🔒 Just me'], ['some', '👤 Certain people'], ['family', '👨‍👩‍👧 Whole family']].map(([k, l]) => `<button class="chip${wWho === k ? ' on' : ''}" onclick="wWho='${k}';drawWho()">${l}</button>`).join('')
+    + (wWho === 'some' ? '<div id="iwhonames" style="margin-top:4px"></div>' : '');
+  $('iwhonote').textContent = wWho === 'me' ? 'Only you see it. It stays on this phone until you share it.'
+    : wWho === 'some' ? 'Tap the people to send it to. It stays private on your phone while you work, then the finished story goes only to them.'
+    : 'The family sees your idea on the Ideas page and can help.';
+  if (wWho === 'some') family().then(ps => { const box = $('iwhonames'); if (box) box.innerHTML = ps.length ? ps.map(p => `<button class="chip${wTo.has(p.email) ? ' on' : ''}" onclick="wTo.has('${p.email}')?wTo.delete('${p.email}'):wTo.add('${p.email}');drawWho()">${callEsc(p.name)}</button>`).join('') : 'Could not load the family list.'; });
+}
+function drawShareNames(){
+  family().then(ps => { $('wsharenames').innerHTML = ps.map(p => `<button class="chip${wTo.has(p.email) ? ' on' : ''}" onclick="wTo.has('${p.email}')?wTo.delete('${p.email}'):wTo.add('${p.email}');drawShareNames()">${callEsc(p.name)}</button>`).join(''); });
+}
+async function sendStoryTo(){
+  if (!draft || !lastBody) return;
+  if (!wTo.size) { alert('Tap the names of the people to send it to first.'); return; }
+  try {
+    await tdFetch('/send', { to: [...wTo], text: '', tale: { title: wTitle, body: lastBody, page: wPage } });
+    draft.sentTo = [...new Set((draft.sentTo || []).concat([...wTo]))]; draft.to = [...wTo]; await saveDraft();
+    const names = (await family()).filter(p => wTo.has(p.email)).map(p => p.name.split(' ')[0]).join(', ');
+    alert(`Sent "${wTitle}" to ${names}. Only they can see it. It's in their 📥 Shared with me, and you can talk about it in Talk Directly.`);
+  } catch(e){ alert('Could not send it: ' + e.message); }
 }
 function draftDB(){
   return new Promise((ok, no) => { const r = indexedDB.open('gintzDrafts', 1);
@@ -3886,7 +3967,7 @@ async function resumeDraft(id){
   draft = d; wTitle = d.title; wPage = d.page || 0; storyPrompt = d.storyPrompt || ''; lastCover = d.lastCover || '';
   lastCast = d.lastCast || []; lastNew = d.lastNew || []; lastScenes = d.lastScenes || []; lastBody = d.body || '';
   lastParts = lastBody ? splitStory(lastBody, partSize()) : [];
-  $('wstory').value = d.story || ''; $('wname').value = d.title; pickPage(wPage);
+  $('wstory').value = d.story || ''; $('wname').value = d.title; pickPage(wPage); wTo = new Set(d.to || []);
   $('draftsbox').classList.remove('on');
   if (d.step >= 4) showScenes();
   wstep(d.step || 2); $('wizard').classList.add('on');
@@ -4009,7 +4090,7 @@ async function postIdea(){
       + `Keep the story and the scene list separate, so the story can be copied into the voice app by itself.`;
     wPage = ideaPage != null ? ideaPage : (/t[\s-]*dub/i.test(title + ' ' + lastCast.join(' ')) ? 0 : 2); pickPage(wPage);
     $('wstory').value = ''; $('wname').value = title;
-    draft = { id: 'd' + Date.now(), title, who: wWho, page: wPage, step: 2, created: Date.now(), storyPrompt, lastCover, lastCast, lastNew: nc, story: '', shared: false };
+    draft = { id: 'd' + Date.now(), title, who: wWho, to: [...wTo], page: wPage, step: 2, created: Date.now(), storyPrompt, lastCover, lastCast, lastNew: nc, story: '', shared: false };
     await saveDraft();
     wstep(2); $('wizard').classList.add('on');
   } catch(e){ alert('Could not save the idea: ' + e.message); }
@@ -4085,29 +4166,135 @@ const callEl = id => $(id);
 function callShow(btns){ ['cbhear','cbmute','cbcam','cbflip','cbdecl','cbans','cbhang'].forEach(b => $(b).hidden = !btns.includes(b)); }
 function callStatus(t){ $('cst').textContent = t; }
 
+async function tdFetch(path, body){
+  const t = await getToken();
+  const r = await fetch(PUSH + path, body ? { method: 'POST', headers: { Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
+    : { headers: { Authorization: 'Bearer ' + t } });
+  if (!r.ok) throw new Error(r.status === 403 ? 'this Gmail is not on the family list' : 'the helper said ' + r.status);
+  return r.json();
+}
+let tdPicked = new Set();
 async function openCallPage(){
   $('callpage').classList.add('on');
   const l = $('clist');
   l.innerHTML = '<div class="cnote">Looking for family…</div>';
   try {
-    const t = await getToken();
-    const r = await fetch(PUSH + '/people', { headers: { Authorization: 'Bearer ' + t } });
-    if (!r.ok) throw new Error(r.status === 403 ? 'this Gmail is not on the family list' : 'the helper said ' + r.status);
-    const { people } = await r.json();
+    const [{ people }, inbox] = await Promise.all([tdFetch('/people?all=1'), tdFetch('/inbox').catch(() => ({ threads: [] }))]);
+    call.people = people; call.inbox = inbox; tdPicked = new Set();
+    tdBadge(inbox.unread || 0);
     const mine = window.Notification && Notification.permission === 'granted' && store.get('alertsSaved');
     let h = '';
-    if (!people.length) h += '<div class="cnote">Nobody can get calls yet. 😕<br><br>A person shows up here after they tap the 🔔 <b>bell</b> on the main screen of their phone and say <b>Allow</b>.</div>';
-    call.people = people;
+    if (inbox.threads && inbox.threads.length) {
+      h += '<div class="chead">💬 YOUR CONVERSATIONS</div>';
+      inbox.threads.forEach(t => {
+        h += `<button class="cthread" onclick="openThread('${t.tid}')"><div style="min-width:0"><div class="w">${callEsc(t.who.map(n => n.split(' ')[0]).join(', '))}</div><div class="l">${callEsc(t.last || '')}</div></div>${t.unread ? `<span class="u">${t.unread}</span>` : ''}</button>`;
+      });
+    }
+    h += '<div class="chead">👨‍👩‍👧 FAMILY</div>';
     people.forEach((p, i) => {
       h += `<div class="cperson"><div class="nm">${callEsc(p.name)}</div><div class="row">
-        <button class="cvoice" onclick="callPerson(${i},false)">📞 Voice</button>
-        <button class="cvideo" onclick="callPerson(${i},true)">🎥 Video</button></div></div>`;
+        <button class="ctext" onclick="textPerson(${i})">💬 Text</button>
+        <button class="cvoice" onclick="callPerson(${i},false)" ${p.canCall ? '' : 'disabled'}>📞 Call</button></div>
+        ${p.canCall ? '' : '<div style="font-size:14px;opacity:.7">Can\'t get calls yet (they haven\'t tapped the 🔔 bell). Texts still reach them when they open the app.</div>'}
+        <label class="cpick"><input type="checkbox" onchange="tdPick(${i}, this.checked)"> Add to a group text</label></div>`;
     });
-    if (!mine) h += '<div class="cnote" style="color:#ffd27a">⚠️ So family can call <b>you</b> too, go back to the main screen and tap the 🔔 bell.</div>';
-    h += '<div class="cnote" style="opacity:.7">Only people who turned on the 🔔 bell are on this list. Tap ⓘ at the top for help.</div>';
+    h += '<button class="small go" id="tdgroup" style="display:none;font-size:20px;padding:16px" onclick="textPicked()">💬 Text the people I picked</button>';
+    if (!mine) h += '<div class="cnote" style="color:#ffd27a">⚠️ To get pop-ups for calls and texts, go back to the main screen and tap the 🔔 bell.</div>';
+    h += '<div class="cnote" style="opacity:.7">Texts here are private: only the people in that conversation see them. Tap ⓘ at the top for help.</div>';
     l.innerHTML = h;
   } catch(e){ l.innerHTML = `<div class="cnote">Couldn't load the family list (${callEsc(e.message)}). Check your internet and try again.</div>`; }
 }
+function tdPick(i, on){ const p = call.people[i]; on ? tdPicked.add(p.email) : tdPicked.delete(p.email); const b = $('tdgroup'); b.style.display = tdPicked.size ? '' : 'none'; b.textContent = tdPicked.size > 1 ? `💬 Text the ${tdPicked.size} people I picked` : '💬 Text the person I picked'; }
+function textPerson(i){ const p = call.people[i]; openThread(null, [p.email], [p.name]); }
+function textPicked(){ const ps = call.people.filter(p => tdPicked.has(p.email)); openThread(null, ps.map(p => p.email), ps.map(p => p.name)); }
+// one conversation
+let th = null, thTimer = null;
+async function openThread(tid, to, names){
+  th = { tid, to: to || [], names: names || [], msgs: [], me: '' };
+  $('msgwho').textContent = names ? names.map(n => n.split(' ')[0]).join(', ') : 'Loading…';
+  $('msgs').innerHTML = ''; $('msgtext').value = '';
+  $('msgpage').classList.add('on');
+  await loadThread();
+  clearInterval(thTimer); thTimer = setInterval(() => { if (document.visibilityState === 'visible') loadThread().catch(() => {}); }, 6000);
+}
+function closeThread(){ stopMic(); clearInterval(thTimer); $('msgpage').classList.remove('on'); th = null; if ($('callpage').classList.contains('on')) openCallPage(); else tdRefresh(); }
+async function loadThread(){
+  if (!th || !th.tid) { drawMsgs(); return; }
+  const d = await tdFetch('/thread', { tid: th.tid });
+  th.me = d.me; th.to = d.members.filter(m => m !== d.me); th.msgs = d.msgs; th.nm = d.names;
+  $('msgwho').textContent = th.to.map(m => (d.names[m] || m).split(' ')[0]).join(', ');
+  drawMsgs();
+}
+function drawMsgs(){
+  const box = $('msgs'), atEnd = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+  if (!th.msgs.length) { box.innerHTML = '<div class="cnote" style="opacity:.7">No messages yet. Say hi! Only the people named at the top will see this.</div>'; return; }
+  const group = th.to.length > 1;
+  box.innerHTML = th.msgs.map((m, i) => {
+    const me = m.from === th.me;
+    return `<div class="mb${me ? ' me' : ''}">${!me && group ? `<div class="by">${callEsc(m.name.split(' ')[0])}</div>` : ''}${callEsc(m.text || '')}${m.tale ? `<button class="tl" onclick="openTale(${i})">📖 ${callEsc(m.tale.title)}<br><span style="font-size:14px;opacity:.8">Tap to read it</span></button>` : ''}<div class="by" style="margin:4px 0 0;text-align:right">${new Date(m.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</div></div>`;
+  }).join('');
+  if (atEnd || !box.dataset.n || +box.dataset.n !== th.msgs.length) box.scrollTop = box.scrollHeight;
+  box.dataset.n = th.msgs.length;
+}
+async function sendMsg(extra){
+  stopMic();
+  const text = $('msgtext').value.trim();
+  if (!th || (!text && !extra)) return;
+  $('msgsend').textContent = 'Sending…';
+  try {
+    const d = await tdFetch('/send', Object.assign({ to: th.to, text, tid: th.tid || undefined }, extra || {}));
+    th.tid = d.tid; $('msgtext').value = '';
+    await loadThread();
+  } catch(e){ alert('Could not send: ' + e.message); }
+  $('msgsend').textContent = 'Send ➤';
+}
+function callFromThread(){
+  if (!th || th.to.length !== 1) { alert('Calls are one person at a time for now. Go back and tap 📞 Call next to their name.'); return; }
+  const p = (call.people || []).find(x => x.email === th.to[0]);
+  if (p && !p.canCall) { alert('They can\'t get calls yet: they need to tap the 🔔 bell on their main screen.'); return; }
+  startCall(th.to[0], ((th.nm && th.nm[th.to[0]]) || (p && p.name) || 'Family').split(' ')[0], false);
+}
+// shared tales
+let taleOpen = null;
+function openTale(i){ const m = th.msgs[i]; taleOpen = { tid: th.tid, m }; showTale(m.tale.title, m.name, m.at, m.tale.body); $('taletalk').hidden = true; }
+function showTale(title, from, at, body){
+  $('taletitle').textContent = '📖 ' + title; $('talefrom').textContent = `Shared by ${from.split(' ')[0]} · ${new Date(at).toLocaleDateString()}`;
+  $('talebody').textContent = body || '(No story text yet.)'; $('taletalk').hidden = false; $('talebox').classList.add('on');
+}
+async function openShared(){
+  $('sharedlist').innerHTML = '<p style="opacity:.7">Loading…</p>'; $('sharedbox').classList.add('on');
+  try {
+    const d = await tdFetch('/inbox'); call.inbox = d;
+    $('sharedlist').innerHTML = d.shares && d.shares.length ? d.shares.map((x, i) => `<button class="cthread" style="margin:6px 0" onclick="readShared(${i})"><div><div class="w">📖 ${callEsc(x.title)}</div><div class="l">from ${callEsc(x.from)} · ${new Date(x.at).toLocaleDateString()}</div></div></button>`).join('')
+      : '<p style="opacity:.8">Nothing shared with you yet.</p>';
+  } catch(e){ $('sharedlist').innerHTML = `<p>Couldn't load (${callEsc(e.message)}).</p>`; }
+}
+async function readShared(i){
+  const x = call.inbox.shares[i];
+  try {
+    const d = await tdFetch('/thread', { tid: x.tid });
+    const m = d.msgs.find(y => y.id === x.mid);
+    if (!m) { alert('That tale is no longer there.'); return; }
+    taleOpen = { tid: x.tid, m }; $('sharedbox').classList.remove('on');
+    showTale(m.tale.title, m.name, m.at, m.tale.body);
+  } catch(e){ alert('Could not open it: ' + e.message); }
+}
+function talkAboutTale(){ if (!taleOpen) return; $('talebox').classList.remove('on'); openThread(taleOpen.tid); }
+// red number on the Talk Directly button
+function tdBadge(n){ const b = $('tdbadge'); if (!b) return; b.textContent = n > 99 ? '99+' : n; b.classList.toggle('on', n > 0); }
+async function tdRefresh(){
+  if (!store.get('signedIn') || !token) return;
+  try { const d = await tdFetch('/inbox'); call.inbox = d; tdBadge(d.unread || 0);
+    document.querySelectorAll('.scount').forEach(e => e.textContent = d.shares && d.shares.length ? ` (${d.shares.length})` : ''); } catch(e){}
+}
+setTimeout(tdRefresh, 2500);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tdRefresh(); });
+(function openMsgFromAlert(){
+  const tid = new URLSearchParams(location.search).get('msg');
+  if (!tid) return;
+  history.replaceState(null, '', location.pathname);
+  setTimeout(() => { if (store.get('signedIn')) openThread(tid); }, 900);
+})();
 function callPerson(i, video){ const p = (call.people || [])[i]; if (p) startCall(p.email, p.name.split(' ')[0], video); }
 function callEsc(s){ return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
@@ -4306,7 +4493,7 @@ function incomingCall(room, from, video, when){
   if (!room || call.on) return;
   if (call.lastRoom === room) return;
   call.lastRoom = room;
-  if (when && Date.now() - when > 50000) { alert(`📞 You missed a call from ${from}.\n\nTap 📞 Call on the main screen to call back.`); return; }
+  if (when && Date.now() - when > 50000) { alert(`📞 You missed a call from ${from}.\n\nTap Talk Directly on the main screen to call back.`); return; }
   openScreen(from, video); call.caller = false; call.room = room;
   callStatus(video ? 'Video call' : 'Voice call');
   callShow(['cbdecl', 'cbans']);
@@ -4397,6 +4584,7 @@ function closeCallAlerts(){
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => {
   const d = e.data || {};
   if (d.gbcall) incomingCall(d.gbcall.room, d.gbcall.from, d.gbcall.video, d.gbcall.t);
+  if (d.gbmsg) { if (th && th.tid === d.gbmsg) loadThread().catch(() => {}); else tdRefresh(); }
   if (d.gbmissed && call.on && !call.caller && call.room === d.gbmissed && !call.answered) callEnd(`📞 You missed a call from ${call.name}.`);
 });
 // a call answered by tapping the pop-up (the app opens with ?call=...)

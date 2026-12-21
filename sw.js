@@ -60,6 +60,15 @@ self.addEventListener('push', e => {
     ])));
     return;
   }
+  // 💬 a private text (Talk Directly)
+  if (d.type === 'msg') {
+    e.waitUntil(Promise.all([
+      self.registration.showNotification(d.title || '💬 New message', { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png',
+        tag: 'gb-msg-' + d.tid, renotify: true, vibrate: [200, 100, 200], data: { msg: d.tid } }),
+      self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => list.forEach(c => c.postMessage({ gbmsg: d.tid })))
+    ]));
+    return;
+  }
   e.waitUntil(self.registration.showNotification(d.title || 'Gintz Bros', {
     body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'gb-' + (d.section || 'msg'),
     renotify: true, data: { section: d.section || '' } }));
@@ -71,6 +80,8 @@ self.addEventListener('notificationclick', e => {
   if (data.call) {
     const c = data.call;
     url = './?' + new URLSearchParams({ call: c.room, from: c.from, video: c.video ? '1' : '0', t: String(c.t || Date.now()) });
+  } else if (data.msg) {
+    url = './?msg=' + encodeURIComponent(data.msg);
   } else {
     const sec = data.section;
     url = './' + (sec ? '?open=' + encodeURIComponent(sec) : '');
