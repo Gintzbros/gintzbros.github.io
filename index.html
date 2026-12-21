@@ -289,6 +289,9 @@ nav .btn{padding:11px 0 12px}
 .pager{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .pager::-webkit-scrollbar{display:none}
 .pane{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;min-height:0}
+/* the Map and Radio pages only belong in Adventure (this must come after .pane, or they show up in every section) */
+.pane.advonly{display:none}
+.adv .pane.advonly{display:flex}
 .castgrid{flex:1;min-height:0;overflow:auto;padding:12px 14px calc(env(safe-area-inset-bottom) + 20px);display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
 .cchar{cursor:pointer;background:rgba(30,27,24,.8);border:1px solid rgba(232,178,58,.25);border-radius:14px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .cchar img,.cchar .ph{width:100%;aspect-ratio:1;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:44px;background:#221d18}
@@ -1096,7 +1099,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-21f';
+const APP_VERSION = '2026-12-21g';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
