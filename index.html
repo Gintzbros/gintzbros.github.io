@@ -1047,7 +1047,7 @@ nav .btn{padding:11px 0 12px}
     <textarea id="msgtext" placeholder="Type here, or tap 🎤 and talk" style="width:100%;padding:12px;border-radius:12px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:18px -apple-system,Arial,sans-serif;height:84px;resize:none"></textarea>
     <div style="display:flex;gap:8px;margin-top:6px">
       <button class="small" id="mic-msgtext" style="flex:1;margin:0" onclick="toggleMic('msgtext')">🎤 Talk</button>
-      <button class="small go" id="msgsend" style="flex:2;margin:0;font-size:20px" onclick="sendMsg()">Send ➤</button>
+      <button class="small go" id="msgsend" style="flex:2;margin:0;font-size:20px" onclick="sendDirect()">Send ➤</button>
     </div>
   </div>
 </div>
@@ -1197,7 +1197,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-21q';
+const APP_VERSION = '2026-12-21r';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -4179,8 +4179,8 @@ async function openCallPage(){
   const l = $('clist');
   l.innerHTML = '<div class="cnote">Looking for family…</div>';
   try {
-    const [{ people }, inbox] = await Promise.all([tdFetch('/people?all=1'), tdFetch('/inbox').catch(() => ({ threads: [] }))]);
-    call.people = people; call.inbox = inbox; tdPicked = new Set();
+    const [{ people, me }, inbox] = await Promise.all([tdFetch('/people?all=1'), tdFetch('/inbox').catch(() => ({ threads: [] }))]);
+    call.people = people; call.me = me; call.inbox = inbox; tdPicked = new Set();
     tdBadge(inbox.unread || 0);
     const mine = window.Notification && Notification.permission === 'granted' && store.get('alertsSaved');
     let h = '';
@@ -4210,17 +4210,29 @@ function textPicked(){ const ps = call.people.filter(p => tdPicked.has(p.email))
 // one conversation
 let th = null, thTimer = null;
 async function openThread(tid, to, names){
+  // already have a conversation with exactly these people? open that one, so the old messages show
+  if (!tid && to) {
+    const had = ((call.inbox && call.inbox.threads) || []).find(t => { const o = (t.members || []).filter(m => m !== call.me); return o.length === to.length && to.every(e => o.includes(e)); });
+    if (had) tid = had.tid;
+  }
+  clearInterval(thTimer);
   th = { tid, to: to || [], names: names || [], msgs: [], me: '' };
   $('msgwho').textContent = names ? names.map(n => n.split(' ')[0]).join(', ') : 'Loading…';
   $('msgs').innerHTML = ''; $('msgtext').value = '';
   $('msgpage').classList.add('on');
-  await loadThread();
+  const mine = th;
+  try { await loadThread(); }
+  catch(e){ if (th === mine) $('msgs').innerHTML = `<div class="cnote">Couldn't load the messages (${callEsc(e.message)}). Check your internet. It will keep trying.</div>`; }
+  if (th !== mine) return;   // they already tapped Back
   clearInterval(thTimer); thTimer = setInterval(() => { if (document.visibilityState === 'visible') loadThread().catch(() => {}); }, 6000);
 }
 function closeThread(){ stopMic(); clearInterval(thTimer); $('msgpage').classList.remove('on'); th = null; if ($('callpage').classList.contains('on')) openCallPage(); else tdRefresh(); }
 async function loadThread(){
-  if (!th || !th.tid) { drawMsgs(); return; }
+  if (!th) return;
+  if (!th.tid) { drawMsgs(); return; }
+  const mine = th;
   const d = await tdFetch('/thread', { tid: th.tid });
+  if (th !== mine) return;   // they went back or opened another conversation while this was loading
   th.me = d.me; th.to = d.members.filter(m => m !== d.me); th.msgs = d.msgs; th.nm = d.names;
   $('msgwho').textContent = th.to.map(m => (d.names[m] || m).split(' ')[0]).join(', ');
   drawMsgs();
@@ -4236,17 +4248,18 @@ function drawMsgs(){
   if (atEnd || !box.dataset.n || +box.dataset.n !== th.msgs.length) box.scrollTop = box.scrollHeight;
   box.dataset.n = th.msgs.length;
 }
-async function sendMsg(extra){
+async function sendDirect(extra){
   stopMic();
   const text = $('msgtext').value.trim();
   if (!th || (!text && !extra)) return;
-  $('msgsend').textContent = 'Sending…';
+  const mine = th;
+  $('msgsend').textContent = 'Sending…'; $('msgsend').disabled = true;   // a double tap must not send it twice
   try {
     const d = await tdFetch('/send', Object.assign({ to: th.to, text, tid: th.tid || undefined }, extra || {}));
-    th.tid = d.tid; $('msgtext').value = '';
-    await loadThread();
+    mine.tid = d.tid;
+    if (th === mine) { $('msgtext').value = ''; await loadThread().catch(() => {}); }
   } catch(e){ alert('Could not send: ' + e.message); }
-  $('msgsend').textContent = 'Send ➤';
+  $('msgsend').textContent = 'Send ➤'; $('msgsend').disabled = false;
 }
 function callFromThread(){
   if (!th || th.to.length !== 1) { alert('Calls are one person at a time for now. Go back and tap 📞 Call next to their name.'); return; }
