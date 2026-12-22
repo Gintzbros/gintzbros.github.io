@@ -306,14 +306,15 @@ nav .btn{padding:11px 0 12px}
 /* the Map and Radio pages only belong in Adventure (this must come after .pane, or they show up in every section) */
 .pane.advonly{display:none}
 .adv .pane.advonly{display:flex}
-.castgrid{flex:1;min-height:0;overflow:auto;padding:12px 14px calc(env(safe-area-inset-bottom) + 20px);display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
-.cchar{cursor:pointer;background:rgba(30,27,24,.8);border:1px solid rgba(232,178,58,.25);border-radius:14px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-.cchar img,.cchar .ph{width:100%;aspect-ratio:1;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:44px;background:#221d18}
-.cchar .nm{padding:8px 10px 2px;font-weight:700;font-size:15px;color:#ffd27a}
-.cchar .ds{padding:0 10px 10px;font-size:12px;opacity:.8;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.castgrid{flex:1;min-height:0;overflow:auto;padding:12px 14px calc(env(safe-area-inset-bottom) + 20px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:max-content;gap:12px;align-content:start}
+.cchar{display:flex;flex-direction:column;cursor:pointer;background:rgba(30,27,24,.8);border:1px solid rgba(232,178,58,.25);border-radius:14px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.cchar img,.cchar .ph{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;display:flex;align-items:center;justify-content:center;font-size:44px;background:#221d18}
+.cchar .nm{order:-1;padding:10px 8px;font-weight:800;font-size:19px;line-height:1.2;text-align:center;color:#ffd27a;background:#1a1714;overflow-wrap:anywhere}
+.cchar .ds{margin:8px 10px 10px;font-size:14px;opacity:.9;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .chip{display:inline-block;margin:4px 6px 4px 0;padding:8px 12px;border-radius:18px;border:1px solid #6b5e4e;background:#1a1714;color:#f3e7c9;font-size:14px}
 .chip.on{background:#4a3420;border-color:#e8b23a;color:#ffd27a}
 .ctile{display:inline-flex;flex-direction:column;align-items:center;width:88px;margin:4px 6px 4px 0;padding:6px 4px;border-radius:12px;border:2px solid #6b5e4e;background:#1a1714;color:#f3e7c9;font-size:13px;vertical-align:top}
+.ctile div:last-child{order:-1;font-weight:700;color:#ffd27a;line-height:1.2;margin-bottom:6px;text-align:center;overflow-wrap:anywhere}
 .ctile .cp{width:72px;height:72px;border-radius:10px;background:#141210 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:30px}
 .ctile.on{border-color:#e8b23a;background:#4a3420;color:#ffd27a}
 .ctile.on .cp::after{content:'✓';font-size:28px;color:#ffd27a;text-shadow:0 0 6px #000}
@@ -1276,7 +1277,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-21w';
+const APP_VERSION = '2026-12-21x';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
