@@ -819,7 +819,9 @@ nav .btn{padding:11px 0 12px}
           <li>Ask for changes until you like the story ("make it funnier").</li>
           <li>Then type <b>kit</b>. Claude puts the whole story kit in one box. Tap the <b>copy</b> button on that box.</li>
           <li>Come back here, tap <b>I have my story</b> and <b>paste the kit</b>. Do this first, so your story is safe.</li>
-          <li>Then open ChatGPT, tap <b>+</b> and add <b class="wattach" style="color:#ffd27a"></b>. <b>Paste the same kit</b> and send. It draws all 5 pictures. If it stops after one, type <b>next</b>.</li>
+          <li>Then open ChatGPT, tap <b>+</b> and add <b class="wattach" style="color:#ffd27a"></b>. <b>Paste the same kit</b> and send. It draws a Cast picture of each new character, the cover and 4 scenes. If it stops, type <b>next</b>.</li>
+          <li>When the pictures are done, it gives you a <b>zip</b> with everything labeled. Tap it and choose <b>Save to Files</b>.</li>
+          <li>Come back here and tap <b>📦 Add the zip</b>. The app puts every picture where it goes.</li>
         </ol>
         <button class="small go" id="wclaude" style="font-size:18px;padding:18px 10px" onclick="openAI('claude', kitPrompt(), 'wclaude', '✍️ Write my story in Claude')">✍️ Write my story in Claude</button>
       </div>
@@ -828,10 +830,12 @@ nav .btn{padding:11px 0 12px}
           <li>Tap the button below. ChatGPT opens with everything filled in. (If the box is empty, press and hold in it and tap <b>Paste</b>.)</li>
           <li><b>Before you tap send</b>, tap <b>+</b> and add <b class="wattach" style="color:#ffd27a"></b>. That's how it knows what to draw.</li>
           <li>It writes the story first. Ask for changes until you like it ("make it funnier").</li>
-          <li>Copy its <b>whole story answer</b>. You'll paste it here on the next page.</li>
-          <li>Then type <b>draw</b>. It makes the cover and 4 scenes. If it stops after one, type <b>next</b>. Save each picture to your phone.</li>
+          <li>Then type <b>draw</b>. It draws a Cast picture of each new character, the cover and 4 scenes. If it stops, type <b>next</b>.</li>
+          <li>When the pictures are done, it gives you a <b>zip</b> with everything labeled. Tap it and choose <b>Save to Files</b>.</li>
+          <li>Come back here, tap <b>I have my story</b>, then <b>📦 Add the zip</b>. The app sorts out the story and the pictures.</li>
+          <li><b>No zip?</b> Copy its whole story answer and paste it on the next page. Save each picture to your phone.</li>
         </ol>
-        <button class="small go" id="wall" style="font-size:18px;padding:18px 10px" onclick="openAI('chatgpt', allPrompt(), 'wall', '✨ Story + all 5 pictures in ChatGPT')">✨ Story + all 5 pictures in ChatGPT</button>
+        <button class="small go" id="wall" style="font-size:18px;padding:18px 10px" onclick="openAI('chatgpt', allPrompt(), 'wall', '✨ Story + all the pictures in ChatGPT')">✨ Story + all the pictures in ChatGPT</button>
       </div>
       <button class="small" id="wcopystory" onclick="copyText(kitPrompt(), 'wcopystory', '📋 Copy it for another AI (like Gemini)')">📋 Copy it for another AI (like Gemini)</button>
       <button class="small go" onclick="wstep(3)">I have my story → Next</button>
@@ -844,6 +848,10 @@ nav .btn{padding:11px 0 12px}
       <div class="steps"><b>Step 3 of 4</b> · Save your story</div>
       <div class="stepbar"><i style="width:75%"></i></div>
       <h3>📖 SAVE YOUR STORY</h3>
+      <p>Got a <b>zip</b> from ChatGPT? Add it here:</p>
+      <button class="small go" onclick="$('wzip').click()">📦 Add the zip</button>
+      <input type="file" id="wzip" accept=".zip,application/zip,application/x-zip-compressed" hidden onchange="addPics(this)">
+      <div id="wzipnote"></div>
       <p class="lbl">Your tale's name (change it if you like)</p>
       <input id="wname" type="text" maxlength="100" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif">
       <p class="lbl">Which page does it go on?</p>
@@ -871,8 +879,19 @@ nav .btn{padding:11px 0 12px}
         <p class="lbl">Or everyone:</p>
         <button class="small" onclick="shareStory()">👨‍👩‍👧 Share it with the whole family</button>
       </div>
+      <h3 style="margin-top:10px">🎨 1. YOUR PICTURES</h3>
+      <p style="font-size:15px"><b id="wpiccount">5</b> in all: a Cast picture of each new character, one cover, and 4 scenes that show while the story plays.</p>
+      <button class="small go" onclick="$('wzip').click()">📦 Add the zip from ChatGPT</button>
+      <p style="margin-top:14px"><b>No zip?</b> Save the pictures to your phone, then pick them all here, in the order ChatGPT drew them:</p>
+      <button class="small" onclick="$('wpics').click()">📥 Add my pictures</button>
+      <input type="file" id="wpics" accept="image/*" multiple hidden onchange="addPics(this)">
+      <div id="wpicrows"></div>
+      <p style="margin-top:14px"><b>Don't have them yet?</b> Tap this, attach <b id="wattach2" style="color:#ffd27a"></b> with the <b>+</b>, and send. (Box empty? Press and hold in it and tap <b>Paste</b>.) If it stops after one, type <b>next</b>.</p>
+      <div class="wpack"></div>
+      <button class="small" id="wdrawall" onclick="openAI('chatgpt', drawAllPrompt(), 'wdrawall', '🎨 Draw them all in ChatGPT')">🎨 Draw them all in ChatGPT</button>
+      <details style="margin:12px 0"><summary style="font-size:16px;padding:10px 0;color:#ffd27a">Or draw them one at a time</summary>
       <div id="wnewbox" style="display:none">
-        <h3 style="margin-top:10px">🐾 FIRST: DRAW YOUR NEW CHARACTERS</h3>
+        <h3 style="margin-top:10px">🐾 YOUR NEW CHARACTERS</h3>
         <ol class="howto">
           <li>Tap <b>🎨 Draw</b>. ChatGPT opens with the words filled in. Tap <b>+</b> and attach their <b>photo</b> (if you have one) and <b>Old T Dub's picture</b> (for the style), then send.</li>
           <li>Press and hold the drawing ChatGPT makes and save it to your phone.</li>
@@ -880,16 +899,6 @@ nav .btn{padding:11px 0 12px}
         </ol>
         <div id="wnew"></div>
       </div>
-      <h3 style="margin-top:10px">🎨 1. YOUR 5 PICTURES</h3>
-      <p style="font-size:15px">One cover, and 4 scenes that show while the story plays.</p>
-      <p><b>Have them on your phone already?</b> Tap this and pick all 5 at once:</p>
-      <button class="small go" onclick="$('wpics').click()">📥 Add my pictures</button>
-      <input type="file" id="wpics" accept="image/*" multiple hidden onchange="addPics(this)">
-      <div id="wpicrows"></div>
-      <p style="margin-top:14px"><b>Don't have them yet?</b> Tap this, attach <b id="wattach2" style="color:#ffd27a"></b> with the <b>+</b>, and send. (Box empty? Press and hold in it and tap <b>Paste</b>.) If it stops after one, type <b>next</b>.</p>
-      <div class="wpack"></div>
-      <button class="small" id="wdrawall" onclick="openAI('chatgpt', drawAllPrompt(), 'wdrawall', '🎨 Draw all 5 in ChatGPT')">🎨 Draw all 5 in ChatGPT</button>
-      <details style="margin:12px 0"><summary style="font-size:16px;padding:10px 0;color:#ffd27a">Or draw them one at a time</summary>
       <ol class="howto">
         <li>Tap <b>🎨 Draw the cover in ChatGPT</b>. ChatGPT opens with the words filled in. (Claude can't draw, so pictures go to ChatGPT.)</li>
         <li>Before you tap send, tap <b>+</b> in ChatGPT and attach the pictures of <b id="wchars" style="color:#ffd27a"></b>. Also attach <b>Old T Dub's picture</b> every time, even if he's not in the story, so ChatGPT copies his drawing style. (On the Cast page, press and hold a character's picture to save it.)</li>
@@ -1267,7 +1276,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-21v';
+const APP_VERSION = '2026-12-21w';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -3973,7 +3982,7 @@ async function makeFolder(name, parent){
 }
 let lastCover = '', lastCast = [], storyPrompt = '', wTitle = '', wPage = 0;
 function wPageGuess(title){ return ideaPage != null ? ideaPage : (/t[\s-]*dub/i.test(title + ' ' + lastCast.join(' ')) ? 0 : 2); }
-function wstep(n){ if (n === 2) pickWay(store.get('aiWay') || 'claude'); if (draft && draft.step !== n) { draft.step = n; saveDraft(); } if (n === 3 && !$('wname').value.trim()) $('wname').value = wTitle; document.querySelectorAll('.wstep').forEach(el => el.classList.toggle('on', el.id === 'ws' + n)); $('wizard').querySelector('.card').scrollTop = 0; }
+function wstep(n){ if (n !== 3) $('wzipnote').innerHTML = ''; if (n === 2) pickWay(store.get('aiWay') || 'claude'); if (draft && draft.step !== n) { draft.step = n; saveDraft(); } if (n === 3 && !$('wname').value.trim()) $('wname').value = wTitle; document.querySelectorAll('.wstep').forEach(el => el.classList.toggle('on', el.id === 'ws' + n)); $('wizard').querySelector('.card').scrollTop = 0; }
 function closeWizard(){ $('wizard').classList.remove('on'); if (current === 'Tales') loadList().catch(() => {}); }
 function pickPage(i){ wPage = i; document.querySelectorAll('#wpage .chip').forEach(c => c.classList.toggle('on', +c.dataset.i === i)); }
 async function copyText(text, btnId, label){
@@ -3998,8 +4007,18 @@ function attachList(){
   const l = [...new Set(lastCast.concat(lastNew.map(c => c.file ? c.name : '')).filter(Boolean).concat('Old T Dub'))];
   return l.length > 1 ? `the pictures of ${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : `the picture of ${l[0]}`;
 }
-const PIC_RULES = style => `Make them as 5 SEPARATE pictures, one at a time, in order: the cover first, then Scene 1, 2, 3 and 4. Never put two scenes in one picture. Keep going until all 5 are done. If you can only make one per reply, make the next one when I say "next".\n`
-  + `Every picture: ${style} Old T Dub's picture is attached as the style example only: don't put him in a picture unless he's in that scene. Everyone must look the same in all 5 pictures: same face, hair, clothes and gear. Tall, phone-screen shaped. No words in the pictures.`;
+const newNames = () => lastNew.map(c => c.name).filter(Boolean);
+// What to draw, in what order, and how to hand it all back: one zip with every file labeled, so the app can sort it
+function PIC_RULES(style, withStory){
+  const nn = newNames(), n = nn.length + 5;
+  const files = nn.map(x => `Cast - ${x.replace(/[\/\\:*?"<>|]/g, '')}.png`).concat('Cover.png', 'Scene 1.png', 'Scene 2.png', 'Scene 3.png', 'Scene 4.png');
+  return `Make ${n} SEPARATE pictures, one at a time, in this order: ` + (nn.length ? `first a CAST PORTRAIT of each new character (${nn.join(', ')}), then ` : '') + `the cover, then Scene 1, 2, 3 and 4. Never put two in one picture. Keep going until all ${n} are done. If you can only make one per reply, make the next one when I say "next".\n`
+    + (nn.length ? `CAST PORTRAIT: like an ID picture. One character alone, facing front, from the shoulders up, plain simple outdoor background. Draw them from their attached photo if there is one. Then use that portrait as the guide, so they look the same in the cover and scenes.\n` : '')
+    + `Every picture: ${style} Old T Dub's picture is attached as the style example only: don't put him in a picture unless he's in that scene. Everyone must look the same in every picture: same face, hair, clothes and gear. Tall, phone-screen shaped. No words in the pictures.\n`
+    + `WHEN ALL ${n} ARE DONE, without me asking: put the actual picture files in ONE zip called "Story Pack.zip" and give me the download link. Name the files exactly: ${files.join(', ')}.`
+    + (withStory ? ` Also put in "Story.txt": the TITLE line, the whole final story word for word (never shortened), and the scene list.` : '')
+    + ` If you can't put the pictures in a zip, just say so, and I'll save them one by one.`;
+}
 // Told to every AI, so the app can cut the story into clean parts for the voice
 const VOICE_RULE = `\n\nPARAGRAPHS: Keep each paragraph short, under 500 letters, with a blank line between them. Do NOT split the story into parts or write "Part one" or "End of part one". The app cuts it into even parts for the voice and adds those words itself.`;
 // The character pictures to attach, ready to save to the phone all at once. A web page can't attach them to another app.
@@ -4045,56 +4064,142 @@ function kitPrompt(){
     + `1. The TITLE: line\n2. The whole story\n3. The line ===== SCENE PICTURES ===== and Scene 1 to Scene 4\n4. The line ${KIT_MARK}\n`
     + `5. LOOKS: one line for each character in the story, saying exactly how they look\n`
     + `6. COVER: a picture prompt that sets up the adventure and shows the characters reacting to something we can't see. Never give away the mystery or the ending\n`
-    + `7. These words, copied exactly:\nChatGPT: the story above is finished. Don't rewrite it or repeat it. Read it, then draw its pictures from the COVER and Scene 1 to 4 prompts, using LOOKS and my attached pictures for the characters. ` + PIC_RULES(CAST_STYLE);
+    + `7. These words, copied exactly:\nChatGPT: the story above is finished. Don't rewrite it or repeat it. Read it, then draw its pictures (use the COVER and Scene 1 to 4 prompts for those), using LOOKS and my attached pictures for the characters. ` + PIC_RULES(CAST_STYLE);
 }
 function allPrompt(){
   return storyPrompt + VOICE_RULE + `\n\nTHE PICTURES COME AFTER THE STORY. Do NOT draw anything yet. First write the story and the scene list, then ask me: "Do you like it? Say DRAW and I'll make the pictures." If I ask for changes, give me the whole story and scene list again.\n`
-    + `When I say draw, make the cover and the 4 scenes from the final story. The cover sets up the adventure and shows the characters reacting to something we can't see. Never give away the mystery or the ending on the cover.\n` + PIC_RULES('Use the same drawing style described above.');
+    + `When I say draw, make the pictures from the final story. The cover sets up the adventure and shows the characters reacting to something we can't see. Never give away the mystery or the ending on the cover.\n` + PIC_RULES('Use the same drawing style described above.', true);
 }
 function drawAllPrompt(){
   if (draft && draft.kit) return draft.kit; // Claude's story kit already has all the picture orders in it
   return lastCover.replace(/%%TITLE%%/g, wTitle) + `\n\nTHAT WAS THE COVER. ALSO DRAW 4 SCENES:\n\n`
     + (lastScenes.length ? lastScenes.join('\n\n') : `Pick the 4 best moments from this story, in order:\n${lastBody.slice(0, 6000)}`) + `\n\n` + PIC_RULES(CAST_STYLE);
 }
-// ---- The 5 pictures: picked all at once, kept with the draft, named and put in Tales by the app ----
-const PIC_SPOTS = ['Cover', 'Scene 1', 'Scene 2', 'Scene 3', 'Scene 4'];
+// ---- The pictures: a Cast portrait for each new character, the cover and 4 scenes ----
+// They come from ChatGPT's zip (sorted by file name) or picked by hand, and are kept with the draft.
+function spots(){
+  const base = ['Cover', 'Scene 1', 'Scene 2', 'Scene 3', 'Scene 4'];
+  return ((draft && draft.lastNew) || []).filter(c => c.name).map(c => ({ label: c.name, c, get: () => c.art || null, set: p => { c.art = p; } }))
+    .concat(base.map((label, k) => ({ label, k, get: () => ((draft && draft.pics) || [])[k] || null, set: p => { (draft.pics = draft.pics || [])[k] = p; } })));
+}
+// Reads a zip without any outside code: finds the list at the end of the file, then unpacks each piece
+async function unzip(file){
+  const buf = await file.arrayBuffer(), v = new DataView(buf), out = []; let e = buf.byteLength - 22;
+  while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('That file is not a zip.');
+  let p = v.getUint32(e + 16, true);
+  for (let n = v.getUint16(e + 10, true); n > 0; n--) {
+    if (v.getUint32(p, true) !== 0x02014b50) break;
+    const how = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), at = v.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nl)), base = name.split('/').pop();
+    p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+    if (!base || base[0] === '.' || /__MACOSX/.test(name)) continue;
+    const type = (/\.(png|jpe?g|webp|txt|md)$/i.exec(base) || [])[1]; if (!type) continue;
+    const d = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true);
+    let blob = new Blob([new Uint8Array(buf, d, size)]);
+    if (how === 8) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();
+    else if (how) continue;
+    out.push(new File([blob], base, { type: /txt|md/i.test(type) ? 'text/plain' : 'image/' + type.toLowerCase().replace('jpg', 'jpeg') }));
+  }
+  return out;
+}
+const flat = t => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+function spotFor(name, sp, zipped){
+  const n = name.replace(/\.[^.]+$/, ''), sc = /scene[\s_-]*0?([1-4])\b/i.exec(n);
+  if (sc) return sp.find(x => x.label === 'Scene ' + sc[1]);
+  if (/^cover\b/i.test(n)) return sp.find(x => x.k === 0);
+  if (!zipped && !/^cast\b/i.test(n)) return null;
+  const who = flat(n.replace(/^cast[\s_-]*/i, ''));
+  return sp.find(x => x.c && flat(x.c.name) === who) || sp.filter(x => x.c && flat(x.c.name) && who.includes(flat(x.c.name))).sort((a, b) => b.c.name.length - a.c.name.length)[0] || null;
+}
+function forgetPic(p){ if (p && p.id) { draft.picTrash = (draft.picTrash || []).concat(p.id); p.id = p.sentAs = null; } if (p) p.inCast = null; }
 async function addPics(inp){
   const files = [...inp.files]; if (!files.length || !draft) return;
-  const d = draft; d.pics = d.pics || [];
-  $('wpicrows').innerHTML = '<p>Adding your pictures…</p>';
-  let extra = 0;
-  for (const f of files) {
-    const i = PIC_SPOTS.findIndex((_, k) => !d.pics[k]);
-    if (i < 0) { extra++; continue; }
-    d.pics[i] = { file: await smallPic(f) };
+  const d = draft, note = t => ['wpicrows', 'wzipnote'].forEach(id => $(id).innerHTML = `<p>${t}</p>`);
+  note('Sorting your pictures…');
+  let list = [], zipped = false, text = '', extra = 0, unsure = 0;
+  try {
+    for (const f of files) {
+      if (/\.zip$/i.test(f.name) || /zip/.test(f.type)) { zipped = true; list.push(...await unzip(f)); } else list.push(f);
+    }
+  } catch(e){ inp.value = ''; note(''); drawPics(); alert('Could not open that zip. Save the pictures from ChatGPT one by one and tap 📥 Add my pictures instead.\n\n' + e.message); return; }
+  const loose = [], sp = spots(), pics = [];
+  for (const f of list) {
+    if (f.type === 'text/plain') { if (/story/i.test(f.name) || !text) text = await f.text(); continue; }
+    pics.push(f);
   }
-  inp.value = '';
-  if (!(await saveDraft())) alert('This phone could not save the pictures. Put them in Tales or share your story before you close the app.');
+  const put = async (x, f, sure) => { const old = x.get(); forgetPic(old); x.set({ file: await smallPic(f), sure }); };
+  for (const f of pics) { const x = spotFor(f.name, sp, zipped); if (x) await put(x, f, true); else loose.push(f); }
+  for (const f of loose) { const x = sp.find(y => !y.get()); if (x) { unsure++; await put(x, f, false); } else extra++; }
+  inp.value = ''; if (draft !== d) return;
+  if (text && !$('wstory').value.trim()) { $('wstory').value = text; storyPasted(); }
+  const ok = await saveDraft();
+  $('wzipnote').innerHTML = `<p>✅ Got ${pics.length} picture${pics.length === 1 ? '' : 's'}${text ? ' and the story' : ''}.${text ? ' Look it over, then tap Save.' : ' Now paste your story below.'}</p>`;
   drawPics();
-  if (extra) alert('There\'s room for 5 pictures: a cover and 4 scenes. To swap one, tap 🗑 on the old one, then add the new one.');
+  if (!ok) alert('This phone could not save the pictures. Finish your story before you close the app.');
+  if (zipped && !pics.length) alert('There were no pictures in that zip. Save them from ChatGPT one by one and tap 📥 Add my pictures instead.');
+  else if (extra) alert('All the spots are full. To swap a picture, tap 🗑 on the old one, then add the new one.');
+  else if (zipped && unsure) alert('The app wasn\'t sure where some of those pictures go. Check the names next to them.');
+  if (sp.some(x => x.c && x.c.keep && x.get() && x.get().sure && !x.get().inCast)) putCast(true);
 }
 function drawPics(){
-  const p = (draft && draft.pics) || [], n = p.filter(Boolean).length;
-  if (!n) { $('wpicrows').innerHTML = ''; return; }
-  const waiting = PIC_SPOTS.some((x, i) => p[i] && p[i].sentAs !== picName(i));
+  const sp = spots(), have = sp.filter(x => x.get());
+  $('wpiccount').textContent = sp.length;
+  if (!have.length) { $('wpicrows').innerHTML = ''; return; }
+  const waiting = sp.some(x => !x.c && x.get() && x.get().sentAs !== picName(x.k));
+  const cast = sp.filter(x => x.c && x.get()), castWait = cast.filter(x => x.c.keep && !x.get().inCast);
   $('wpicrows').innerHTML = '<p style="margin-top:12px">Check that each one is in the right spot. If not, change its name here:</p>'
-    + PIC_SPOTS.map((x, i) => { if (!p[i]) return ''; p[i].url = p[i].url || URL.createObjectURL(p[i].file);
+    + sp.map((x, i) => { const p = x.get(); if (!p) return ''; p.url = p.url || URL.createObjectURL(p.file);
       return `<div style="display:flex;gap:12px;align-items:center;border:1px solid #6b5e4e;border-radius:12px;padding:8px;margin:8px 0">
-        <img src="${p[i].url}" alt="${x}" style="width:84px;height:120px;object-fit:cover;border-radius:8px;flex:none">
-        <select aria-label="Which picture is this" onchange="movePic(${i},+this.value)" style="flex:1;min-width:0;font-size:18px;padding:12px 8px;border-radius:10px;border:2px solid #8a7a62;background:#141210;color:#f3e7c9">${PIC_SPOTS.map((y, k) => `<option value="${k}"${k === i ? ' selected' : ''}>${y}</option>`).join('')}</select>
-        <button class="small" aria-label="Remove ${x}" style="width:auto;margin:0;flex:none" onclick="dropPic(${i})">🗑</button></div>`; }).join('')
-    + (n < 5 ? `<p>${n} of 5 added. Tap <b>📥 Add my pictures</b> for the rest.</p>` : '')
-    + (!draft.shared ? '<p>🔒 Saved on this phone. They go into Tales with your story when you share it with the whole family. (Sending to certain people sends the story only.)</p>'
-      : waiting ? '<button class="small go" id="wputpics" onclick="putPics()">✅ Put these in Tales with my story</button>' : '<p>✅ These are in Tales with your story.</p>');
+        <img src="${p.url}" alt="${ncEsc(x.label)}" style="width:84px;height:120px;object-fit:cover;border-radius:8px;flex:none">
+        <select aria-label="Which picture is this" onchange="movePic(${i},+this.value)" style="flex:1;min-width:0;font-size:18px;padding:12px 8px;border-radius:10px;border:2px solid #8a7a62;background:#141210;color:#f3e7c9">${sp.map((y, k) => `<option value="${k}"${k === i ? ' selected' : ''}>${ncEsc(y.label)}</option>`).join('')}</select>
+        <button class="small" aria-label="Remove ${ncEsc(x.label)}" style="width:auto;margin:0;flex:none" onclick="dropPic(${i})">🗑</button></div>`; }).join('')
+    + (have.length < sp.length ? `<p>Still missing: <b>${sp.filter(x => !x.get()).map(x => ncEsc(x.label)).join(', ')}</b>.</p>` : '')
+    + (castWait.length ? `<button class="small go" id="wputcast" onclick="putCast()">👥 Put ${castWait.map(x => ncEsc(x.c.name)).join(' and ')} in the Cast</button><p style="font-size:14px;opacity:.8">The whole family can see who's in the Cast.</p>`
+      : cast.some(x => x.get().inCast) ? `<p>✅ In the Cast: ${cast.filter(x => x.get().inCast).map(x => ncEsc(x.c.name)).join(', ')}</p>` : '')
+    + (!sp.some(x => !x.c && x.get()) ? '' : !draft.shared ? '<p>🔒 The cover and scenes are saved on this phone. They go into Tales with your story when you share it with the whole family. (Sending to certain people sends the story only.)</p>'
+      : waiting ? '<button class="small go" id="wputpics" onclick="putPics()">✅ Put the cover and scenes in Tales</button>' : '<p>✅ The cover and scenes are in Tales with your story.</p>');
 }
-async function movePic(i, k){ const p = draft.pics; [p[i], p[k]] = [p[k], p[i]]; drawPics(); await saveDraft(); }
+async function movePic(i, j){
+  const sp = spots(), a = sp[i], b = sp[j], p = a.get(), o = b.get();
+  if (a.c || b.c) { forgetPic(p); forgetPic(o); } // a Cast picture and a story picture live in different places
+  if (p) p.sure = false; if (o) o.sure = false;
+  a.set(o); b.set(p); drawPics(); await saveDraft();
+}
 async function dropPic(i){
-  if (!confirm(`Remove the ${PIC_SPOTS[i]} picture?`)) return;
-  const x = draft.pics[i]; if (x.id) draft.picTrash = (draft.picTrash || []).concat(x.id);
-  draft.pics[i] = null; drawPics(); await saveDraft();
-  if (draft.shared) putPics();
+  const x = spots()[i];
+  if (!confirm(`Remove the ${x.label} picture?` + (x.c && x.get().inCast ? ' (It stays in the Cast until you add a new one.)' : ''))) return;
+  if (!x.c) forgetPic(x.get());
+  x.set(null); drawPics(); await saveDraft();
+  if (!x.c && draft.shared) putPics();
 }
-function picName(i){ return wTitle + (i ? ' Scene ' + i : ''); }
+function picName(k){ return wTitle + (k ? ' Scene ' + k : ''); }
+// Puts one character's drawing in the Cast, taking the place of their name-only entry. Keeps any traits the
+// family added there. Never replaces somebody else's character with the same name without asking.
+async function castArt(c, f){
+  const folder = await castFolder(true), name = c.name.replace(/[\/\\]/g, '-');
+  const old = ((await (await api(`/files?q=${q(`'${folder}' in parents and trashed=false`)}&pageSize=200&fields=files(id,name,description,mimeType)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json()).files || [])
+    .filter(x => (/^image\//.test(x.mimeType || '') ? x.name.replace(/\.[^.]+$/, '') : x.name).toLowerCase() === name.toLowerCase());
+  if (old.some(x => /^image\//.test(x.mimeType || '') && !(c.added && x.id === c.castId)) && !confirm(`There's already a ${c.name} with a picture in the Cast. Replace that picture with this one?`)) return false;
+  const known = old.map(x => (x.description || '').replace(/\s*\(No picture yet\.[^)]*\)/, '').trim()).find(Boolean);
+  const desc = known || c.desc || c.what || '', ext = /jpe?g/.test(f.type) ? '.jpg' : (f.name.match(/\.[^.]+$/) || ['.png'])[0];
+  const form = new FormData();
+  form.append('metadata', new Blob([JSON.stringify({ name: name + ext, parents: [folder], description: desc })], { type: 'application/json' })); form.append('file', f);
+  const made = await (await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id', { method: 'POST', body: form })).json();
+  for (const x of old) await api(`/files/${x.id}?supportsAllDrives=true`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }).catch(() => {});
+  Object.assign(c, { castId: made.id, castName: name, castDesc: desc, added: true });
+  return true;
+}
+let castBusy = false;
+async function putCast(sureOnly){
+  if (castBusy || !draft) return; castBusy = true;
+  const b = $('wputcast'); if (b) { b.disabled = true; b.textContent = 'Putting them in the Cast…'; }
+  try {
+    for (const x of spots()) { const p = x.c && x.c.keep && x.get(); if (p && !p.inCast && (p.sure || !sureOnly) && await castArt(x.c, p.file)) p.inCast = x.c.name; }
+    castList = []; loadCast().then(getPack).catch(() => {});
+  } catch(e){ alert('Could not put them in the Cast yet. The pictures are still saved on this phone. Try again in a minute.\n\n' + e.message); }
+  castBusy = false; await saveDraft(); drawPics(); showNewChars();
+}
 // Names have to match the story, so the player finds them: "My Tale" is the cover, "My Tale Scene 1" and so on
 async function putPics(){
   const d = draft, b = $('wputpics'); if (!d) return false;
@@ -4123,7 +4228,7 @@ function drawPrompt(c){
   return `Draw a character picture of ${c.name}` + (c.what ? ` (${c.what})` : '') + ` for our family story app` + (c.file ? `, from the attached picture. Work out what they are from the picture, and draw them the way described here.\n\n` : `, the way described here.\n\n`)
     + (c.traits ? `PERSONALITY (let it show in the pose and face): ${c.traits.replace(/\s+/g, ' ')}\n\n` : '')
     + `STYLE: ${CAST_STYLE} Old T Dub's picture is attached as the style example: match it exactly.` + (c.file ? ` The photo is only to show what ${c.name} looks like.\n\nKeep ${c.name}'s real colors, markings, face and shape so the family knows it's them.` : '') + `\n\n`
-    + `Show all of ${c.name}, with a simple outdoor background. Tall, phone-screen shaped picture. No words in the picture.`;
+    + `Show ${c.name} from the shoulders up, facing front like an ID picture, with a simple outdoor background. Tall, phone-screen shaped picture. No words in the picture.`;
 }
 function showNewChars(){
   const list = lastNew;
@@ -4132,24 +4237,16 @@ function showNewChars(){
     <button class="small go" id="wdr${i}" onclick="openAI('chatgpt', drawPrompt(lastNew[${i}]), 'wdr${i}', '🎨 Draw ${ncEsc(c.name).replace(/'/g, '')} in ChatGPT')">🎨 Draw ${ncEsc(c.name)} in ChatGPT</button>
     <button class="small go" id="wad${i}" onclick="addDrawing(${i})">${c.added ? '✅ In the Cast (tap to change the drawing)' : '📥 Add the drawing to the Cast'}</button>`).join('');
 }
-// Puts the ChatGPT drawing in the Cast. Replaces the name-only Cast entry, or an older drawing, with the same name.
+// One character's drawing, picked by hand
 function addDrawing(i){
   const c = lastNew[i], inp = $('ipics');
   inp.onchange = async () => {
-    const f = inp.files[0]; inp.value = ''; if (!f) return;
+    const f = inp.files[0]; if (!f) return;
     $('wad' + i).textContent = 'Adding to the Cast…';
-    try {
-      const folder = await castFolder(true), name = c.name.replace(/[\/\\]/g, '-');
-      const old = (await (await api(`/files?q=${q(`'${folder}' in parents and trashed=false`)}&pageSize=200&fields=files(id,name)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json()).files
-        .filter(x => x.name.replace(/\.[^.]+$/, '').toLowerCase() === name.toLowerCase());
-      for (const x of old) await api(`/files/${x.id}?supportsAllDrives=true`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }).catch(() => {});
-      const ext = (f.name.match(/\.[^.]+$/) || ['.png'])[0];
-      const form = new FormData();
-      form.append('metadata', new Blob([JSON.stringify({ name: name + ext, parents: [folder], description: c.desc || c.what || '' })], { type: 'application/json' }));
-      form.append('file', f);
-      const made = await (await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id', { method: 'POST', body: form })).json();
-      c.castId = made.id; c.castName = name; c.castDesc = c.desc || c.what || ''; c.added = true; saveDraft(); showNewChars(); loadCast().catch(() => {});
-    } catch(e){ alert('Could not add the drawing: ' + e.message); showNewChars(); }
+    const small = await smallPic(f); inp.value = '';
+    try { if (await castArt(c, small)) { c.art = { file: small, inCast: c.name }; loadCast().catch(() => {}); } }
+    catch(e){ alert('Could not add the drawing: ' + e.message); }
+    await saveDraft(); showNewChars(); drawPics();
   };
   inp.click();
 }
@@ -4276,23 +4373,25 @@ function draftDB(){
 async function draftDo(mode, fn){ const db = await draftDB(); return new Promise((ok, no) => { const t = db.transaction('drafts', mode); const r = fn(t.objectStore('drafts')); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => no(t.error); }); }
 // Photos are kept as plain data (iPhones can refuse to save picture files), and saves go one at a time, in order.
 let saveLine = Promise.resolve();
+async function packPic(p){
+  if (!p) return null;
+  if (!p.buf) p.buf = await p.file.arrayBuffer();
+  return { buf: p.buf, ftype: p.file.type, fname: p.file.name, id: p.id, sentAs: p.sentAs, inCast: p.inCast, sure: p.sure };
+}
 async function packDraft(d){
   const lastNew = [];
   for (const c of d.lastNew || []) {
-    const { file, url, ...rest } = c;
+    const { file, url, art, ...rest } = c;
     if (file && !c.buf) { c.buf = await file.arrayBuffer(); }
+    rest.art = await packPic(art);
     lastNew.push(file ? { ...rest, buf: c.buf, ftype: file.type, fname: file.name } : { ...rest, buf: null });
   }
   const pics = [];
-  for (const p of d.pics || []) {
-    if (!p) { pics.push(null); continue; }
-    if (!p.buf) p.buf = await p.file.arrayBuffer();
-    pics.push({ buf: p.buf, ftype: p.file.type, fname: p.file.name, id: p.id, sentAs: p.sentAs });
-  }
+  for (const p of d.pics || []) pics.push(await packPic(p));
   return { ...d, lastNew, pics };
 }
 function unpackDraft(d){
-  (d.pics || []).forEach(p => { if (p) p.file = new File([p.buf], p.fname || 'photo.jpg', { type: p.ftype || 'image/jpeg' }); });
+  (d.pics || []).concat((d.lastNew || []).map(c => c.art)).forEach(p => { if (p) p.file = new File([p.buf], p.fname || 'photo.jpg', { type: p.ftype || 'image/jpeg' }); });
   (d.lastNew || []).forEach(c => { if (c.buf) c.file = new File([c.buf], c.fname || 'photo.jpg', { type: c.ftype || 'image/jpeg' }); });
   return d;
 }
