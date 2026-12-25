@@ -366,6 +366,17 @@ nav .btn{padding:11px 0 12px}
   box-shadow:0 10px 40px rgba(0,0,0,.7),0 0 24px rgba(255,193,46,.25);display:flex;align-items:center;justify-content:center;
   font-size:72px;background:rgba(20,18,16,.6) center/cover no-repeat;transition:background-image .5s}
 .aplayer .atitle{font-size:20px;font-weight:700;margin-bottom:22px;color:#f3e7c9;text-shadow:0 2px 8px #000}
+/* A story with its own scenes: the whole picture shows on top, nothing covers it, and the player sits underneath */
+.aplayer.scenes{flex-direction:column;align-items:stretch;justify-content:flex-end;background:#0e0c0a}
+.aplayer.scenes::after{display:none}
+.aplayer.scenes .apics{position:relative;flex:1;min-height:0;overflow:hidden}
+.aplayer.scenes .as{background-size:0 0;overflow:hidden}
+.aplayer.scenes .as::before,.aplayer.scenes .as::after{content:'';position:absolute;inset:0;background-image:inherit;background-repeat:no-repeat;background-position:center}
+.aplayer.scenes .as::before{inset:-30px;background-size:cover;filter:blur(18px) brightness(.45)}
+.aplayer.scenes .as::after{background-size:contain}
+.aplayer.scenes .acover,.aplayer.scenes .atitle{display:none}
+.aplayer.scenes .ain{flex:none;padding:12px 16px calc(env(safe-area-inset-bottom) + 12px)}
+.aplayer:not(.scenes) .apics{position:absolute;inset:0}
 .chat{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .bub{background:#2a241e;border:1px solid #3a332b;border-radius:12px;padding:10px 12px;max-width:88%;line-height:1.4;white-space:pre-wrap;word-break:break-word}
 .bub.me{align-self:flex-end;background:#4a3420;border-color:#6b4a2a}
@@ -1282,7 +1293,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-25d';
+const APP_VERSION = '2026-12-25e';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1662,7 +1673,7 @@ async function openFile(f){
       const isVid = m.startsWith('video/');
       $('vbody').innerHTML = isVid
         ? `<video src="${src}" controls autoplay playsinline preload="auto" style="flex:1;width:100%;min-height:0;background:#000"></video>`
-        : `<div class="aplayer"><div class="as show" id="as1"></div><div class="as" id="as2"></div>
+        : `<div class="aplayer${f.story && f.story.all.some(x => /scene\s*\d+$/i.test(storyBase(x.name))) ? ' scenes' : ''}"><div class="apics"><div class="as show" id="as1"></div><div class="as" id="as2"></div></div>
              <div class="ain">
                <div class="acover" id="acover"></div>
                <div class="atitle" id="atitle"></div>
@@ -1953,6 +1964,7 @@ async function storyShow(f){
   try { scenes = await findScenes(f); } catch(e){}
   clearTimeout(slow);
   if (!here()) return;
+  const box = front.closest('.aplayer'); if (box) box.classList.toggle('scenes', scenes.length > 0);
   if (!scenes.length) { playerSlides(f); return; }
   clearInterval(slideTimer);
   const run = el.run || { now: f, parts: null }; if (run.wait) await run.wait;
