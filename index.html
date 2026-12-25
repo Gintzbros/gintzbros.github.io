@@ -881,7 +881,7 @@ nav .btn{padding:11px 0 12px}
         <button class="small" onclick="shareStory()">👨‍👩‍👧 Share it with the whole family</button>
       </div>
       <h3 style="margin-top:10px">🎨 1. YOUR PICTURES</h3>
-      <p style="font-size:15px"><b id="wpiccount">5</b> in all: a Cast picture of each new character, one cover, and 4 scenes that show while the story plays.</p>
+      <p style="font-size:15px"><b id="wpiccount">5</b> in all: a Cast picture of each new character, one cover, and 4 scenes. While the story plays, only its own cover and scenes show, and each new scene waits for its part of the story.</p>
       <button class="small go" onclick="$('wzip').click()">📦 Add the zip from ChatGPT</button>
       <p style="margin-top:14px"><b>No zip?</b> Save the pictures to your phone, then pick them all here, in the order ChatGPT drew them:</p>
       <button class="small" onclick="$('wpics').click()">📥 Add my pictures</button>
@@ -919,7 +919,7 @@ nav .btn{padding:11px 0 12px}
       <ol class="howto">
         <li>Voice apps only read so much at once, so the app cuts the story into even parts below. Each part says its number at the start and "End of part one" at the finish. Pick your ElevenLabs plan and the parts change to fit. Tap <b>Copy Part 1</b>, paste it into ElevenLabs (or any voice app) and pick a voice. Use the <b>same voice</b> for every part.</li>
         <li>Download each MP3 to your phone.</li>
-        <li>In Tales, go to your story's page and tap <b>+ Add a story</b>. Name them <b id="wpartname" style="color:#ffd27a"></b> Part 1, Part 2 and so on. Use that same story name (<b id="wsaved2" style="color:#ffd27a"></b>) so the app shows the cover and scenes while it plays.</li>
+        <li>In Tales, go to your story's page and tap <b>+ Add a story</b>. Name them <b id="wpartname" style="color:#ffd27a"></b> Part 1, Part 2 and so on. Use that same story name (<b id="wsaved2" style="color:#ffd27a"></b>) so the app shows the cover and scenes while it plays. Add <b>every part</b>, so the app knows how long the whole story is and doesn't show a scene too early.</li>
       </ol>
       <p class="lbl">Which ElevenLabs plan do you have?</p>
       <div id="wplan"></div>
@@ -1277,7 +1277,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-21x';
+const APP_VERSION = '2026-12-25b';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1323,6 +1323,8 @@ function shuffleBag(){
 }
 // Cover slideshow: hero.jpg plus any pictures in the repo's "covers" folder
 let coverPics = ['hero.jpg'], coverReady = new Set(['hero.jpg']);
+// ...plus the cover of every story in Tales. Kept in their own list, so they never show behind somebody else's story.
+let storyCovers = [];
 (async function covers(){
   let pics = coverPics;
   try {
@@ -1331,7 +1333,6 @@ let coverPics = ['hero.jpg'], coverReady = new Set(['hero.jpg']);
       .filter(f => /\.(jpe?g|png|webp|gif)$/i.test(f.name))
       .forEach(f => pics.push('covers/' + encodeURIComponent(f.name)));
   } catch(e){}
-  if (pics.length < 2) return;
   // Only fade to a picture once it has fully loaded, so there's never a dark gap
   const ready = coverReady;
   pics.forEach(p => { const i = new Image(); i.onload = () => ready.add(p); i.src = p; });
@@ -1339,7 +1340,7 @@ let coverPics = ['hero.jpg'], coverReady = new Set(['hero.jpg']);
   const nextPic = shuffleBag();
   setInterval(() => {
     if (coverPaused || Date.now() - coverHeldAt < 3000) return;
-    const list = pics.filter(p => ready.has(p) && p !== shown);
+    const list = pics.filter(p => ready.has(p)).concat(storyCovers.map(c => c.url)).filter(p => p !== shown);
     if (!list.length) return;
     let pic = nextPic(list);
     if (!pic || pic === shown) return;
@@ -1615,7 +1616,7 @@ async function openFile(f){
                <div class="atitle" id="atitle"></div>
                <audio src="${src}" controls preload="auto" style="width:100%"></audio>
              </div></div>`;
-      if (!isVid) { $('atitle').textContent = f.name.replace(/\.[^.]+$/, ''); playerSlides(f); storyCover(f).catch(() => {}); storyScenes(f).catch(() => {}); }
+      if (!isVid) { $('atitle').textContent = f.name.replace(/\.[^.]+$/, ''); storyShow(f); }
       const el = $('vbody').querySelector('audio,video');
       // If it can't play this way, switch to Google Drive's own player instead of showing an error
       el.addEventListener('error', () => drivePreview(f.id), { once: true });
@@ -1852,31 +1853,141 @@ async function storyCover(f){
     const cv = $('acover');
     if (!cv) return;
     cv.textContent = ' '; cv.style.backgroundImage = `url(${u})`;
-    return;
+    return u;
   }
 }
 // Scene pictures named like the story plus "Scene 1" to "Scene 4" (e.g. "Old T Dub and the Mule Scene 2.jpg").
-// If a story has them, the background shows them in order as the story plays, instead of the usual slideshow.
-async function storyScenes(f){
-  const base = f.name.replace(/\.[^.]+$/, '').trim();
-  const short = base.replace(/\s*[-–]?\s*part\s*\w+$/i, '').trim();
-  const r = await (await api(`/files?q=${q(`name contains '${esc(short)}' and name contains 'Scene' and mimeType contains 'image/' and trashed=false`)}&fields=files(id,name)&pageSize=20&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
-  const re = new RegExp('^' + short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[-–]?\\s*scene\\s*(\\d+)', 'i');
-  const hits = (r.files || []).map(x => ({ x, m: re.exec(x.name) })).filter(o => o.m).sort((a, b) => a.m[1] - b.m[1]).map(o => o.x);
-  if (!hits.length) return;
-  const urls = [];
-  for (const h of hits) { try { const u = URL.createObjectURL(await (await api(`/files/${h.id}?alt=media`)).blob()); blobUrls.push(u); urls.push(u); } catch(e){} }
-  const el = $('vbody').querySelector('audio'), front = $('as1'), back = $('as2');
-  if (!urls.length || !el || !front || !$('viewer').classList.contains('on')) return;
-  clearInterval(slideTimer); slidePics = urls;
-  let shown = -1, a = front, b = back;
-  const show = () => {
-    const d = el.duration, i = d > 0 ? Math.min(urls.length - 1, Math.floor(el.currentTime / d * urls.length)) : 0;
-    if (i === shown) return; shown = i;
-    b.style.backgroundImage = `url("${urls[i]}")`; b.style.backgroundPosition = 'center 30%';
-    b.classList.add('show'); a.classList.remove('show'); [a, b] = [b, a];
+// If a story has them, ONLY its own cover and scenes show behind it: no Cast pictures, no home screen pictures and
+// nothing from another story. They open up as the story goes, so a picture never gives away what's coming:
+// first quarter = cover + scene 1, second = + scene 2, third = + scene 3, last quarter = all 5.
+// A story in parts (Part 1, Part 2...) counts as ONE story, so scene 4 waits for the last quarter of the last parts.
+// Stories without scene pictures keep the usual slideshow.
+const PART_RE = /\s*[-–,]?\s*part\s*(\w+)$/i;
+const storyBase = n => n.replace(/\.[^.]+$/, '').trim();
+function partNum(name){
+  const m = PART_RE.exec(storyBase(name)); if (!m) return 0;
+  const t = m[1].toLowerCase(), w = NUMS.indexOf(t);
+  return /^\d+$/.test(t) ? +t : w > 0 ? w : /^[a-z]$/.test(t) ? t.charCodeAt(0) - 96 : 0;
+}
+async function storyShow(f){
+  const front = $('as1'), back = $('as2'), el = $('vbody').querySelector('audio');
+  const here = () => front.isConnected && $('viewer').classList.contains('on');
+  clearInterval(slideTimer);
+  const cover = storyCover(f).catch(() => null);
+  // no answer in 6 seconds (bad reception): show the usual pictures until the story's own ones are found
+  const slow = setTimeout(() => { if (here()) playerSlides(f); }, 6000);
+  let scenes = [];
+  try { scenes = await findScenes(f); } catch(e){}
+  clearTimeout(slow);
+  if (!here()) return;
+  if (!scenes.length) { playerSlides(f); return; }
+  clearInterval(slideTimer);
+  let place = { before: 0, mine: 1 };
+  if (partNum(f.name)) try { place = await storyPlace(f); } catch(e){ place = null; }
+  if (here()) sceneSlides(scenes, cover, place, el, front, back, here);
+}
+// ---- Story covers on the home page ----
+// Finds the cover of every story in Tales (a picture with the story's exact name). Scene pictures and Cast pictures
+// are never used. A small copy is kept on the phone, so they show right away next time, even before the sign-in renews.
+const COVER_CACHE = 'gb-covers-1', coverKey = id => new URL('story-cover/' + id, location.href).href;
+let coversAt = 0, coversBusy = false;
+const plainName = n => storyBase(n).replace(PART_RE, '').trim().toLowerCase();
+async function savedCovers(){
+  try {
+    const c = await caches.open(COVER_CACHE);
+    for (const k of await c.keys()) {
+      const id = k.url.split('/').pop(); if (storyCovers.some(x => x.id === id)) continue;
+      storyCovers.push({ id, url: URL.createObjectURL(await (await c.match(k)).blob()) });
+    }
+  } catch(e){}
+}
+async function smallCopy(blob){
+  const u = URL.createObjectURL(blob);
+  try {
+    const im = new Image(); im.src = u; await im.decode();
+    const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
+    cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+    cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+    return await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('no copy')), 'image/jpeg', .85));
+  } finally { URL.revokeObjectURL(u); }
+}
+async function homeCovers(){
+  // only with a sign-in that's still good: the home page must never pop up a Google window by itself
+  if (coversBusy || !token || tokenExp - Date.now() < 120000 || Date.now() - coversAt < 20 * 60000) return;
+  coversBusy = true; coversAt = Date.now();
+  try {
+    const dirs = [await sectionId('Tales')];
+    for (let i = 0; i < 3; i++) { const d = await taleFolder(i, false); if (d) dirs.push(d); }
+    const files = []; let page = '';
+    do {
+      const r = await (await api(`/files?q=${q('(' + dirs.map(d => `'${d}' in parents`).join(' or ') + `) and mimeType!='${FOLDER}' and trashed=false`)}&fields=nextPageToken,files(id,name,mimeType)&orderBy=modifiedTime desc&pageSize=500&supportsAllDrives=true&includeItemsFromAllDrives=true${page ? '&pageToken=' + q(page) : ''}`)).json();
+      files.push(...(r.files || [])); page = r.nextPageToken || '';
+    } while (page);
+    const isPic = x => /^image\//.test(x.mimeType || ''), stories = new Set(files.filter(x => !isPic(x)).map(x => plainName(x.name)));
+    const want = {};
+    files.filter(isPic).forEach(x => { const n = storyBase(x.name).toLowerCase(); if (!/scene\s*\d+$/.test(n) && stories.has(n) && !want[n]) want[n] = x.id; });
+    const ids = Object.values(want), c = await caches.open(COVER_CACHE).catch(() => null);
+    // a story that was deleted, or got a new cover: the old one stops showing
+    storyCovers = storyCovers.filter(x => ids.includes(x.id));
+    if (c) for (const k of await c.keys()) if (!ids.includes(k.url.split('/').pop())) await c.delete(k);
+    for (const id of ids) {
+      if (storyCovers.some(x => x.id === id)) continue;
+      try {
+        const b = await smallCopy(await (await api(`/files/${id}?alt=media&supportsAllDrives=true`)).blob());
+        if (c) await c.put(coverKey(id), new Response(b, { headers: { 'Content-Type': 'image/jpeg' } })).catch(() => {});
+        storyCovers.push({ id, url: URL.createObjectURL(b) });
+      } catch(e){}
+    }
+  } catch(e){ coversAt = Date.now() - 18 * 60000; } // no service: try again in a couple of minutes
+  coversBusy = false;
+}
+savedCovers().then(() => { homeCovers(); setInterval(homeCovers, 15000); });
+async function findScenes(f){
+  const short = storyBase(f.name).replace(PART_RE, '').trim();
+  const r = await (await api(`/files?q=${q(`name contains '${esc(short)}' and name contains 'Scene' and mimeType contains 'image/' and trashed=false`)}&fields=files(id,name)&orderBy=modifiedTime desc&pageSize=100&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+  const re = new RegExp('^' + short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[-–]?\\s*scene\\s*(\\d+)$', 'i'), by = {};
+  (r.files || []).forEach(x => { const m = re.exec(storyBase(x.name)); if (m && +m[1] && !by[+m[1]]) by[+m[1]] = { id: x.id, n: +m[1] }; });
+  return Object.values(by).sort((a, b) => a.n - b.n);
+}
+// Where this part sits in the whole story, going by how big each part's sound file is
+async function storyPlace(f){
+  const short = storyBase(f.name).replace(PART_RE, '').trim(), me = partNum(f.name);
+  const r = await (await api(`/files?q=${q(`name contains '${esc(short)}' and mimeType contains 'audio/' and trashed=false`)}&fields=files(id,name,size)&pageSize=200&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+  const parts = {};
+  (r.files || []).concat(f).forEach(x => { const n = partNum(x.name); if (n && storyBase(x.name).replace(PART_RE, '').trim().toLowerCase() === short.toLowerCase() && (!parts[n] || x.id === f.id)) parts[n] = +x.size || 0; });
+  const nums = Object.keys(parts).map(Number), known = nums.map(n => parts[n]).filter(Boolean);
+  const usual = known.length ? known.reduce((a, b) => a + b, 0) / known.length : 1;
+  let before = 0, total = 0;
+  for (let n = 1; n <= Math.max(...nums); n++) { const z = parts[n] || usual; total += z; if (n < me) before += z; }
+  return { before: before / total, mine: (parts[me] || usual) / total };
+}
+// How many scenes are open at this spot (0 = start, 1 = end)
+const scenesOpen = (at, n) => Math.min(n, Math.floor(at * n + 1e-9) + 1);
+function sceneSlides(scenes, cover, place, el, front, back, here){
+  const n = Math.max(4, scenes[scenes.length - 1].n), pics = [{ n: 0, url: null }].concat(scenes);
+  const at = () => place ? place.before + place.mine * (el.duration > 0 && isFinite(el.duration) ? el.currentTime / el.duration : 0) : 0;
+  let cur = null, since = 0, seen = scenesOpen(at(), n);
+  const put = p => {
+    cur = p; since = Date.now();
+    back.style.backgroundImage = `url("${p.url}")`; back.style.backgroundPosition = 'center 30%';
+    back.classList.add('show'); front.classList.remove('show'); [front, back] = [back, front];
   };
-  show(); el.addEventListener('timeupdate', show); el.addEventListener('loadedmetadata', show);
+  const tick = () => {
+    if (!here()) { clearInterval(slideTimer); return; }
+    const open = scenesOpen(at(), n), ok = pics.filter(p => p.url && p.n <= open);
+    if (!ok.length) return;
+    // a new quarter just started: show its new scene right away. Dragged back: never leave a later scene up.
+    const fresh = open > seen && ok.find(p => p.n === open);
+    if (open < seen || fresh) seen = open;
+    if (fresh) { if (cur !== fresh) put(fresh); return; }
+    if (!cur || !ok.includes(cur)) { put(ok[0]); return; }
+    if (ok.length > 1 && Date.now() - since >= 7000) put(ok[(ok.indexOf(cur) + 1) % ok.length]);
+  };
+  clearInterval(slideTimer); slideTimer = setInterval(tick, 500);
+  el.addEventListener('seeked', tick);
+  cover.then(u => { if (u) pics[0].url = u; tick(); });
+  // get the pictures one after another, in story order, so the first ones are ready first
+  (async () => { for (const p of scenes) { if (!here()) return; try { const u = URL.createObjectURL(await (await api(`/files/${p.id}?alt=media`)).blob()); blobUrls.push(u); p.url = u; if (cur) tick(); else cover.then(tick); } catch(e){} } })();
 }
 function closeViewer(){ picFile = null; $('vcom').hidden = true; clearInterval(slideTimer); $('viewer').classList.remove('on'); $('vbody').innerHTML = ''; }
 
@@ -4221,6 +4332,7 @@ async function putPics(){
       }
       p.sentAs = name;
     }
+    coversAt = 0; // the new cover goes on the home page too
     await saveDraft(); drawPics(); return true;
   } catch(e){ await saveDraft(); drawPics(); alert('Some pictures could not go into Tales yet. They\'re still saved on this phone. Try again in a minute.\n\n' + e.message); return false; }
 }
