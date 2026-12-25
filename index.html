@@ -731,9 +731,9 @@ nav .btn{padding:11px 0 12px}
       <p style="padding:8px 16px 0;font-size:14px;color:#e8dcc0;opacity:.85">Tap a character to see their traits, or to add them to a new tale.</p>
       <div class="castgrid" id="lcast"></div>
     </div>
-    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,0)">💡 Make a new tale</button><button class="small" style="flex:1 1 45%" onclick="openDrafts()">📝 My drafts<span class="dcount"></span></button><button class="small" style="flex:1 1 45%" onclick="openShared()">📥 Shared with me<span class="scount"></span></button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt0"></div></div>
-    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,1)">💡 Make a new tale</button><button class="small" style="flex:1 1 45%" onclick="openDrafts()">📝 My drafts<span class="dcount"></span></button><button class="small" style="flex:1 1 45%" onclick="openShared()">📥 Shared with me<span class="scount"></span></button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt1"></div></div>
-    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,2)">💡 Make a new tale</button><button class="small" style="flex:1 1 45%" onclick="openDrafts()">📝 My drafts<span class="dcount"></span></button><button class="small" style="flex:1 1 45%" onclick="openShared()">📥 Shared with me<span class="scount"></span></button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt2"></div></div>
+    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,0)">💡 Make a new tale</button><button class="small" style="flex:1 1 100%;font-size:16px;padding:12px" onclick="openWritten(0)">📖 My story is already written</button><button class="small" style="flex:1 1 45%" onclick="openDrafts()">📝 My drafts<span class="dcount"></span></button><button class="small" style="flex:1 1 45%" onclick="openShared()">📥 Shared with me<span class="scount"></span></button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt0"></div></div>
+    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,1)">💡 Make a new tale</button><button class="small" style="flex:1 1 100%;font-size:16px;padding:12px" onclick="openWritten(1)">📖 My story is already written</button><button class="small" style="flex:1 1 45%" onclick="openDrafts()">📝 My drafts<span class="dcount"></span></button><button class="small" style="flex:1 1 45%" onclick="openShared()">📥 Shared with me<span class="scount"></span></button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt1"></div></div>
+    <div class="pane"><div class="paneadd"><button class="small go" style="flex:1 1 100%;font-size:18px;padding:14px" onclick="openIdea(null,2)">💡 Make a new tale</button><button class="small" style="flex:1 1 100%;font-size:16px;padding:12px" onclick="openWritten(2)">📖 My story is already written</button><button class="small" style="flex:1 1 45%" onclick="openDrafts()">📝 My drafts<span class="dcount"></span></button><button class="small" style="flex:1 1 45%" onclick="openShared()">📥 Shared with me<span class="scount"></span></button></div><div class="paneadd"><button class="small" onclick="pickFile()">+ Add a story</button><button class="small" onclick="openWriter()">✍️ Write</button></div><div class="list" id="lt2"></div></div>
   </div>
   </div>
 </div>
@@ -820,7 +820,7 @@ nav .btn{padding:11px 0 12px}
           <li>Ask for changes until you like the story ("make it funnier").</li>
           <li>Then type <b>kit</b>. Claude puts the whole story kit in one box. Tap the <b>copy</b> button on that box.</li>
           <li>Come back here, tap <b>I have my story</b> and <b>paste the kit</b>. Do this first, so your story is safe.</li>
-          <li>Then open ChatGPT, tap <b>+</b> and add <b class="wattach" style="color:#ffd27a"></b>. <b>Paste the same kit</b> and send. It draws a Cast picture of each new character, the cover and 4 scenes. If it stops, type <b>next</b>.</li>
+          <li>On the last page, tap <b>🎨 Draw them all in ChatGPT</b>. Tap <b>+</b> and add <b class="wattach" style="color:#ffd27a"></b>, paste, and send. It only gets the picture orders, so it can't change your story. If it stops, type <b>next</b>.</li>
           <li>When the pictures are done, it gives you a <b>zip</b> with everything labeled. Tap it and choose <b>Save to Files</b>.</li>
           <li>Come back here and tap <b>📦 Add the zip</b>. The app puts every picture where it goes.</li>
         </ol>
@@ -861,10 +861,10 @@ nav .btn{padding:11px 0 12px}
         <button class="chip" data-i="1" onclick="pickPage(1)">📜 True Events</button>
         <button class="chip" data-i="2" onclick="pickPage(2)">📚 Other Tales</button>
       </div>
-      <p class="lbl">Paste the AI's whole answer here (or the story kit)</p>
+      <p class="lbl">Paste your story here (the AI's whole answer, or the story kit)</p>
       <textarea id="wstory" oninput="storyPasted()" placeholder="Press and hold here, then tap Paste" style="width:100%;padding:12px;border-radius:10px;border:1px solid #6b5e4e;background:#141210;color:#f3e7c9;font:16px -apple-system,Arial,sans-serif;height:30vh;resize:none"></textarea>
       <button class="small go" onclick="saveFinished()">Save my story → Next</button>
-      <button class="small" onclick="wstep(2)">‹ Back</button>
+      <button class="small" id="wback" onclick="wstep(2)">‹ Back</button>
       <button class="small" onclick="askHelp('saving the story', wTitle)">🙋 I'm stuck, ask the family for help</button>
     </div>
 
@@ -872,14 +872,6 @@ nav .btn{padding:11px 0 12px}
       <div class="steps"><b>Step 4 of 4</b> · Cover &amp; voice</div>
       <div class="stepbar"><i style="width:100%"></i></div>
       <p>✅ Your story <b id="wsaved" style="color:#ffd27a"></b> is saved<span id="wwhere"></span>. A few last things:</p>
-      <div id="wsharebox" style="display:none;border:1px solid #e8b23a;border-radius:12px;padding:10px;margin:8px 0">
-        <p style="margin:0 0 6px">🔒 Right now only you can see it, on this phone. Share it when you're ready, or never. It's up to you.</p>
-        <p class="lbl" style="margin-top:4px">Send it to certain people:</p>
-        <div id="wsharenames"></div>
-        <button class="small go" onclick="sendStoryTo()">📤 Send it to the people I picked</button>
-        <p class="lbl">Or everyone:</p>
-        <button class="small" onclick="shareStory()">👨‍👩‍👧 Share it with the whole family</button>
-      </div>
       <h3 style="margin-top:10px">🎨 1. YOUR PICTURES</h3>
       <p style="font-size:15px"><b id="wpiccount">5</b> in all: a Cast picture of each new character, one cover, and 4 scenes. While the story plays, only its own cover and scenes show, and each new scene waits for its part of the story.</p>
       <button class="small go" onclick="$('wzip').click()">📦 Add the zip from ChatGPT</button>
@@ -905,7 +897,7 @@ nav .btn{padding:11px 0 12px}
         <li>Before you tap send, tap <b>+</b> in ChatGPT and attach the pictures of <b id="wchars" style="color:#ffd27a"></b>. Also attach <b>Old T Dub's picture</b> every time, even if he's not in the story, so ChatGPT copies his drawing style. (On the Cast page, press and hold a character's picture to save it.)</li>
         <li>Save the picture it makes, then come back here and tap <b>📥 Add my pictures</b>.</li>
       </ol>
-      <button class="small go" id="wcopycover" onclick="openAI('chatgpt', lastCover.replace(/%%TITLE%%/g, wTitle), 'wcopycover', '🎨 Draw the cover in ChatGPT')">🎨 Draw the cover in ChatGPT</button>
+      <button class="small go" id="wcopycover" onclick="openAI('chatgpt', coverPrompt(), 'wcopycover', '🎨 Draw the cover in ChatGPT')">🎨 Draw the cover in ChatGPT</button>
       <button class="small" onclick="askHelp('the COVER picture', wTitle)">🙋 Ask the family to make the cover</button>
       <h3 style="margin-top:20px">🎬 THE 4 SCENES</h3>
       <ol class="howto">
@@ -917,15 +909,28 @@ nav .btn{padding:11px 0 12px}
       </details>
       <h3 style="margin-top:20px">🎧 2. GIVE IT A VOICE</h3>
       <ol class="howto">
-        <li>Voice apps only read so much at once, so the app cuts the story into even parts below. Each part says its number at the start and "End of part one" at the finish. Pick your ElevenLabs plan and the parts change to fit. Tap <b>Copy Part 1</b>, paste it into ElevenLabs (or any voice app) and pick a voice. Use the <b>same voice</b> for every part.</li>
-        <li>Download each MP3 to your phone.</li>
-        <li>In Tales, go to your story's page and tap <b>+ Add a story</b>. Name them <b id="wpartname" style="color:#ffd27a"></b> Part 1, Part 2 and so on. Use that same story name (<b id="wsaved2" style="color:#ffd27a"></b>) so the app shows the cover and scenes while it plays. Add <b>every part</b>, so the app knows how long the whole story is and doesn't show a scene too early.</li>
+        <li>Pick your ElevenLabs plan. The app cuts the story to fit.</li>
+        <li>Tap <b>Copy Part 1</b>, paste it into ElevenLabs, and make the sound. Do the same for every part, with the <b>same voice</b>.</li>
+        <li>Download them all to your phone. You don't have to name them.</li>
+        <li>Tap <b>🎧 Add my voice files</b> and pick them <b>all at once</b>. The app puts them together into one smooth story.</li>
       </ol>
       <p class="lbl">Which ElevenLabs plan do you have?</p>
       <div id="wplan"></div>
       <div id="wparts"></div>
+      <button class="small go" style="font-size:18px;padding:16px 10px;margin-top:16px" onclick="$('wvoice').click()">🎧 Add my voice files</button>
+      <input type="file" id="wvoice" accept="audio/*,.mp3,.m4a,.wav" multiple hidden onchange="addVoice(this)">
+      <div id="wvoicebox"></div>
       <button class="small" onclick="askHelp('the VOICE (please record it for me)', wTitle)">🙋 Ask the family to do the voice for me</button>
-      <button class="small go" style="margin-top:16px" onclick="closeWizard()">🎉 All done</button>
+      <h3 style="margin-top:20px">👨‍👩‍👧 3. SHARE IT</h3>
+      <div id="wready"></div>
+      <div id="wsharebox" style="display:none;border:1px solid #e8b23a;border-radius:12px;padding:10px;margin:8px 0">
+        <p style="margin:0 0 6px">🔒 Right now only you can see it, on this phone. Share it when you're ready, or never. It's up to you.</p>
+        <button class="small go" id="wshareall" style="font-size:18px;padding:16px 10px" onclick="shareStory()">👨‍👩‍👧 Share it with the whole family</button>
+        <p class="lbl">Or send just the words to certain people:</p>
+        <div id="wsharenames"></div>
+        <button class="small" onclick="sendStoryTo()">📤 Send it to the people I picked</button>
+      </div>
+      <button class="small" style="margin-top:16px" onclick="closeWizard()">Done for now</button>
     </div>
 
   </div>
@@ -1277,7 +1282,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-25b';
+const APP_VERSION = '2026-12-25c';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1606,7 +1611,7 @@ async function openFile(f){
     if (sw && token) {
       const t = token;
       shareToken();
-      const src = `drive-media/${f.id}?t=${encodeURIComponent(t)}&s=${f.size || ''}&m=${encodeURIComponent(m)}`;
+      const srcOf = x => `drive-media/${x.id}?t=${encodeURIComponent(token || t)}&s=${x.size || ''}&m=${encodeURIComponent(x.mimeType)}`, src = srcOf(f);
       const isVid = m.startsWith('video/');
       $('vbody').innerHTML = isVid
         ? `<video src="${src}" controls autoplay playsinline preload="auto" style="flex:1;width:100%;min-height:0;background:#000"></video>`
@@ -1616,15 +1621,26 @@ async function openFile(f){
                <div class="atitle" id="atitle"></div>
                <audio src="${src}" controls preload="auto" style="width:100%"></audio>
              </div></div>`;
-      if (!isVid) { $('atitle').textContent = f.name.replace(/\.[^.]+$/, ''); storyShow(f); }
       const el = $('vbody').querySelector('audio,video');
+      // A story in parts keeps going by itself: when Part 1 ends, Part 2 starts
+      const run = el.run = { now: f, parts: null, fresh: true };
+      if (!isVid && partNum(f.name)) {
+        run.wait = storyParts(f).then(p => { run.parts = p; }, () => {});
+        el.addEventListener('ended', () => {
+          const next = run.parts && run.parts[partNum(run.now.name) + 1]; if (!next || !el.isConnected) return;
+          run.now = next; run.fresh = true;
+          $('atitle').textContent = $('vtitle').textContent = next.name.replace(/\.[^.]+$/, ''); if (next.webViewLink) $('vlink').href = next.webViewLink;
+          shareToken(); el.src = srcOf(next); el.play().catch(() => {});
+        });
+      }
+      if (!isVid) { $('atitle').textContent = f.name.replace(/\.[^.]+$/, ''); storyShow(f); }
       // If it can't play this way, switch to Google Drive's own player instead of showing an error
-      el.addEventListener('error', () => drivePreview(f.id), { once: true });
+      el.addEventListener('error', () => drivePreview(run.now.id), { once: true });
       const slow = setTimeout(() => { if (el.readyState < 2 && $('vbody').contains(el)) drivePreview(f.id); }, 12000);
       el.addEventListener('canplay', () => clearTimeout(slow), { once: true });
       // iPhones sometimes start a story with no sound until you drag back to the start.
       // So the app does that drag for you, once, as soon as it starts playing.
-      if (!isVid) el.addEventListener('playing', () => { if (el.currentTime < 3) el.currentTime = 0; }, { once: true });
+      if (!isVid) el.addEventListener('playing', () => { if (run.fresh) { run.fresh = false; if (el.currentTime < 3) el.currentTime = 0; } });
       el.play().catch(() => {});
     } else {
       drivePreview(f.id);
@@ -1882,8 +1898,8 @@ async function storyShow(f){
   if (!here()) return;
   if (!scenes.length) { playerSlides(f); return; }
   clearInterval(slideTimer);
-  let place = { before: 0, mine: 1 };
-  if (partNum(f.name)) try { place = await storyPlace(f); } catch(e){ place = null; }
+  const run = el.run || { now: f, parts: null }; if (run.wait) await run.wait;
+  const place = () => !partNum(run.now.name) ? { before: 0, mine: 1 } : run.parts ? storyPlace(run.now, run.parts) : null;
   if (here()) sceneSlides(scenes, cover, place, el, front, back, here);
 }
 // ---- Story covers on the home page ----
@@ -1950,22 +1966,25 @@ async function findScenes(f){
   return Object.values(by).sort((a, b) => a.n - b.n);
 }
 // Where this part sits in the whole story, going by how big each part's sound file is
-async function storyPlace(f){
-  const short = storyBase(f.name).replace(PART_RE, '').trim(), me = partNum(f.name);
-  const r = await (await api(`/files?q=${q(`name contains '${esc(short)}' and mimeType contains 'audio/' and trashed=false`)}&fields=files(id,name,size)&pageSize=200&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
+async function storyParts(f){
+  const short = storyBase(f.name).replace(PART_RE, '').trim();
+  const r = await (await api(`/files?q=${q(`name contains '${esc(short)}' and mimeType contains 'audio/' and trashed=false`)}&fields=files(id,name,size,mimeType,webViewLink)&pageSize=200&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();
   const parts = {};
-  (r.files || []).concat(f).forEach(x => { const n = partNum(x.name); if (n && storyBase(x.name).replace(PART_RE, '').trim().toLowerCase() === short.toLowerCase() && (!parts[n] || x.id === f.id)) parts[n] = +x.size || 0; });
-  const nums = Object.keys(parts).map(Number), known = nums.map(n => parts[n]).filter(Boolean);
-  const usual = known.length ? known.reduce((a, b) => a + b, 0) / known.length : 1;
+  (r.files || []).concat(f).forEach(x => { const n = partNum(x.name); if (n && storyBase(x.name).replace(PART_RE, '').trim().toLowerCase() === short.toLowerCase() && (!parts[n] || x.id === f.id)) parts[n] = x; });
+  return parts;
+}
+function storyPlace(f, parts){
+  const me = partNum(f.name), nums = Object.keys(parts).map(Number), known = nums.map(n => +parts[n].size || 0).filter(Boolean);
+  const usual = known.length ? known.reduce((a, b) => a + b, 0) / known.length : 1, big = n => (parts[n] && +parts[n].size) || usual;
   let before = 0, total = 0;
-  for (let n = 1; n <= Math.max(...nums); n++) { const z = parts[n] || usual; total += z; if (n < me) before += z; }
-  return { before: before / total, mine: (parts[me] || usual) / total };
+  for (let n = 1; n <= Math.max(...nums); n++) { total += big(n); if (n < me) before += big(n); }
+  return { before: before / total, mine: big(me) / total };
 }
 // How many scenes are open at this spot (0 = start, 1 = end)
 const scenesOpen = (at, n) => Math.min(n, Math.floor(at * n + 1e-9) + 1);
 function sceneSlides(scenes, cover, place, el, front, back, here){
   const n = Math.max(4, scenes[scenes.length - 1].n), pics = [{ n: 0, url: null }].concat(scenes);
-  const at = () => place ? place.before + place.mine * (el.duration > 0 && isFinite(el.duration) ? el.currentTime / el.duration : 0) : 0;
+  const at = () => { const w = place(); return w ? w.before + w.mine * (el.duration > 0 && isFinite(el.duration) ? el.currentTime / el.duration : 0) : 0; };
   let cur = null, since = 0, seen = scenesOpen(at(), n);
   const put = p => {
     cur = p; since = Date.now();
@@ -4094,8 +4113,8 @@ async function makeFolder(name, parent){
 }
 let lastCover = '', lastCast = [], storyPrompt = '', wTitle = '', wPage = 0;
 function wPageGuess(title){ return ideaPage != null ? ideaPage : (/t[\s-]*dub/i.test(title + ' ' + lastCast.join(' ')) ? 0 : 2); }
-function wstep(n){ if (n !== 3) $('wzipnote').innerHTML = ''; if (n === 2) pickWay(store.get('aiWay') || 'claude'); if (draft && draft.step !== n) { draft.step = n; saveDraft(); } if (n === 3 && !$('wname').value.trim()) $('wname').value = wTitle; document.querySelectorAll('.wstep').forEach(el => el.classList.toggle('on', el.id === 'ws' + n)); $('wizard').querySelector('.card').scrollTop = 0; }
-function closeWizard(){ $('wizard').classList.remove('on'); if (current === 'Tales') loadList().catch(() => {}); }
+function wstep(n){ $('wback').style.display = draft && draft.written ? 'none' : ''; if (n !== 3) $('wzipnote').innerHTML = ''; if (n === 2) pickWay(store.get('aiWay') || 'claude'); if (draft && draft.step !== n) { draft.step = n; saveDraft(); } if (n === 3 && !$('wname').value.trim()) $('wname').value = wTitle; document.querySelectorAll('.wstep').forEach(el => el.classList.toggle('on', el.id === 'ws' + n)); $('wizard').querySelector('.card').scrollTop = 0; }
+function closeWizard(){ voiceStop(); $('wizard').classList.remove('on'); if (current === 'Tales') loadList().catch(() => {}); }
 function pickPage(i){ wPage = i; document.querySelectorAll('#wpage .chip').forEach(c => c.classList.toggle('on', +c.dataset.i === i)); }
 async function copyText(text, btnId, label){
   try { await navigator.clipboard.writeText(text); $(btnId).textContent = '✅ Copied! Now paste it into the AI app'; }
@@ -4132,7 +4151,7 @@ function PIC_RULES(style, withStory){
     + ` If you can't put the pictures in a zip, just say so, and I'll save them one by one.`;
 }
 // Told to every AI, so the app can cut the story into clean parts for the voice
-const VOICE_RULE = `\n\nPARAGRAPHS: Keep each paragraph short, under 500 letters, with a blank line between them. Do NOT split the story into parts or write "Part one" or "End of part one". The app cuts it into even parts for the voice and adds those words itself.`;
+const VOICE_RULE = `\n\nPARAGRAPHS: Keep each paragraph short, under 500 letters, with a blank line between them. Do NOT split the story into parts or write "Part one" or "End of part one". The app cuts it to fit the voice app by itself.`;
 // The character pictures to attach, ready to save to the phone all at once. A web page can't attach them to another app.
 let packFiles = [], packFor = '';
 async function getPack(){
@@ -4182,9 +4201,26 @@ function allPrompt(){
   return storyPrompt + VOICE_RULE + `\n\nTHE PICTURES COME AFTER THE STORY. Do NOT draw anything yet. First write the story and the scene list, then ask me: "Do you like it? Say DRAW and I'll make the pictures." If I ask for changes, give me the whole story and scene list again.\n`
     + `When I say draw, make the pictures from the final story. The cover sets up the adventure and shows the characters reacting to something we can't see. Never give away the mystery or the ending on the cover.\n` + PIC_RULES('Use the same drawing style described above.', true);
 }
+function kitPiece(re){ const m = re.exec((draft && draft.kit) || ''); return m ? m[1].trim() : ''; }
+function coverPrompt(){
+  if (lastCover) return lastCover.replace(/%%TITLE%%/g, wTitle);
+  return `Make a cover picture for our family story "${wTitle}".\n\n` + (kitPiece(/^COVER:\s*(.+)$/m)
+    || `STYLE: ${CAST_STYLE} Old T Dub's picture is attached as the style example.\n\nPick a scene that sets up the adventure and shows the characters reacting to something we can't see. Never give away the mystery or the ending. Tall, phone-screen shaped picture. No words in the picture.\n\nTHE STORY:\n${lastBody.slice(0, 6000)}`);
+}
+// The picture orders out of the story kit, WITHOUT the story, so ChatGPT has nothing to rewrite
+function picsOnly(kit){
+  const k = kit.replace(/^\s*```\w*\s*$/gm, ''), at = k.search(/=+\s*picture orders for chatgpt\s*=+/i), sc = k.search(/=+\s*scene pictures\s*=+/i);
+  if (at < 0 || sc < 0 || sc > at) return '';
+  const scenes = k.slice(sc, at).replace(/^=+[^\n]*\n/, '').trim(), orders = k.slice(at).replace(/^=+[^\n]*\n/, '').trim();
+  const go = orders.search(/Make \d+ SEPARATE pictures/i), looks = orders.slice(0, Math.max(0, orders.search(/ChatGPT:\s*the story above/i))).trim();
+  if (go < 0 || !looks || !scenes) return '';
+  return `ChatGPT: I need pictures only. The story is already written and finished. Do NOT write a story.\n\n`
+    + `BEFORE YOU DRAW: I should have attached ${attachList()}. If any of those is missing, or someone below says "from their attached photo" and I didn't attach one, stop and tell me who. Don't guess what they look like.\n\n`
+    + `Use the COVER and Scene 1 to 4 prompts below, with LOOKS and my attached pictures for the characters. ${orders.slice(go)}\n\n${looks}\n\n${scenes}`;
+}
 function drawAllPrompt(){
-  if (draft && draft.kit) return draft.kit; // Claude's story kit already has all the picture orders in it
-  return lastCover.replace(/%%TITLE%%/g, wTitle) + `\n\nTHAT WAS THE COVER. ALSO DRAW 4 SCENES:\n\n`
+  if (draft && draft.kit) return picsOnly(draft.kit) || draft.kit;
+  return `The story is already written. Do NOT write a story. I only need pictures.\n\n` + coverPrompt() + `\n\nTHAT WAS THE COVER. ALSO DRAW 4 SCENES:\n\n`
     + (lastScenes.length ? lastScenes.join('\n\n') : `Pick the 4 best moments from this story, in order:\n${lastBody.slice(0, 6000)}`) + `\n\n` + PIC_RULES(CAST_STYLE);
 }
 // ---- The pictures: a Cast portrait for each new character, the cover and 4 scenes ----
@@ -4256,7 +4292,7 @@ async function addPics(inp){
 }
 function drawPics(){
   const sp = spots(), have = sp.filter(x => x.get());
-  $('wpiccount').textContent = sp.length;
+  $('wpiccount').textContent = sp.length; drawReady();
   if (!have.length) { $('wpicrows').innerHTML = ''; return; }
   const waiting = sp.some(x => !x.c && x.get() && x.get().sentAs !== picName(x.k));
   const cast = sp.filter(x => x.c && x.get()), castWait = cast.filter(x => x.c.keep && !x.get().inCast);
@@ -4374,8 +4410,10 @@ const NUMS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'ei
 const numWord = n => NUMS[n] || String(n);
 function splitStory(text, max){
   text = (text || '').trim(); if (!text) return [];
-  if (text.length <= max) return [text];
-  const room = max - (wTitle.length + 70); // leaves space for the spoken part lines
+  // The app joins the sound files into one story, so nothing says "Part two" out loud: just the title and "The end."
+  const first = `${wTitle}.\n\n`, last = /the end\W*$/i.test(text) ? '' : '\n\nThe end.';
+  if ((first + text + last).length <= max) return [first + text + last];
+  const room = max - (wTitle.length + 20);
   const bits = [];
   text.split(/\n\s*\n/).forEach(p => {
     const ss = (p.trim().match(/[^.!?]+[.!?]+["'”’)\]]*\s*|[^.!?]+$/g) || [p]).map(x => x.trim()).filter(Boolean)
@@ -4397,8 +4435,7 @@ function splitStory(text, max){
     if (best[m] === Infinity) continue;
     const out = [];
     for (let k = n - 1, j = m; k >= 0; k--) { const i = from[k][j]; out.unshift(bits.slice(i, j).map(b => b.x + (b.end ? '\n\n' : ' ')).join('').trim()); j = i; }
-    return out.map((x, i) => (i ? `Part ${numWord(i + 1)}.` : `${wTitle}. Part one.`) + '\n\n' + x
-      + (i < n - 1 ? `\n\nEnd of part ${numWord(i + 1)}.` : /the end\W*$/i.test(x) ? '' : '\n\nThe end.'));
+    return out.map((x, i) => (i ? '' : first) + x + (i === n - 1 ? last : ''));
   }
   return [text];
 }
@@ -4408,11 +4445,11 @@ function showScenes(){
   $('wsharebox').style.display = mine ? '' : 'none';
   if (mine) drawShareNames();
   $('wwhere').textContent = mine ? ' in 📝 My drafts' : ' in Tales';
-  $('wsaved').textContent = '"' + wTitle + '"'; $('wsaved2').textContent = wTitle;
+  $('wsaved').textContent = '"' + wTitle + '"';
   const pl = +(store.get('voicePlan') || 0);
   $('wplan').innerHTML = PLANS.map((x, i) => `<button class="chip${i === pl ? ' on' : ''}" onclick="pickPlan(${i})">${x[0]}</button>`).join('');
   $('wparts').innerHTML = lastParts.map((x, i) => `<button class="small go" id="wpt${i}" onclick="copyText(lastParts[${i}], 'wpt${i}', '🎧 Copy Part ${i + 1} of ${lastParts.length}')">🎧 Copy Part ${i + 1} of ${lastParts.length}</button>`).join('');
-  $('wpartname').textContent = wTitle;
+  drawVoice();
   $('wscenes').innerHTML = lastScenes.length
     ? lastScenes.map((x, i) => `<button class="small go" id="wsc${i}" onclick="openAI('chatgpt', lastScenes[${i}], 'wsc${i}', '🎬 Draw Scene ${i + 1} in ChatGPT')">🎬 Draw Scene ${i + 1} in ChatGPT</button>`).join('')
     : '<p style="font-size:15px;opacity:.8">The AI didn\'t send a scene list with this story. Ask it: "Now write the 4 scene picture prompts", then paste them into the AI picture app.</p>';
@@ -4425,6 +4462,8 @@ async function saveFinished(){
   const orders = body.search(/=+\s*picture orders for chatgpt\s*=+/i);
   if (orders >= 0) body = body.slice(0, orders).trim();
   if (draft) draft.kit = orders >= 0 ? $('wstory').value.trim() : '';
+  if (draft && draft.written && $('wname').value.trim() === NEW_NAME) { alert('Give your tale a name first.'); $('wname').focus(); return; }
+  if (draft && draft.written) await kitCast(draft.kit);
   // The AI puts "TITLE: ..." on top and "===== SCENE PICTURES =====" after the story.
   // Use its title for the story's name, keep the scene list for step 4, and save only the story itself.
   const tm = /^\s*\**\s*title\s*:\s*\**\s*(.+?)\s*\**\s*$/im.exec(body.split('\n').slice(0, 3).join('\n'));
@@ -4444,13 +4483,202 @@ async function saveFinished(){
   showScenes();
   if (!draft || draft.who !== 'family') { await saveDraft(); wstep(4); return; }
   try {
-    const folder = await taleFolder(wPage, true);
-    const meta = new Blob([JSON.stringify({ name: wTitle, parents: [folder], mimeType: 'application/vnd.google-apps.document', description: 'CAST: ' + lastCast.join(', ') })], { type: 'application/json' });
-    const form = new FormData(); form.append('metadata', meta); form.append('file', new Blob([body], { type: 'text/plain' }));
-    await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
+    await putDoc();
     draft.shared = true; await saveDraft();
     wstep(4);
   } catch(e){ alert('Could not save the story: ' + e.message); }
+}
+// The written story in Tales. Saving again after a fix updates the same one instead of making a second copy.
+async function putDoc(){
+  const d = draft, meta = { name: wTitle, description: 'CAST: ' + lastCast.join(', ') };
+  const send = async id => {
+    if (!id) Object.assign(meta, { parents: [await taleFolder(wPage, true)], mimeType: 'application/vnd.google-apps.document' });
+    const form = new FormData(); form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' })); form.append('file', new Blob([lastBody], { type: 'text/plain' }));
+    return (await (await api(`https://www.googleapis.com/upload/drive/v3/files${id ? '/' + id : ''}?uploadType=multipart&supportsAllDrives=true&fields=id`, { method: id ? 'PATCH' : 'POST', body: form })).json()).id;
+  };
+  if (d.docId) { try { await send(d.docId); return; } catch(e){ if (!/^40[34]/.test(e.message)) throw e; } }
+  d.docId = await send(null);
+}
+// ---- A story that's already written: skip the idea and the AI, go right to pasting it ----
+const NEW_NAME = 'My new tale';
+function openWritten(page){
+  draft = { id: 'd' + Date.now(), created: Date.now(), written: true, story: '', shared: false, title: NEW_NAME, who: 'me', to: [], page, step: 3, storyPrompt: '', lastCover: '', lastCast: [], lastNew: [] };
+  wTitle = NEW_NAME; wPage = page; storyPrompt = ''; lastCover = ''; lastCast = []; lastNew = draft.lastNew; lastScenes = []; lastBody = ''; lastParts = []; wTo = new Set();
+  $('wstory').value = ''; $('wname').value = NEW_NAME; pickPage(page);
+  wstep(3); $('wizard').classList.add('on');
+}
+// Characters the kit asks ChatGPT to draw get their own spot, so "Cast - Walker.png" lands on Walker
+async function kitCast(kit){
+  const names = [...new Set([...(kit || '').matchAll(/Cast - ([^,\n]+?)\.png/gi)].map(m => m[1].trim()))];
+  if (!names.length) return;
+  if (!castList.length) await loadCast().catch(() => {});
+  for (const n of names) {
+    if (lastNew.some(c => flat(c.name) === flat(n))) continue;
+    lastNew.push({ name: n, what: '', traits: '', keep: false });
+  }
+  lastCast = castList.filter(c => names.some(n => flat(n) === flat(c.cname))).map(c => c.cname);
+  Object.assign(draft, { lastNew, lastCast });
+}
+
+// ===== The voice: pick all the sound files at once. The app puts them in order, joins them into one smooth
+// story, names it, and sends it to Tales. Kept on this phone until the story is shared. =====
+const VOICE_CACHE = 'gb-voice-1', voiceKey = (id, i) => new URL(`voice/${id}/${i}`, location.href).href;
+let voiceNew = [], voiceFor = '', voiceTry = null, voiceBusy = '';
+const bodySig = t => { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return t.length + '.' + h; };
+const mins = x => { const m = Math.floor(x / 60), c = Math.round(x % 60); return c === 60 ? `${m + 1}:00` : `${m}:${String(c).padStart(2, '0')}`; };
+// "Part 3" in the name wins. Then the date and time ElevenLabs puts in the name. Then when the file was saved.
+function voiceSort(list){
+  const part = n => { const m = /\bpart[\s_-]*0*(\d+)/i.exec(n); return m ? +m[1] : 0; };
+  const when = n => { const m = /(\d{4})-(\d\d)-(\d\d)[T_ -](\d\d)[_:.-](\d\d)[_:.-](\d\d)/.exec(n); return m ? m.slice(1).join('') : ''; };
+  const copy = n => { const m = /\((\d+)\)(?=\.[^.]+$)|[\s_-](\d+)(?=\.[^.]+$)/.exec(n); return m ? +(m[1] || m[2]) : 0; };
+  const all = fn => list.every(x => fn(x.file.name));
+  const by = all(part) ? x => part(x.file.name) : all(when) ? x => when(x.file.name) : new Set(list.map(x => x.file.lastModified)).size === list.length ? x => x.file.lastModified : x => copy(x.file.name);
+  return list.map((x, i) => ({ x, i, k: by(x) })).sort((a, b) => a.k < b.k ? -1 : a.k > b.k ? 1 : a.i - b.i).map(o => o.x);
+}
+const audioSecs = f => new Promise(ok => { const a = new Audio(), u = URL.createObjectURL(f), end = v => { clearTimeout(t); URL.revokeObjectURL(u); ok(v); }, t = setTimeout(() => end(0), 6000); a.preload = 'metadata'; a.onloadedmetadata = () => end(isFinite(a.duration) ? a.duration : 0); a.onerror = () => end(0); a.src = u; });
+async function addVoice(inp){
+  const files = [...inp.files]; inp.value = ''; if (!files.length || !draft) return;
+  const bad = files.filter(f => !/^audio\//.test(f.type) && !/\.(mp3|m4a|wav|aac|ogg)$/i.test(f.name)), id = draft.id;
+  if (voiceFor !== id) { voiceNew = []; voiceFor = id; }
+  const had = voiceNew.length > 0;
+  let list = files.filter(f => !bad.includes(f) && !voiceNew.some(v => v.file.name === f.name && v.file.size === f.size)).map(file => ({ file, secs: 0 }));
+  list = voiceSort(list); voiceNew = had ? voiceNew.concat(list) : list;
+  drawVoice();
+  for (const v of list) v.secs = await audioSecs(v.file);
+  if (draft && draft.id === id) drawVoice();
+  if (bad.length) alert(`${bad.length === 1 ? 'One of those is' : bad.length + ' of those are'} not a sound file, so I left ${bad.length === 1 ? 'it' : 'them'} out.`);
+}
+function voiceStop(){ if (voiceTry) { voiceTry.a.pause(); clearTimeout(voiceTry.t); URL.revokeObjectURL(voiceTry.u); voiceTry = null; } }
+function voicePlay(i){
+  const same = voiceTry && voiceTry.i === i; voiceStop(); if (same) { drawVoice(); return; }
+  const u = URL.createObjectURL(voiceNew[i].file), a = new Audio(u);
+  voiceTry = { a, u, i, t: setTimeout(() => { voiceStop(); drawVoice(); }, 8000) };
+  a.onended = () => { voiceStop(); drawVoice(); }; a.play().catch(() => {}); drawVoice();
+}
+function voiceMove(i, by){ const j = i + by; if (j < 0 || j >= voiceNew.length) return; voiceStop(); [voiceNew[i], voiceNew[j]] = [voiceNew[j], voiceNew[i]]; drawVoice(); }
+function voiceDrop(i){ voiceStop(); voiceNew.splice(i, 1); drawVoice(); }
+function drawVoice(){
+  const box = $('wvoicebox'); if (!draft) { box.innerHTML = ''; return; }
+  if (voiceFor !== draft.id) { voiceStop(); voiceNew = []; voiceFor = draft.id; }
+  const v = draft.voice; let h = '';
+  if (voiceBusy) h = `<p style="font-size:18px;color:#ffd27a" role="status">${voiceBusy}</p>`;
+  else if (voiceNew.length) {
+    const n = voiceNew.length, want = lastParts.length, match = n === want;
+    h = `<p style="margin-top:12px">${n === 1 ? 'Here it is.' : `Here they are, in order. Tap ▶ to hear how each one starts.`}</p>`
+      + voiceNew.map((x, i) => `<div style="border:1px solid #6b5e4e;border-radius:12px;padding:10px;margin:8px 0"><div style="display:flex;gap:8px;align-items:center">
+        <button class="small" aria-label="Hear number ${i + 1}" style="width:auto;margin:0;flex:none;font-size:20px;padding:12px 16px" onclick="voicePlay(${i})">${voiceTry && voiceTry.i === i ? '⏸' : '▶'}</button>
+        <div style="flex:1;min-width:0;font-size:18px"><b>${n === 1 ? 'Whole story' : i + 1 + ' of ' + n}</b>${x.secs ? ` <span style="opacity:.7;font-size:15px">${mins(x.secs)}</span>` : ''}</div>
+        ${n > 1 ? `<button class="small" aria-label="Move up" style="width:auto;margin:0;flex:none;font-size:18px" onclick="voiceMove(${i},-1)" ${i ? '' : 'disabled'}>↑</button><button class="small" aria-label="Move down" style="width:auto;margin:0;flex:none;font-size:18px" onclick="voiceMove(${i},1)" ${i < n - 1 ? '' : 'disabled'}>↓</button>` : ''}
+        <button class="small" aria-label="Take out number ${i + 1}" style="width:auto;margin:0;flex:none;font-size:18px" onclick="voiceDrop(${i})">🗑</button></div>
+        ${match ? `<div style="font-size:15px;opacity:.8;margin-top:6px">Should start with: "${ncEsc(lastParts[i].replace(/\s+/g, ' ').split(' ').slice(0, 9).join(' '))}…"</div>` : ''}</div>`).join('')
+      + (match || !want ? '' : `<p style="color:#ffd27a">⚠️ Your story is cut into ${want} part${want === 1 ? '' : 's'}, but there ${n === 1 ? 'is 1 file' : `are ${n} files`} here. If one is missing, tap <b>Add my voice files</b> again to add it.</p>`)
+      + `<button class="small go" style="font-size:18px;padding:16px 10px" onclick="saveVoice()">✅ ${n > 1 ? 'Put them together' : 'Use this one'}</button>`;
+  } else if (v) {
+    const old = v.sig !== bodySig(lastBody);
+    h = `<p style="font-size:18px">✅ Your voice is ready${v.secs ? ` (${mins(v.secs)})` : ''}.</p>` + (v.sent ? '<p>It\'s in Tales with your story.</p>' : '<audio controls preload="none" style="width:100%" id="wvoicehear"></audio>')
+      + (old ? '<p style="color:#ffd27a">⚠️ You changed the story after this voice was made. If the words are different now, make the changed parts again and add all the voice files.</p>' : '')
+      + (draft.shared && !v.sent ? '<button class="small go" onclick="putVoice()">✅ Put the voice in Tales</button>' : '')
+      + '<p style="font-size:14px;opacity:.8">Want to change it? Tap <b>Add my voice files</b> and pick the new ones. They take its place.</p>';
+  }
+  box.innerHTML = h;
+  const hear = $('wvoicehear'); if (hear) voiceLoad(draft.id, 0).then(b => { if (b && hear.isConnected) { const u = URL.createObjectURL(b); blobUrls.push(u); hear.src = u; } });
+  drawReady();
+}
+async function voiceLoad(id, i){ try { const r = await (await caches.open(VOICE_CACHE)).match(voiceKey(id, i)); return r ? await r.blob() : null; } catch(e){ return null; } }
+async function voiceForget(id){ try { const c = await caches.open(VOICE_CACHE); for (const k of await c.keys()) if (k.url.startsWith(voiceKey(id, ''))) await c.delete(k); } catch(e){} }
+async function saveVoice(){
+  if (voiceBusy || !voiceNew.length || !draft) return;
+  const d = draft, list = voiceNew.slice(); voiceStop(); voiceBusy = list.length > 1 ? 'Putting them together…' : 'Saving…'; drawVoice();
+  try {
+    let one = null; if (list.length > 1) { try { one = await joinMp3(list.map(x => x.file)); } catch(e){ console.warn('not joined', e); } }
+    const out = one ? [one] : list.map(x => x.file);
+    await voiceForget(d.id);
+    const c = await caches.open(VOICE_CACHE);
+    for (let i = 0; i < out.length; i++) await c.put(voiceKey(d.id, i), new Response(out[i], { headers: { 'Content-Type': out[i].type || 'audio/mpeg' } }));
+    const old = d.voice ? (d.voice.ids || []).filter(Boolean) : [];
+    d.voiceTrash = (d.voiceTrash || []).concat(old);
+    d.voice = { n: out.length, ext: one ? ['.mp3'] : list.map(x => (/\.(mp3|m4a|wav|aac|ogg)$/i.exec(x.file.name) || ['.mp3'])[0].toLowerCase()), secs: list.reduce((a, x) => a + x.secs, 0), sig: bodySig(lastBody), ids: [], sent: false };
+    voiceNew = []; await saveDraft();
+  } catch(e){ voiceBusy = ''; drawVoice(); alert('This phone could not save the voice. It may be low on space.\n\n' + e.message); return; }
+  voiceBusy = ''; drawVoice();
+  if (d.shared && draft === d) await putVoice();
+}
+// Sends one big sound file to Drive and says how far along it is
+async function bigUpload(meta, blob, tell){
+  const r = await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Upload-Content-Type': blob.type || 'audio/mpeg' }, body: JSON.stringify(meta) });
+  const to = r.headers.get('Location');
+  if (!to) { const form = new FormData(); form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' })); form.append('file', blob);
+    return (await (await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&fields=id', { method: 'POST', body: form })).json()).id; }
+  return new Promise((ok, no) => {
+    const x = new XMLHttpRequest(); x.open('PUT', to);
+    x.upload.onprogress = e => { if (e.lengthComputable) tell(e.loaded / e.total); };
+    x.onload = () => { try { if (x.status >= 300) throw new Error('Google said ' + x.status); ok(JSON.parse(x.responseText).id); } catch(e){ no(e); } };
+    x.onerror = () => no(new Error('the internet dropped out')); x.send(blob);
+  });
+}
+async function putVoice(){
+  const d = draft, v = d && d.voice; if (!v || voiceBusy) return !v;
+  try {
+    const folder = await taleFolder(d.page || 0, true);
+    for (let i = 0; i < v.n; i++) {
+      if (v.ids[i]) continue;
+      const blob = await voiceLoad(d.id, i); if (!blob) throw new Error('The voice isn\'t on this phone anymore. Add the voice files again.');
+      const say = p => { voiceBusy = `Sending the voice to Tales… ${Math.round((i + p) / v.n * 100)}%`; if (draft === d) drawVoice(); };
+      say(0);
+      v.ids[i] = await bigUpload({ name: wTitle + (v.n > 1 ? ` Part ${i + 1}` : '') + v.ext[i], parents: [folder] }, blob, say);
+      await saveDraft();
+    }
+    v.sent = true;
+    for (const id of d.voiceTrash || []) await api(`/files/${id}?supportsAllDrives=true`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ trashed: true }) }).catch(() => {});
+    d.voiceTrash = []; await voiceForget(d.id);
+    voiceBusy = ''; await saveDraft(); drawVoice(); return true;
+  } catch(e){ voiceBusy = ''; await saveDraft(); drawVoice(); alert('The voice could not go into Tales yet. It\'s still saved on this phone. Try again in a minute.\n\n' + e.message); return false; }
+}
+// Joins MP3s into one, with a short breath between them. Works on the sound as it is, so nothing loses quality.
+// Gives back null if they aren't all the same kind of MP3: then they stay separate and play one after another.
+async function joinMp3(files){
+  const BR1 = [0,32,40,48,56,64,80,96,112,128,160,192,224,256,320], BR2 = [0,8,16,24,32,40,48,56,64,80,96,112,128,144,160], SR = { 3: [44100,48000,32000], 2: [22050,24000,16000], 0: [11025,12000,8000] };
+  const head = (b, p) => {
+    if (p + 4 > b.length || b[p] !== 0xFF || (b[p + 1] & 0xE0) !== 0xE0) return null;
+    const v = b[p + 1] >> 3 & 3, br = b[p + 2] >> 4, sr = b[p + 2] >> 2 & 3;
+    if (v === 1 || (b[p + 1] >> 1 & 3) !== 1 || !br || br === 15 || sr === 3) return null;
+    const rate = SR[v][sr], kb = (v === 3 ? BR1 : BR2)[br], mono = b[p + 3] >> 6 === 3;
+    return { v, rate, mono, br, len: Math.floor((v === 3 ? 144 : 72) * kb * 1000 / rate) + (b[p + 2] >> 1 & 1), side: v === 3 ? (mono ? 17 : 32) : (mono ? 9 : 17), n: v === 3 ? 1152 : 576 };
+  };
+  const out = [], at = []; let kind = null, size = 0, first = null;
+  const push = (b, frames) => { out.push(b); frames.forEach(z => { at.push(size); size += z; }); };
+  for (const f of files) {
+    const b = new Uint8Array(await f.arrayBuffer()); let p = 0, junk = 0, got = 0, from = -1, run = [];
+    if (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) p = 10 + (b[6] << 21 | b[7] << 14 | b[8] << 7 | b[9]) + (b[5] & 16 ? 10 : 0);
+    const flush = end => { if (from >= 0 && run.length) push(b.subarray(from, end), run); from = -1; run = []; };
+    if (kind) { const q = first.slice(0, 4); q[1] |= 1; q[2] &= 0xFD; const h = head(q, 0), z = new Uint8Array(h.len); z.set(q); for (let i = Math.ceil(.6 * h.rate / h.n); i > 0; i--) push(z, [h.len]); }
+    while (p < b.length - 4) {
+      const h = head(b, p);
+      if (!h || p + h.len > b.length || (!got && !head(b, p + h.len))) { flush(p); p++; if (++junk > 200000) return null; continue; }
+      if (!kind) { kind = h; first = b.slice(p, p + 4); }
+      if (h.v !== kind.v || h.rate !== kind.rate || h.mono !== kind.mono) return null;
+      const tag = String.fromCharCode(...b.subarray(p + 4 + h.side, p + 8 + h.side)), vbri = String.fromCharCode(...b.subarray(p + 36, p + 40));
+      if (!got && (tag === 'Xing' || tag === 'Info' || vbri === 'VBRI')) { flush(p); p += h.len; got++; continue; }
+      if (from < 0) from = p; run.push(h.len); got++; p += h.len;
+    }
+    flush(p); if (got < 2) return null;
+  }
+  // a small label at the front, so every phone knows the right length and can jump around in it
+  const q = first.slice(0, 4); q[1] |= 1; q[2] = q[2] & 0x0D | (kind.v === 3 ? 9 : 12) << 4; const h = head(q, 0), x = new Uint8Array(h.len), dv = new DataView(x.buffer), o = 4 + h.side;
+  x.set(q); 'Xing'.split('').forEach((c, i) => x[o + i] = c.charCodeAt(0)); dv.setUint32(o + 4, 7); dv.setUint32(o + 8, at.length); dv.setUint32(o + 12, size + h.len);
+  for (let i = 0; i < 100; i++) x[o + 16 + i] = Math.min(255, Math.floor((at[Math.floor(i / 100 * at.length)] + h.len) / (size + h.len) * 256));
+  return new Blob([x, ...out], { type: 'audio/mpeg' });
+}
+// What's done and what's still missing, right above the Share button
+function missing(){
+  const p = (draft && draft.pics) || [], sc = [1, 2, 3, 4].filter(i => p[i]).length;
+  return { cover: !!p[0], scenes: sc, voice: !!(draft && draft.voice) };
+}
+function drawReady(){
+  if (!draft) return; const m = missing(), row = (ok, t) => `<div style="font-size:18px;padding:5px 0">${ok ? '✅' : '⬜'} ${t}</div>`;
+  const all = m.cover && m.scenes === 4 && m.voice;
+  $('wready').innerHTML = row(!!lastBody, 'Story') + row(m.cover, 'Cover picture') + row(m.scenes === 4, `Scene pictures (${m.scenes} of 4)`) + row(m.voice, 'Voice')
+    + (draft.shared ? `<p>👨‍👩‍👧 The family can see it in Tales.</p>` : all ? '<p style="color:#ffd27a;font-size:18px">Everything\'s ready!</p>' : '');
 }
 // ===== Drafts: kept on this phone only (IndexedDB), so a tale is never lost and stays private until shared =====
 let draft = null, wWho = 'me';
@@ -4559,21 +4787,27 @@ async function renameDraft(id){
 async function deleteDraft(id){
   if (!confirm('Delete this draft? This can\'t be undone. (Anything you already shared with the family stays in Tales.)')) return;
   if (draft && draft.id === id) { draft.gone = true; draft = null; }
-  await saveLine; await draftDo('readwrite', st => st.delete(id));
+  await saveLine; await draftDo('readwrite', st => st.delete(id)); voiceForget(id);
   openDrafts(); countDrafts();
 }
 setTimeout(countDrafts, 800);
+let sharing = false;
 async function shareStory(){
-  if (!draft || !lastBody) return;
+  if (!draft || !lastBody || sharing) return;
+  if (voiceNew.length && voiceFor === draft.id) { alert('You picked voice files but didn\'t put them together yet. Tap ✅ under them first.'); return; }
+  const m = missing(), no = [!m.cover && 'the cover', m.scenes < 4 && (m.scenes ? `${4 - m.scenes} scene picture${m.scenes === 3 ? '' : 's'}` : 'the scene pictures'), !m.voice && 'the voice'].filter(Boolean);
+  if (no.length && !confirm(`Still missing: ${no.join(', ')}.\n\nShare it anyway? You can add the rest later.`)) return;
+  const b = $('wshareall'), label = b.textContent; sharing = true; b.disabled = true; b.textContent = 'Sharing… keep the app open';
   try {
-    const folder = await taleFolder(wPage, true);
-    const meta = new Blob([JSON.stringify({ name: wTitle, parents: [folder], mimeType: 'application/vnd.google-apps.document', description: 'CAST: ' + lastCast.join(', ') })], { type: 'application/json' });
-    const form = new FormData(); form.append('metadata', meta); form.append('file', new Blob([lastBody], { type: 'text/plain' }));
-    await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true', { method: 'POST', body: form });
+    // pictures and voice go first, so nobody opens it before it's all there
+    if ((draft.pics || []).some(Boolean) && !(await putPics())) return;
+    if (draft.voice && !(await putVoice())) return;
+    await putDoc();
     try { tellFamily('Tales', `📖 New tale: ${wTitle}`); } catch(e){}
-    draft.shared = true; draft.who = 'family'; await saveDraft(); if ((draft.pics || []).some(Boolean)) await putPics(); showScenes();
+    draft.shared = true; draft.who = 'family'; await saveDraft(); showScenes();
     alert('Shared! Everyone in the family can now see "' + wTitle + '" in Tales.');
   } catch(e){ alert('Could not share it: ' + e.message); }
+  finally { sharing = false; b.disabled = false; b.textContent = label; }
 }
 // "I'm stuck" posts a help request on the Tales Ideas page so someone in the family can jump in
 async function askHelp(what, title){
