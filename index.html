@@ -1293,7 +1293,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-25e';
+const APP_VERSION = '2026-12-25f';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1857,6 +1857,7 @@ async function removeFile(f){
 })();
 // While a story plays, the home page cover pictures slowly fade one into the next behind it
 let slideTimer = null;
+const STORY_PIC_MS = 30000; // while a story plays, each picture stays up this long (the home page keeps its own 7 seconds)
 // Who or what is in each cover picture. New pictures can just have the names in the file name,
 // like "tdub-nomad-campfire.jpg", and they'll be picked up automatically.
 const COVER_TAGS = {
@@ -1898,7 +1899,7 @@ function playerSlides(f){
     back.style.backgroundImage = `url("${cur}")`; back.style.backgroundPosition = pos(cur);
     back.classList.add('show'); front.classList.remove('show');
     [front, back] = [back, front];
-  }, 7000);
+  }, STORY_PIC_MS);
 }
 // Works out who's in a story: the characters picked when the tale was made (saved on the story's
 // doc as "CAST: ..."), plus any cast member whose name is in the story's name. Then the background
@@ -2069,7 +2070,7 @@ function sceneSlides(scenes, cover, place, el, front, back, here){
     if (open < seen || fresh) seen = open;
     if (fresh) { if (cur !== fresh) put(fresh); return; }
     if (!cur || !ok.includes(cur)) { put(ok[0]); return; }
-    if (ok.length > 1 && Date.now() - since >= 7000) put(ok[(ok.indexOf(cur) + 1) % ok.length]);
+    if (ok.length > 1 && Date.now() - since >= STORY_PIC_MS) put(ok[(ok.indexOf(cur) + 1) % ok.length]);
   };
   clearInterval(slideTimer); slideTimer = setInterval(tick, 500);
   el.addEventListener('seeked', tick);
