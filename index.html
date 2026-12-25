@@ -1282,7 +1282,7 @@ if ('serviceWorker' in navigator) {
 }
 // Auto-update: whenever the app is opened or brought back up, check GitHub for a newer
 // version and reload into it, so nobody has to delete and re-add the app after an update.
-const APP_VERSION = '2026-12-25c';
+const APP_VERSION = '2026-12-25d';
 async function checkForUpdate(){
   // never reload in the middle of a Google sign-in
   if (typeof pending !== 'undefined' && pending) return;
@@ -1528,7 +1528,7 @@ async function filesIn(folderId){
 }
 function fill(listId, files, emptyText){
   if (!files.length) { setMsg(emptyText, listId); return; }
-  $(listId).innerHTML = ''; files.forEach(f => $(listId).appendChild(tile(f)));
+  $(listId).innerHTML = ''; files.forEach(f => $(listId).appendChild(f.story ? storyTile(f) : tile(f)));
 }
 async function loadList(){
   clearBlobs();
@@ -1536,9 +1536,9 @@ async function loadList(){
     const loose = (await filesIn(await sectionId('Tales'))).filter(f => f.mimeType !== FOLDER);
     const tdub = f => /t[\s-]*dub/i.test(f.name);
     const [a, b, c] = await Promise.all([0, 1, 2].map(async i => filesIn(await taleFolder(i, false))));
-    fill('lt0', a.concat(loose.filter(tdub)), 'No Old T Dub tales yet.<br>Tap <b>+ Add a story</b> or <b>Write</b>.');
-    fill('lt1', b, 'No true-event tales yet.<br>Tap <b>+ Add a story</b> or <b>Write</b>.');
-    fill('lt2', c.concat(loose.filter(f => !tdub(f))), 'No other tales yet.<br>Tap <b>+ Add a story</b> or <b>Write</b>.');
+    fill('lt0', oneEach(a.concat(loose.filter(tdub))), 'No Old T Dub tales yet.<br>Tap <b>+ Add a story</b> or <b>Write</b>.');
+    fill('lt1', oneEach(b), 'No true-event tales yet.<br>Tap <b>+ Add a story</b> or <b>Write</b>.');
+    fill('lt2', oneEach(c.concat(loose.filter(f => !tdub(f)))), 'No other tales yet.<br>Tap <b>+ Add a story</b> or <b>Write</b>.');
     loadCast().catch(e => { $('lcast').innerHTML = `<div class="msg" style="grid-column:1/3">${e.message}</div>`; });
     return;
   }
@@ -1548,6 +1548,53 @@ async function loadList(){
   fill('lfiles', files.filter(f => !media.includes(f)), 'No files yet.<br>Upload a PDF, story or document, or tap <b>Write</b>.');
 }
 
+// ---- Tales: ONE line for each story, with its cover ----
+// A story is really several files with the same name: the sound (maybe in parts), the words, the cover and the scenes.
+// They're all still in Drive. The list just shows them as one. Anything that isn't part of a story keeps its own line.
+const storyKey = n => { const b = storyBase(n).replace(/\s*[-–]?\s*scene\s*\d+$/i, ''); return (partNum(b) ? b.replace(PART_RE, '') : b).trim().toLowerCase(); };
+function oneEach(files){
+  const g = new Map(), isPic = f => f.mimeType.startsWith('image/');
+  files.forEach(f => { const k = f.mimeType === FOLDER ? 'folder ' + f.id : storyKey(f.name); if (!g.has(k)) g.set(k, []); g.get(k).push(f); });
+  const out = [];
+  g.forEach(all => {
+    const sound = all.filter(f => /^(audio|video)\//.test(f.mimeType)).sort((a, b) => partNum(a.name) - partNum(b.name));
+    const words = all.filter(f => !isPic(f) && !sound.includes(f)), main = sound[0] || words[0];
+    if (!main || all.length < 2) { out.push(...all); return; }
+    const base = storyBase(main.name), title = (partNum(main.name) ? base.replace(PART_RE, '') : base).trim();
+    out.push({ ...main, story: { title, all, words: sound.length ? words[0] : null, cover: all.find(f => isPic(f) && storyBase(f.name).toLowerCase() === storyKey(f.name)) || null } });
+  });
+  return out;
+}
+function storyTile(f){
+  const c = f.story.cover, b = document.createElement('div'); b.className = 'item';
+  b.innerHTML = `<div class="ph">${icon(f.mimeType)}</div><div class="nm"></div>`;
+  b.querySelector('.nm').textContent = f.story.title;
+  if (c && c.thumbnailLink) {
+    const img = new Image(); img.alt = ''; img.referrerPolicy = 'no-referrer';
+    img.onload = () => b.querySelector('.ph') && b.querySelector('.ph').replaceWith(img);
+    img.onerror = () => loadThumb(c, b); img.src = c.thumbnailLink;
+  } else if (c) loadThumb(c, b);
+  b.onclick = () => openFile(f);
+  const btn = (cls, t, title, go) => { const x = document.createElement('button'); x.className = cls; x.textContent = t; x.title = title; x.onclick = e => { e.stopPropagation(); go(); }; b.appendChild(x); };
+  if (f.story.all.every(x => x.capabilities && x.capabilities.canRename)) btn('ren', '✏️', 'Rename', () => renameStory(f.story));
+  if (f.story.all.every(x => x.ownedByMe)) btn('del', '🗑', 'Delete', () => removeStory(f.story));
+  return b;
+}
+const patchFile = (id, body) => api(`/files/${id}?supportsAllDrives=true`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+// Renames every piece together, so the cover and scenes still go with the story
+async function renameStory(st){
+  const n = prompt('New name for this story:', st.title); if (n === null) return;
+  const clean = n.trim().replace(/[\/\\]/g, '-'); if (!clean || clean === st.title) return;
+  try { for (const f of st.all) await patchFile(f.id, { name: clean + f.name.slice(st.title.length) }); }
+  catch(e){ alert('Could not rename all of it. Try again in a minute.\n\n' + e.message); }
+  coversAt = 0; loadList().catch(e => setMsg(e.message));
+}
+async function removeStory(st){
+  if (!confirm(`Delete "${st.title}" for the whole family? This takes out the voice, the words, the cover and the scenes. They stay in the Drive trash for 30 days.`)) return;
+  try { for (const f of st.all) await patchFile(f.id, { trashed: true }); }
+  catch(e){ alert('Could not delete all of it. Try again in a minute.\n\n' + e.message); }
+  coversAt = 0; loadList().catch(e => setMsg(e.message));
+}
 function icon(m){
   if (m === FOLDER) return '📁';
   if (m.startsWith('video/')) return '🎬';
@@ -1619,21 +1666,31 @@ async function openFile(f){
              <div class="ain">
                <div class="acover" id="acover"></div>
                <div class="atitle" id="atitle"></div>
+               <div id="aparts" style="text-align:center"></div>
                <audio src="${src}" controls preload="auto" style="width:100%"></audio>
              </div></div>`;
       const el = $('vbody').querySelector('audio,video');
       // A story in parts keeps going by itself: when Part 1 ends, Part 2 starts
       const run = el.run = { now: f, parts: null, fresh: true };
       if (!isVid && partNum(f.name)) {
-        run.wait = storyParts(f).then(p => { run.parts = p; }, () => {});
-        el.addEventListener('ended', () => {
-          const next = run.parts && run.parts[partNum(run.now.name) + 1]; if (!next || !el.isConnected) return;
+        const chips = () => {
+          const ns = Object.keys(run.parts || {}).map(Number).sort((a, b) => a - b), box = $('aparts'); if (!box || !el.isConnected || ns.length < 2) return;
+          box.innerHTML = ''; ns.forEach(n => { const c = document.createElement('button'); c.className = 'chip' + (n === partNum(run.now.name) ? ' on' : ''); c.textContent = 'Part ' + n; c.style.cssText = 'font-size:16px;padding:10px 14px'; c.onclick = () => go(run.parts[n]); box.appendChild(c); });
+        };
+        run.wait = storyParts(f).then(p => { run.parts = p; chips(); }, () => {});
+        const go = next => {
+          if (!next || !el.isConnected) return;
           run.now = next; run.fresh = true;
           $('atitle').textContent = $('vtitle').textContent = next.name.replace(/\.[^.]+$/, ''); if (next.webViewLink) $('vlink').href = next.webViewLink;
-          shareToken(); el.src = srcOf(next); el.play().catch(() => {});
-        });
+          shareToken(); el.src = srcOf(next); el.play().catch(() => {}); chips();
+        };
+        el.addEventListener('ended', () => go(run.parts && run.parts[partNum(run.now.name) + 1]));
       }
       if (!isVid) { $('atitle').textContent = f.name.replace(/\.[^.]+$/, ''); storyShow(f); }
+      if (!isVid && f.story && f.story.words) {
+        const w = document.createElement('button'); w.className = 'small'; w.style.cssText = 'display:block;margin:12px auto 0;font-size:16px;padding:12px 18px'; w.textContent = '📖 Read the words';
+        w.onclick = () => window.open(f.story.words.webViewLink, '_blank'); el.after(w);
+      }
       // If it can't play this way, switch to Google Drive's own player instead of showing an error
       el.addEventListener('error', () => drivePreview(run.now.id), { once: true });
       const slow = setTimeout(() => { if (el.readyState < 2 && $('vbody').contains(el)) drivePreview(f.id); }, 12000);
